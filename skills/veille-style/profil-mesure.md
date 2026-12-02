@@ -5,7 +5,7 @@ contre une liste de règles écrites à côté de l'exemple : il se juge contre 
 mesuré une fois et figé ici. Une règle et son exemple finissent toujours par se contredire ;
 un profil extrait de l'exemple ne le peut pas.
 
-**Comment il a été obtenu** — `outils/profil-style.py reference-redaction.md --corps-apres-tirets`,
+**Comment il a été obtenu** — `outils/profil_style.py reference-redaction.md --corps-apres-tirets`,
 sur le corps du texte seul (l'en-tête documentaire est exclu). Le même script tourne sur
 l'essentiel à juger : l'écart est une mesure, pas une impression.
 

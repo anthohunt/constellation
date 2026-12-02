@@ -8,7 +8,7 @@ deux ramenait le tutoriel et la notation dans une page en lecture seule.
 Le template de publication n'est pas maintenu à part : il est DÉRIVÉ, pour qu'un
 correctif du template principal profite aux deux sans divergence possible.
 
-Usage : gen-template-publie.py <source.html> <sortie.html>
+Usage : generer_template_publie.py <source.html> <sortie.html>
 """
 import sys, pathlib
 

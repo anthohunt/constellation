@@ -7,13 +7,13 @@ Ordre de préférence des entrées :
   1. findings.json  (bundle canonique : id, titre, axe, url, essentiel, objets, cid)  + summaries.json (résumés)
   2. fallback legacy : cartes/F*.json + findings-pool.md (## Fn) + heuristique mots-clés + resumes/ dir
 
-Usage : python build_constellation.py <workspace-du-run>
+Usage : python construire_constellation.py <workspace-du-run>
 Sortie : <workspace>/constellation/constellation-data.json
 """
 import io, os, re, json, glob, sys, unicodedata
 
 if len(sys.argv) < 2:
-    sys.exit("usage : python build_constellation.py <workspace-du-run>")
+    sys.exit("usage : python construire_constellation.py <workspace-du-run>")
 BASE = sys.argv[1]
 OUT_DIR = os.path.join(BASE, "constellation")
 

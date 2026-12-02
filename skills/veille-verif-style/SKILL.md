@@ -1,6 +1,6 @@
 ---
 name: veille-verif-style
-description: BIBLIOTHEQUE DE COMPETENCE du Juge de style — la grille d'ECRITURE, appliquee par le juge unique de l'essentiel (veille-verif-carte) apres la comprehension et la verite — pas un agent separe. Il mesure l'essentiel avec `veille-style/outils/profil-style.py` et compare au profil gele de la reference (`veille-style/profil-mesure.md`) : un ecart est un chiffre hors tolerance, jamais une impression. Rend conforme/refuse avec motif dans `verifications-style/<fid>.json`. Ne reecrit jamais. PAS un skill invocable par l'utilisateur — le leader lit ce contenu et l'injecte dans le prompt des agents.
+description: BIBLIOTHEQUE DE COMPETENCE du Juge de style — la grille d'ECRITURE, appliquee par le juge unique de l'essentiel (veille-verif-carte) apres la comprehension et la verite — pas un agent separe. Il mesure l'essentiel avec `veille-style/outils/profil_style.py` et compare au profil gele de la reference (`veille-style/profil-mesure.md`) : un ecart est un chiffre hors tolerance, jamais une impression. Rend conforme/refuse avec motif dans `verifications-style/<fid>.json`. Ne reecrit jamais. PAS un skill invocable par l'utilisateur — le leader lit ce contenu et l'injecte dans le prompt des agents.
 ---
 
 # Le juge de style
@@ -47,7 +47,7 @@ l'exemple en tirent deux lectures, et c'est exactement la variance qu'on supprim
 Tu lances le même outil sur l'essentiel :
 
 ```
-python3 veille-style/outils/profil-style.py <fichier de l'essentiel>
+python3 veille-style/outils/profil_style.py <fichier de l'essentiel>
 ```
 
 Puis tu poses chaque trait en face de sa tolérance. **Un trait hors tolérance est un écart ;

@@ -13,7 +13,7 @@ sont tirés, et le juge de style compare chaque essentiel à ce texte.
 recalculer le profil gelé :
 
 ```bash
-python3 outils/profil-style.py reference-redaction.md --corps-apres-tirets
+python3 outils/profil_style.py reference-redaction.md --corps-apres-tirets
 ```
 
 et reporter les valeurs dans `profil-mesure.md` (celles qui y figurent sont celles du texte

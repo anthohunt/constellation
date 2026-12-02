@@ -5,7 +5,7 @@ La publication ne montre pas la seule run qui vient de finir : elle montre toute
 bibliothèque du silo, livraison par livraison. C'est ce cumul qui fait la valeur — une fiche d'aujourd'hui n'a de sens
 que rapportée a ce que la veille disait il y a trois semaines.
 
-Usage : build_publie.py <workspace> <owner-dir> <watch> <dossier-de-sortie>
+Usage : construire_publie.py <workspace> <owner-dir> <watch> <dossier-de-sortie>
 """
 import json, os, sys, pathlib, unicodedata, re, shutil
 
@@ -101,7 +101,7 @@ def construire(workspace, owner_dir, watch, sortie):
     # diverger du template principal.
     base = pathlib.Path(os.environ.get('CONSTELLATION_DATA', 'data')) / 'shared'
     src, pub = base / 'constellation.html', base / 'constellation-publie.html'
-    gen = pathlib.Path(__file__).parent / 'gen-template-publie.py'
+    gen = pathlib.Path(__file__).parent / 'generer_template_publie.py'
     if src.exists() and gen.exists():
         import subprocess
         subprocess.run([sys.executable, str(gen), str(src), str(pub)], check=False)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""parse-flux.py — un flux RSS/Atom en lignes « date<TAB>url<TAB>titre »."""
+"""lire_flux.py — un flux RSS/Atom en lignes « date<TAB>url<TAB>titre »."""
 import sys, re, email.utils, datetime
 
 s = sys.stdin.read()

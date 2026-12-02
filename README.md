@@ -9,8 +9,8 @@ The agent instructions and most comments are written in French.
 | Folder | Content |
 |---|---|
 | `server/` | The website: sign-up and profile form, rating page, 3D map, admin console, email sending. Node.js 22, no npm dependency. |
-| `viewer/` | The 3D map template (`constellation.template.html`, three.js) and the Python scripts that build its data from a run (`build_constellation.py`, `build_publie.py`, `gen-template-publie.py`, `deployer-eval.sh`). |
-| `pipeline/` | The pipeline graph `workflows/veille.json` (8 steps, each followed by its check) and the blocking validators run at the end of each step (`validate.py`, `validators/etape*.py`). |
+| `viewer/` | The 3D map template (`constellation.template.html`, three.js) and the Python scripts that build its data from a run (`construire_constellation.py`, `construire_publie.py`, `generer_template_publie.py`, `deployer-eval.sh`). |
+| `pipeline/` | The pipeline graph `workflows/veille.json` (8 steps, each followed by its check) and the blocking validators run at the end of each step (`valider.py`, `validators/etape*.py`). |
 | `skills/` | The instructions given to each agent role (hunters, verifiers, writer, publisher…), one folder per role with its `SKILL.md`. |
 | `examples/demo-run/` | A small invented run (home solar energy, 9 findings) and the map built from it. All its content is fictional. |
 
@@ -41,7 +41,7 @@ Open `http://localhost:8080/` for the profile form and `http://localhost:8080/co
 To build a map from a run and deploy it as a rating page:
 
 ```bash
-python3 viewer/build_constellation.py examples/demo-run      # writes examples/demo-run/constellation/
+python3 viewer/construire_constellation.py examples/demo-run      # writes examples/demo-run/constellation/
 CONSTELLATION_DATA=./data CONSTELLATION_BASE_URL=http://localhost:8080 \
   bash viewer/deployer-eval.sh examples/demo-run              # serves /c/demo-run-eval/
 CONSTELLATION_DATA=./data bash viewer/poser-tutoriel.sh       # guided tour shown on a reader's first visit

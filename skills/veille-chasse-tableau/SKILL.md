@@ -25,7 +25,7 @@ Elles viennent de corrections explicites du lecteur. Ne pas y déroger sans qu'i
 ## Utilisation
 
 ```bash
-python3 $FLUX_SKILLS_DIR/veille-chasse-tableau/tableau-chasse.py <base-de-run>
+python3 $FLUX_SKILLS_DIR/veille-chasse-tableau/tableau_chasse.py <base-de-run>
 # options : --seuil 50   --sortie <fichier.md>
 ```
 

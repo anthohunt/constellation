@@ -7,7 +7,7 @@ est donc la concentration d'hôtes, jamais le nombre d'URL. Le nombre d'URL rest
 mesure, mais a titre indicatif seulement.
 
 Usage :
-    python quota-exploration.py <dossier-transcripts> [seuil]
+    python quota_exploration.py <dossier-transcripts> [seuil]
 
 Compte, par transcript de chasseur :
   - URL distinctes réellement appelées (WebFetch, curl en Bash, Playwright)

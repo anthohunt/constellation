@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""filtrer-nouveautes.py <depuis-AAAAMMJJ> [archives.json] — garde le NEUF."""
+"""filtrer_nouveautes.py <depuis-AAAAMMJJ> [archives.json] — garde le NEUF."""
 import sys, json, os, re
 
 depuis = sys.argv[1]

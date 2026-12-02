@@ -111,7 +111,7 @@ que rapportée à ce que la veille disait il y a trois semaines — publier la r
 exactement cela.
 
 ```bash
-python3 $CONSTELLATION_HOME/viewer/build_publie.py \n  <workspace> <owner-dir> <watch> $CONSTELLATION_DATA/runs/<run>-publie
+python3 $CONSTELLATION_HOME/viewer/construire_publie.py \n  <workspace> <owner-dir> <watch> $CONSTELLATION_DATA/runs/<run>-publie
 ```
 
 L'outil lit la bibliothèque (`owners/<owner>/db/findings/<watch>/`) et en fait une livraison par

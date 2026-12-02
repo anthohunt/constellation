@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Tableau de contrôle de la chasse — schéma v6.1 (1 chasseur par axe + 2 transversaux).
 
-Version locale a la run. Motif : le script global `veille-chasse-tableau/tableau-chasse.py`
+Version locale a la run. Motif : le script global `veille-chasse-tableau/tableau_chasse.py`
 est reste au schéma v5 (regex de slug sans tiret + plancher 15 en dur) et ne collecterait
 aucun transcript de cette run. Écart consigne dans `state/ecarts-etape2.md` (E7).
 Le script global n'a PAS été modifie.
 
 Usage :
-    python tableau-chasse-v6.py <base-de-run> [--sortie <fichier.md>]
+    python3 tableau_chasse.py <base-de-run> [--sortie <fichier.md>]
 
 Sources  : mesurées sur <base>/transcripts/chasseur-<slug>-round<N>.jsonl (I9 : sur le
            transcript, jamais sur ce que l'agent declare)

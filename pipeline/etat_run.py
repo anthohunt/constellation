@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""etat-run.py — l'inventaire d'une run, en UN appel.
+"""etat_run.py — l'inventaire d'une run, en UN appel.
 
 Pourquoi cet outil existe : sur une run complete, 153 des 452 commandes des trois
 gros nœuds étaient des scripts Python jetables, reecrits a chaque fois pour
@@ -10,9 +10,9 @@ question, et chaque tour renvoie tout l'historique au modèle.
 Il rend en UNE fois ce que ces scripts recalculaient : les comptes, les champs
 présents et manquants, les longueurs, les empreintes. L'agent lit, il n'écrit plus.
 
-    etat-run.py <workspace> [--json] [--seulement findings|retenus|essentiels|fichiers]
-    etat-run.py <workspace> --element G01        # tout ce qu'on sait d'un élément
-    etat-run.py <workspace> --champs essentiel_fr,titre_en   # qui les porte, qui non
+    etat_run.py <workspace> [--json] [--seulement findings|retenus|essentiels|fichiers]
+    etat_run.py <workspace> --element G01        # tout ce qu'on sait d'un élément
+    etat_run.py <workspace> --champs essentiel_fr,titre_en   # qui les porte, qui non
 """
 import argparse, collections, datetime, hashlib, json, os, pathlib, sys
 

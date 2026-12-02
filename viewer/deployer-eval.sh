@@ -52,7 +52,7 @@ for f in run-config.json subject.md; do
   [ -f "$WS/$f" ] && cp "$WS/$f" "$BUILD/$f"
 done
 echo "-- build"
-python3 "$ASSETS/build_constellation.py" "$BUILD" || { echo "build en echec" >&2; exit 1; }
+python3 "$ASSETS/construire_constellation.py" "$BUILD" || { echo "build en echec" >&2; exit 1; }
 
 PRODUIT="$BUILD/constellation/constellation-data.json"
 [ -s "$PRODUIT" ] || { echo "le build n'a produit aucun JSON" >&2; exit 1; }

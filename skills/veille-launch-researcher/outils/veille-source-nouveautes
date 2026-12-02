@@ -49,5 +49,5 @@ if printf '%s' "$URL" | grep -qiE 'youtube\.com|youtu\.be'; then
 fi
 
 curl -sL -m 40 -A "$UA" "$FLUX" \
-  | python3 "$OUTILS/parse-flux.py" \
-  | python3 "$OUTILS/filtrer-nouveautes.py" "$DEPUIS" "$ARCHIVES"
+  | python3 "$OUTILS/lire_flux.py" \
+  | python3 "$OUTILS/filtrer_nouveautes.py" "$DEPUIS" "$ARCHIVES"

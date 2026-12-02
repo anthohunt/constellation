@@ -17,9 +17,9 @@ forme partout. Elle reconnait quatre formes de source :
   <fichier>.jsonl   -> une ligne par élément ; l'id est le champ id/fid/pid
 
 Usage :
-  empreintes-fiches.py <source> [<source> ...]          -> tableau lisible
-  empreintes-fiches.py --json <source> [...]            -> {"<source>": {"<id>": "<md5>"}}
-  empreintes-fiches.py --diff <registre.json> <source> [...]
+  empreintes_fiches.py <source> [<source> ...]          -> tableau lisible
+  empreintes_fiches.py --json <source> [...]            -> {"<source>": {"<id>": "<md5>"}}
+  empreintes_fiches.py --diff <registre.json> <source> [...]
         -> les id A JUGER : jamais vus, ou empreinte différente du registre
 """
 import sys, os, re, json, hashlib

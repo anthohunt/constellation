@@ -10,7 +10,7 @@ ce qui l'attend.
 La trace de l'envoi est un livrable : sans elle, on ne saurait pas si le mail est
 parti, et le nœud pourrait se déclarer fini sans avoir prévenu personne.
 
-Usage : notifier-eval.py <workspace> <url> [--dry-run]
+Usage : notifier_eval.py <workspace> <url> [--dry-run]
 """
 import json, pathlib, subprocess, sys, datetime
 from email.header import Header

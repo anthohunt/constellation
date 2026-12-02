@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""profil-style.py — mesure les traits objectivables d'un texte.
+"""profil_style.py — mesure les traits objectivables d'un texte.
 
-    profil-style.py <fichier.md> [--corps-apres-tirets]
+    profil_style.py <fichier.md> [--corps-apres-tirets]
 
 Sert deux fois, avec le même code des deux cotes : il a produit le profil GELE
 de la référence de rédaction (`veille-style/profil-mesure.md`), et le juge de

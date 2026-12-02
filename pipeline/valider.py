@@ -3,7 +3,7 @@
 Runner de validation de la pipeline.
 
 Usage :
-    python validate.py <N> <workspace>
+    python valider.py <N> <workspace>
 
 <N>          numéro d'étape (1..8), ou « <N>-verification » pour son contrôle
 <workspace>  chemin absolu du workspace du run
@@ -94,15 +94,15 @@ def main():
 
     name = VALIDATORS.get(N)
     if not name:
-        print(f"[validate] étape {N} — aucun validateur défini (pass-through)", file=sys.stderr)
+        print(f"[valider] étape {N} — aucun validateur défini (pass-through)", file=sys.stderr)
         return 0
 
     mod = load_validator(name)
     if not mod:
-        print(f"[validate] validateur '{name}' introuvable pour étape {N}", file=sys.stderr)
+        print(f"[valider] validateur '{name}' introuvable pour étape {N}", file=sys.stderr)
         return 3
 
-    print(f"[validate] étape {N} — {name} — workspace {workspace}", file=sys.stderr)
+    print(f"[valider] étape {N} — {name} — workspace {workspace}", file=sys.stderr)
     # Le validateur generique de vérification a besoin de savoir QUELLE étape il juge.
     try:
         errors = mod.validate(workspace, etape=N) if name == 'verif_etape' else mod.validate(workspace)
@@ -121,12 +121,12 @@ def main():
 
     exit_code = 0 if not errors else 2
     if not errors:
-        print(f"[validate] ✓ étape {N} — tous les contrats respectés", file=sys.stderr)
+        print(f"[valider] ✓ étape {N} — tous les contrats respectés", file=sys.stderr)
     else:
-        print(f"\n[validate] ✗ étape {N} — {len(errors)} contrat(s) cassé(s) :\n", file=sys.stderr)
+        print(f"\n[valider] ✗ étape {N} — {len(errors)} contrat(s) cassé(s) :\n", file=sys.stderr)
         for i, e in enumerate(errors, 1):
             print(f"  {i}. {e}", file=sys.stderr)
-        print("\n[validate] l'étape suivante ne démarrera pas. Corrige et relance.", file=sys.stderr)
+        print("\n[valider] l'étape suivante ne démarrera pas. Corrige et relance.", file=sys.stderr)
 
     # HOOK — régénère le rapport de run à chaque validation (idempotent), que ça passe ou pas.
     # Ainsi l'opérateur a toujours une page à jour à ouvrir pour voir où en est/pourquoi ça a planté.
