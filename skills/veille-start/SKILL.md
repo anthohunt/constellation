@@ -130,7 +130,7 @@ ssh $VEILLE_SERVER "ls -t ${ODIR}/db/findings/${SUBJECT}/*.md 2>/dev/null | head
   | while read f; do scp "$VEILLE_SERVER:$f" "$BASE/archives/"; done
 
 # Build fresh preferences pad
-ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/build-watch-preferences.py ${SUBJECT} --owner ${OWNER}"
+ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/preferences_veille.py ${SUBJECT} --owner ${OWNER}"
 scp $VEILLE_SERVER:${ODIR}/preferences/${SUBJECT}-preferences.md "$BASE/state/"
 
 # Carnet de sources (owner-aware, best-effort)
@@ -139,7 +139,7 @@ scp "$VEILLE_SERVER:$SRC" "$BASE/state/${SUBJECT}-sources.json" 2>/dev/null || e
 
 # DECK de préférence + MÉMOIRE DE DOMAINE + FINDINGS retenus — obligatoires pour le launcher-researcher
 scp "$VEILLE_SERVER:${ODIR}/preferences/deck-${SUBJECT}.json" "$BASE/state/" 2>/dev/null || echo "(pas de deck — 1er run)"
-ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/veille-memory.py scaffold ${OWNER} ${SUBJECT} >/dev/null 2>&1; python3 $VEILLE_SCRIPTS/veille-memory.py brief ${OWNER} ${SUBJECT}" > "$BASE/state/domain-brief.md" 2>/dev/null || echo "(pas de mémoire de domaine — 1er run)"
+ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/memoire_domaine.py scaffold ${OWNER} ${SUBJECT} >/dev/null 2>&1; python3 $VEILLE_SCRIPTS/memoire_domaine.py brief ${OWNER} ${SUBJECT}" > "$BASE/state/domain-brief.md" 2>/dev/null || echo "(pas de mémoire de domaine — 1er run)"
 scp "$VEILLE_SERVER:${ODIR}/db/memory/${SUBJECT}.json" "$BASE/state/memory-${SUBJECT}.json" 2>/dev/null || true
 ssh $VEILLE_SERVER "ls ${ODIR}/db/findings/${SUBJECT}/*-retenus.json 2>/dev/null" \
   | while read f; do scp "$VEILLE_SERVER:$f" "$BASE/state/"; done

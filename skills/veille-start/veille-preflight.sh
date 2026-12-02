@@ -10,7 +10,7 @@ S="${2:?usage: veille-preflight.sh <owner> <subject-slug>}"
 # Reglages (voir .env.example) :
 #   VEILLE_OWNERS_DIR  silo des profils, partage avec le site (défaut ~/veille-owners)
 #   CONSTELLATION_DATA dossier data/ du site
-#   VEILLE_SCRIPTS     dossier des scripts de mémoire facultatifs (veille-memory.py, build-watch-preferences.py)
+#   VEILLE_SCRIPTS     dossier des scripts de mémoire facultatifs (memoire_domaine.py, preferences_veille.py)
 #   FLUX_STATE_DIR     etat du moteur flux
 OWNERS="${VEILLE_OWNERS_DIR:-$HOME/veille-owners}"
 DATA="${CONSTELLATION_DATA:-./data}"
@@ -52,16 +52,16 @@ find "$SILO" -name 'selection-rules*' -o -name '*criteres-juges*' 2>/dev/null | 
 printf "
 ===MEMORY_BRIEF===
 "       # scaffold idempotent puis brief (0 run = memoire vide)
-if [ -n "$SCRIPTS" ] && [ -f "$SCRIPTS/veille-memory.py" ]; then
-  python3 "$SCRIPTS/veille-memory.py" scaffold "$O" "$S" >/dev/null 2>&1
-  python3 "$SCRIPTS/veille-memory.py" brief "$O" "$S" 2>&1 | head -60
+if [ -n "$SCRIPTS" ] && [ -f "$SCRIPTS/memoire_domaine.py" ]; then
+  python3 "$SCRIPTS/memoire_domaine.py" scaffold "$O" "$S" >/dev/null 2>&1
+  python3 "$SCRIPTS/memoire_domaine.py" brief "$O" "$S" 2>&1 | head -60
 else echo "ABSENT (VEILLE_SCRIPTS non defini)"; fi
 
 printf "
 ===WATCH_PREFERENCES===
 "  # regenere le pad de preferences apprises
-if [ -n "$SCRIPTS" ] && [ -f "$SCRIPTS/build-watch-preferences.py" ]; then
-  python3 "$SCRIPTS/build-watch-preferences.py" "$S" --owner "$O" 2>&1 | tail -20
+if [ -n "$SCRIPTS" ] && [ -f "$SCRIPTS/preferences_veille.py" ]; then
+  python3 "$SCRIPTS/preferences_veille.py" "$S" --owner "$O" 2>&1 | tail -20
 else echo "ABSENT (VEILLE_SCRIPTS non defini)"; fi
 
 printf "

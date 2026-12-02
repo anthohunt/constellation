@@ -17,16 +17,16 @@ le texte de référence change.
 
 | Trait | Référence | Tolérance |
 |---|---|---|
-| Mots par phrase — médiane | **15** | 11 à 19 |
-| Mots par phrase — étendue | **4 à 51** | aucun plafond : l'étendue EST le trait |
-| Phrases courtes (≤8 mots) | **26 %** | ≥15 % |
-| Phrases longues (>25 mots) | **15 %** | ≤25 % |
+| Mots par phrase — médiane | **14** | 11 à 19 |
+| Mots par phrase — étendue | **4 à 39** | aucun plafond : l'étendue EST le trait |
+| Phrases courtes (≤8 mots) | **28 %** | ≥15 % |
+| Phrases longues (>25 mots) | **12 %** | ≤25 % |
 | Phrases par paragraphe — médiane | **3** | 2 à 4, jamais plus de 6 |
-| Deux-points explicatif | **24 %** des phrases | 10 à 40 % |
-| Ouverture sur un connecteur | **31 %** des phrases | 15 à 45 % |
-| Gras par paragraphe | **0,4** | ≤1 |
+| Deux-points explicatif | **20 %** des phrases | 10 à 40 % |
+| Ouverture sur un connecteur | **22 %** des phrases | 15 à 45 % |
+| Gras par paragraphe | **0** | ≤1 |
 | Questions au lecteur | **0** | 0 |
-| Antithèse à négation (« X, pas Y ») | **1** sur 62 phrases | au plus 1 par texte |
+| Antithèse à négation (« X, pas Y ») | **0** sur 69 phrases | au plus 1 par texte |
 | Première personne (« je ») | **0** | 0 |
 
 ## Ce que ces mesures démentent
@@ -34,10 +34,10 @@ le texte de référence change.
 Deux règles qui circulaient ne survivent pas à la mesure, et un juge qui les invoque pose un
 défaut irrecevable :
 
-- **Il n'y a pas de plafond de longueur de phrase.** La référence monte à 51 mots. Ce qui fait
-  le rythme est l'alternance — un quart de phrases très courtes contre un sixième de très
+- **Il n'y a pas de plafond de longueur de phrase.** La référence monte à 39 mots. Ce qui fait
+  le rythme est l'alternance — plus d'un quart de phrases très courtes contre un huitième de très
   longues —, pas un maximum.
-- **L'antithèse à négation n'est pas interdite.** La référence l'emploie, une fois. La règle
+- **L'antithèse à négation n'est pas interdite.** Une fois par texte reste dans la tolérance. La règle
   vraie est un plafond de fréquence, pas une interdiction.
 
 ## Ce qu'un profil ne mesure pas

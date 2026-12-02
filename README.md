@@ -74,7 +74,7 @@ Optional services, each enabled only when its key is set: Brevo (fallback email 
 
 - `skills/veille-style/reference-redaction.md`: the writing reference was a transcript of a third-party video and cannot be redistributed. The file explains what to put there.
 - `docs/criteres-juges.md`: the scoring grid used by the verifiers, referenced by `veille-launch-researcher`, is not part of this release.
-- The optional domain-memory scripts (`veille-memory.py`, `build-source-ledger.py`, `build-watch-preferences.py`) referenced by `veille-start` and `veille-publish`: the steps that call them are skipped when `VEILLE_SCRIPTS` is empty.
+- The optional domain-memory scripts (`memoire_domaine.py`, `carnet_sources.py`, `preferences_veille.py`) referenced by `veille-start` and `veille-publish`: the steps that call them are skipped when `VEILLE_SCRIPTS` is empty.
 
 ## License
 

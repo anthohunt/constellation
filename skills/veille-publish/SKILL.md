@@ -249,7 +249,7 @@ Les non-gardés restent dans `state/passants-raw.jsonl` du workspace — réutil
 2. **Carnet de sources** — apprend QUELLES sources donnent des findings aimés. Pré-requis : `findings-sources.json` du run + ratings synced.
    ```bash
    scp "<BASE>/findings-sources.json" $VEILLE_SERVER:/tmp/veille-fs-<watch>.json
-   ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/build-source-ledger.py <watch> --owner <owner> --run-dir /tmp/srcled-<watch> --run-id <run-id>"
+   ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/carnet_sources.py <watch> --owner <owner> --run-dir /tmp/srcled-<watch> --run-id <run-id>"
    ```
    Note ≥7 (ou tier Excellent/Cool) → la source monte (`trusted` quand yield≥3) ; ≤4 (ou Bof/Inutile) → descend ; décroissance des sources muettes. Récap 1 ligne : « Carnet sources <watch> : +X promues, −Y rétrogradées, Z trusted. »
 
@@ -258,18 +258,18 @@ Les non-gardés restent dans `state/passants-raw.jsonl` du workspace — réutil
 **C'est le pas qui rend la veille cumulative** (ferme la boucle lue en `/veille-start`). Un agent **memory-updater** réécrit l'état distillé du domaine à partir de CE run.
 
 **Entrées** (toutes siloed owner) :
-- Mémoire actuelle : `owners/<owner>/db/memory/<watch>.json` (via `veille-memory.py show <owner> <watch>`).
+- Mémoire actuelle : `owners/<owner>/db/memory/<watch>.json` (via `memoire_domaine.py show <owner> <watch>`).
 - Les **gardés** de ce run + leurs **tags de continuité** (`NEW`/`MÀJ`/`SUITE`/`PROMEUT`).
 - Les **verdicts de feedback** de ce run : tiers + commentaires (depuis le rapport `db/feedback-reports/<run-id>.md`).
 
-**Ce que l'agent écrit** (réécrit le JSON entier, schéma dans `veille-memory.py` → `SCHEMA`) :
+**Ce que l'agent écrit** (réécrit le JSON entier, schéma dans `memoire_domaine.py` → `SCHEMA`) :
 - **entities** : ajoute/actualise les acteurs récurrents (state à jour, facts, last_run) ; passe en `dormant` ceux qu'aucun run récent n'a touchés.
 - **watchlist** : les commentaires qui indiquent des sujets à creuser plus tard atterrissent ici (signal `building`/`seed`). Un signal existant re-vu ce run → `times_seen++` et maturité qui monte. Un signal **matérialisé** (finding `PROMEUT:` publié) → `status: promoted`. Un signal mort/périmé → `dead`.
 - **covered** : append les findings de ce run avec `{title, run, tier, comment}` (anti-répétition + lignée pour les « suite/màj » futurs).
 
 **Exécution** :
 1. Spawn 1 agent memory-updater (`mode: bypassPermissions`), modèle tier ≠ Publisher. Il lit les entrées, réécrit `owners/<owner>/db/memory/<watch>.json`, **compact** (ne gonfle pas : fusionne, élague les entités mortes au-delà de ~20).
-2. Bookkeeping déterministe : `ssh … "python3 $VEILLE_SCRIPTS/veille-memory.py note-run <owner> <watch> --run <run-id> && python3 $VEILLE_SCRIPTS/veille-memory.py validate <owner> <watch> && python3 $VEILLE_SCRIPTS/veille-memory.py brief <owner> <watch>"`.
+2. Bookkeeping déterministe : `ssh … "python3 $VEILLE_SCRIPTS/memoire_domaine.py note-run <owner> <watch> --run <run-id> && python3 $VEILLE_SCRIPTS/memoire_domaine.py validate <owner> <watch> && python3 $VEILLE_SCRIPTS/memoire_domaine.py brief <owner> <watch>"`.
 3. Le `validate` doit dire VALID ; sinon renvoyer l'agent corriger. Le brief rendu = ce que le PROCHAIN run lira.
 
 **Récap 1 ligne** au lecteur : « Mémoire domaine <watch> : <±E> entités, watchlist <open/promoted/dead>, <C> covered ajoutés. »
