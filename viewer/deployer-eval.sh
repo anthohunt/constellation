@@ -95,6 +95,10 @@ MD5_LOCAL=$(md5sum "$LIVRABLE" | cut -d' ' -f1)
 MD5_SERVI=$(curl -s -m 40 "$BASEURL/constellation-data.json" | md5sum | cut -d' ' -f1)
 NODES=$(python3 -c "import json;print(len(json.load(open('$LIVRABLE'))['nodes']))" 2>/dev/null || echo '?')
 
+if [ "$(curl -s -o /dev/null -m 10 -w "%{http_code}" "$BASEURL/")" = "000" ]; then
+  echo "RESUME : site injoignable a $BASEURL — les fichiers sont poses dans $DEST, mais rien n'est servi" >&2
+  exit 1
+fi
 if [ "$MD5_LOCAL" = "$MD5_SERVI" ]; then
   echo "RESUME : $NODES signaux servis, md5 conforme — $BASEURL/"
 else

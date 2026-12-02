@@ -1,0 +1,11 @@
+# Python 3.10+ ; le site (server/) n'a besoin que de Node.js 22, sans paquet npm.
+#
+# Validateurs d'étape : départage des formes accentuées (pipeline/accents_fr.py).
+# Sans lui, le correcteur s'abstient sur les mots ambigus.
+wordfreq>=3.1
+#
+# Transcription des vidéos et podcasts pendant la chasse (veille-transcript), facultatif :
+# faster-whisper>=1.0
+# yt-dlp>=2024.1
+#
+# Outils système (pas pip) : aspell et aspell-fr (lexique des validateurs), ffmpeg (transcription).

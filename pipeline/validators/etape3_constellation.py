@@ -19,7 +19,7 @@ Contrats vérifiés (voir templates/brief-monteur.md et brief-synthetiseur.md) :
 
 Retour : liste de strings, une par contrat cassé.
 """
-import re, json, re, pathlib, collections
+import re, json, pathlib, collections
 
 TIERS_VALIDES = {'Excellent', 'Cool', 'Intéressant', 'Neutre', 'Bof', 'Inutile'}
 # TIERS_VIEWER = ceux que constellation.html sait rendre (const TIERS = [...] ligne ~948).
