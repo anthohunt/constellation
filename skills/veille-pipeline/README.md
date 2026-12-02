@@ -1,6 +1,4 @@
-# Watch pipeline: design README
-
-> This document is in French.
+# Pipeline de veille : le pourquoi des choix
 
 > **Ce qu'est ce document.** Le **pourquoi** de la pipeline veille : ce que chaque décision de
 > design cherche à obtenir, et la référence qui l'appuie. Il ne dit pas *comment* on exécute —
@@ -178,7 +176,7 @@ contrôle humain est **interchangeable** : l'expert *ou* le client peut piloter 
 ### La vérification — après chaque étape
 
 - **Un agent frais par transcript, aucun n'a participé au travail qu'il juge.**
-  *Pourquoi :* un modèle qui juge sa propre prose se sur-note (self-preference marqué) ; le
+  *Pourquoi :* un modèle qui juge sa propre prose se sur-note (self-préférence marqué) ; le
   feedback **externe** corrige, l'introspection non.
   *Réf :* Panickssery et al., NeurIPS 2024 · Gou et al., CRITIC, ICLR 2024 vs Huang et al., 2024.
 
@@ -253,7 +251,7 @@ contrôle humain est **interchangeable** : l'expert *ou* le client peut piloter 
 
 - **Aucun dialogue pendant l'étape.** Le rapport dit ce qui a été écrit et avec quel score ; le
   lecteur conteste après coup.
-  *Réf :* **à sourcer** — human-in-the-loop / preference learning. *Trou assumé : cette étape
+  *Réf :* **à sourcer** — human-in-the-loop / préférence learning. *Trou assumé : cette étape
   n'a pas encore d'ancrage littérature formel comme les autres.*
 
 ### Étape 7 — Publier

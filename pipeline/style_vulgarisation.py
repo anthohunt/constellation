@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """Controle C22 — le style de vulgarisation, mesure par mesure.
 
-Le modele de style vit dans `veille-style` : huit
-gestes, chacun avec son test. Regle generale de la pipeline, commune a tous les
-owners. Quatre mesures, calees sur des essentiels reels et sur les tags que le
+Le modèle de style vit dans `veille-style` : huit
+gestes, chacun avec son test. Regle générale de la pipeline, commune a tous les
+owners. Quatre mesures, calees sur des essentiels réels et sur les tags que le
 lecteur y a poses :
 
-  1. GLOSE  — un terme d'architecture arrive nu, sans etre explique a sa premiere
+  1. GLOSE  — un terme d'architecture arrive nu, sans être explique a sa première
               occurrence.
   2. DENSITE — l'essentiel introduit plus de trois notions techniques. C'est la
               mesure qui attrape les textes tagges « troptechnique » : ils
@@ -18,34 +18,34 @@ lecteur y a poses :
               ce que ca n'implique PAS.
 
 CE QUE CE MODULE NE SAIT PAS FAIRE, ET POURQUOI C'EST ECRIT ICI.
-« Trop technique » ne se lit pas dans un motif de surface. Deux mesures ont ete
-essayees sur des essentiels reels et ecartees :
-  - le lexique de jargon seul : precision parfaite mais rappel 2/7 — la moitie des
+« Trop technique » ne se lit pas dans un motif de surface. Deux mesures ont été
+essayées sur des essentiels réels et écartées :
+  - le lexique de jargon seul : précision parfaite mais rappel 2/7 — la moitié des
     essentiels juges trop techniques glosent chaque terme correctement
     (Langevin, laplacien, reservoir computing : tous gloses, tous tagges) ;
   - le comptage des gloses : ne separe rien du tout (moyenne 4,3 chez les tagges
     contre 3,2 chez les autres, et un finding classe « Excellent » en porte cinq).
 Le lexique reste donc un filet grossier, volontairement peu bruyant. Le jugement
 « est-ce que j'ai du avaler trop de notions ? » appartient a la relecture profane
-(C17) : c'est un lecteur frais qui compte, pas une expression reguliere.
+(C17) : c'est un lecteur frais qui compte, pas une expression régulière.
 
-Les cinq gestes restants (definir par la fonction, entrer par la fausse impression,
-enumerer du concret, repeter trois fois, l'anti-exemple) relevent de la meme
+Les cinq gestes restants (définir par la fonction, entrer par la fausse impression,
+énumérer du concret, répéter trois fois, l'anti-exemple) relèvent de la même
 relecture : ils se jugent, ils ne se comptent pas.
 
-Meme module pour l'etape 3 (essentiels) et l'etape 6 (digest, newsletter, resumes) :
-un seul style, un seul controle.
+Même module pour l'étape 3 (essentiels) et l'étape 6 (digest, newsletter, résumés) :
+un seul style, un seul contrôle.
 """
 
 import re
 import unicodedata
 
 # ---------------------------------------------------------------- jargon connu
-# Termes d'architecture / de methode qui exigent une glose a la premiere
-# occurrence. La liste s'etend a chaque run ou un terme passe nu : c'est le
-# journal des mots qui ont deja bloque un lecteur.
+# Termes d'architecture / de méthode qui exigent une glose a la première
+# occurrence. La liste s'étend a chaque run ou un terme passe nu : c'est le
+# journal des mots qui ont déjà bloque un lecteur.
 JARGON = [
-    # architectures et methodes
+    # architectures et méthodes
     'VLA', 'GRPO', 'PPO', 'DPO', 'RLHF', 'RLAIF', 'MoE', 'mixture-of-experts',
     'JEPA', 'V-JEPA', 'world model', 'modele du monde', 'autoregressif',
     'autoregressive', 'diffusion', 'transformer diffusion', 'latent', 'espace latent',
@@ -59,7 +59,7 @@ JARGON = [
     'HBM', 'HBM3', 'HBM4', 'CoWoS', 'TF32', 'FP8', 'FP16', 'BF16', 'NVLink',
     'kernel CUDA', 'CUDA', 'interconnexion', 'H100-equivalent', 'petaflop',
     'exaflop', 'wafer', 'lithographie', 'nanometre', 'yield',
-    # eval et securite
+    # eval et sécurité
     'SWE-bench', 'MMLU', 'ARC-AGI', 'red-teaming', 'jailbreak', 'prompt injection',
     'sandbox', 'cache-poisoning', 'exfiltration', 'alignement', 'alignment',
     'interpretabilite', 'sparse autoencoder', 'steering', 'eval',
@@ -129,12 +129,12 @@ def jargon_nu(txt, jargon=None):
         if terme.lower() in JARGON_DISPENSE:
             continue
         tp = _plat(terme)
-        # premiere occurrence, en mot entier
+        # première occurrence, en mot entier
         m = re.search(r'(?<![\w-])' + re.escape(tp) + r'(?![\w-])', plat)
         if not m:
             continue
         i, j = m.start(), m.end()
-        # fenetre de glose : ce qui suit immediatement, ou l'apposition qui precede
+        # fenetre de glose : ce qui suit immédiatement, ou l'apposition qui precede
         apres = nu[j:j + 90]
         avant = nu[max(0, i - 90):i]
         glose = (re.match(r'\s*' + GLOSE_OUVRANTE, apres, re.I)
@@ -156,8 +156,8 @@ def notions_techniques(txt, jargon=None):
     return vus
 
 
-# Plafond de notions par essentiel. Cale sur des essentiels reels : au-dessus de
-# trois, les textes concernes sont exactement ceux que le lecteur a tagges
+# Plafond de notions par essentiel. Cale sur des essentiels réels : au-dessus de
+# trois, les textes concernés sont exactement ceux que le lecteur a tagges
 # « troptechnique », sans faux positif. Le plafond descendra a deux si les runs
 # montrent que deux notions suffisent a bloquer la lecture.
 NOTIONS_MAX = 3
@@ -181,9 +181,9 @@ def fort_sans_borne(txt):
 
 
 # Plafond de longueur d'un essentiel, en mots. L'enveloppe habituelle de la veille
-# est serree (181-213 mots) : les huit gestes s'y logent, ils ne l'agrandissent pas. Ce qu'on gagne en supprimant les
-# termes a expliquer paie l'entree par la fausse impression. Le plafond ne
-# s'applique QU'AUX essentiels (etape 3) : une section de digest a sa propre taille.
+# est serrée (181-213 mots) : les huit gestes s'y logent, ils ne l'agrandissent pas. Ce qu'on gagne en supprimant les
+# termes a expliquer paie l'entrée par la fausse impression. Le plafond ne
+# s'applique QU'AUX essentiels (étape 3) : une section de digest a sa propre taille.
 # Pas de plafond de longueur : ce qui se juge est la lecture, pas le compte.
 # Conserve a zero pour les appelants qui l'importent encore.
 MOTS_MAX_ESSENTIEL = 0
@@ -209,8 +209,8 @@ def chevilles_repetees(txt):
 _MOIS = (r'janvier|f\u00e9vrier|mars|avril|mai|juin|juillet|ao\u00fbt|septembre|'
          r'octobre|novembre|d\u00e9cembre')
 
-# Au-dela de ce seuil, le lecteur retient plus de noms qu'il ne suit d'idees.
-# Mesure : le texte de reference se tient a 3,0 ; un essentiel compresse monte a 14.
+# Au-dela de ce seuil, le lecteur retient plus de noms qu'il ne suit d'idées.
+# Mesure : le texte de référence se tient a 3,0 ; un essentiel compresse monte a 14.
 DENSITE_MAX = 5.0
 
 
@@ -300,12 +300,12 @@ def controler(txt, etiquette='texte', seuil_longueur=200, mots_max=None):
 
 
 def controler_document(brut, etiquette='document', seuil_longueur=200):
-    """Meme controle, applique SECTION PAR SECTION a un document redige.
+    """Meme contrôle, applique SECTION PAR SECTION a un document rédigé.
 
-    Un digest ou une newsletter agrege une dizaine de findings : mesurer la
-    densite de notions sur le fichier entier n'a pas de sens, le plafond y serait
+    Un digest ou une newsletter agrégé une dizaine de findings : mesurer la
+    densité de notions sur le fichier entier n'a pas de sens, le plafond y serait
     depasse par construction. Ce qui compte, c'est ce que le lecteur doit tenir en
-    tete dans UN bloc. On decoupe donc sur les titres, et chaque section est jugee
+    tête dans UN bloc. On decoupe donc sur les titres, et chaque section est jugée
     comme un essentiel.
     """
     txt = brut or ''

@@ -9,9 +9,9 @@
   "use strict";
   if (window.__signalerPose) return;               // idempotent : un seul module par page
   window.__signalerPose = true;
-  /* Les constellations de demonstration de la page d'accueil sont les MEMES pages,
-     incrustees dans un cadre. Un bouton de signalement y serait minuscule, en double
-     avec celui de la page hote, et pointerait sur une demo. On ne se pose pas la. */
+  /* Les constellations de démonstration de la page d'accueil sont les MEMES pages,
+     incrustées dans un cadre. Un bouton de signalement y serait minuscule, en double
+     avec celui de la page hôte, et pointerait sur une demo. On ne se pose pas la. */
   try {
     var p0 = new URLSearchParams(location.search);
     if (p0.get("embed") === "1" || p0.get("face") === "1" || window.top !== window.self) return;
@@ -75,7 +75,7 @@
   var CSS = ''
     + ':host{all:initial}'
     + '*{box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
-    /* La pastille ne doit se poser sur AUCUNE barre d action : les pages declarent
+    /* La pastille ne doit se poser sur AUCUNE barre d action : les pages déclarent
        la hauteur a laisser libre (--signaler-bas), et le bandeau de consentement
        annonce la sienne (--ph-bandeau). Les deux s additionnent. */
     + '.b{position:fixed;right:18px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;'
@@ -249,9 +249,9 @@
     pri.focus();
   }
 
-  /* La langue change en cours de visite sur ces pages (bascule FR/EN). Plutot que de
-     demander a chaque page de nous prevenir, on regarde <html lang> : c'est le seul
-     endroit que les deux surfaces mettent deja a jour. */
+  /* La langue change en cours de visite sur ces pages (bascule FR/EN). Plutôt que de
+     demander a chaque page de nous prévenir, on regarde <html lang> : c'est le seul
+     endroit que les deux surfaces mettent déjà a jour. */
   try {
     new MutationObserver(function () { t = T[lang()]; majBouton(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

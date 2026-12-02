@@ -19,7 +19,7 @@ import json, re, pathlib
 
 
 def _couverture_regles(ws, errs):
-    # C6 — les regles d'axe validees par le lecteur ont-elles guide les recherches ?
+    # C6 — les règles d'axe validées par le lecteur ont-elles guide les recherches ?
     regles_f = None
     for cand in (ws / 'state' / 'regles-axes.json', ws / 'regles-axes.json'):
         if cand.exists():
@@ -37,7 +37,7 @@ def _couverture_regles(ws, errs):
                 except Exception: effort = None
                 break
         if R and effort:
-            # les requetes, tous chasseurs confondus et par chasseur
+            # les requêtes, tous chasseurs confondus et par chasseur
             par_chasseur = {}
             for c in (effort.get('par_chasseur') or []):
                 nom = (c.get('chasseur') or '').lower()
@@ -63,7 +63,7 @@ def _couverture_regles(ws, errs):
 def validate(workspace):
     errs = []
     ws = pathlib.Path(workspace)
-    _couverture_regles(ws, errs)   # independant du format des lots : evalue d'emblee
+    _couverture_regles(ws, errs)   # indépendant du format des lots : evalue d'emblée
 
     # les lots à vérifier sont ceux que la chasse a rendus
     pistes_files = sorted(ws.glob('pistes-*-T*.md')) + sorted((ws / 'notes').glob('pistes-*-T*.md'))
@@ -81,7 +81,7 @@ def validate(workspace):
     # C2 — notes-<chasseur>-T<n>.json
     for chasseur, tour in sorted(chasseurs_tours):
         # le lot peut vivre a la racine du workspace ou sous state/ : c'est le
-        # meme livrable, l'emplacement n'est pas un critere de qualite
+        # même livrable, l'emplacement n'est pas un critère de qualité
         notes_file = next((c for c in (ws / f'notes-{chasseur}-T{tour}.json',
                                        ws / 'state' / f'notes-{chasseur}-T{tour}.json')
                            if c.exists()), ws / f'notes-{chasseur}-T{tour}.json')
@@ -105,7 +105,7 @@ def validate(workspace):
                 continue
             pid = p.get('id') or p.get('fid') or '?'
 
-            # verdict : explicite, ou deduit des eliminatoires + du passage de barre
+            # verdict : explicite, ou déduit des éliminatoires + du passage de barre
             verdict = p.get('verdict')
             if verdict is None:
                 elim = p.get('elim') or {}
@@ -118,7 +118,7 @@ def validate(workspace):
                 continue
             passants.add(pid)
 
-            # C3 — les 5 notes, chacune chiffree ET justifiee
+            # C3 — les 5 notes, chacune chiffrée ET justifiée
             notes = p.get('notes') or {}
             justif_a_part = p.get('justifications') or {}
             valeurs = {}
@@ -137,7 +137,7 @@ def validate(workspace):
                 errs.append(f"C3: piste `{pid}` PASSANT — les 5 notes sont a 0 "
                             f"(placeholder par defaut, scores non joints)")
 
-            # C4 — le titre doit avoir ete rejuge
+            # C4 — le titre doit avoir été rejuge
             if not any(k in p for k in ('titre_a_revoir', 'titre_revu', 'titre_propose')):
                 errs.append(f"C4: piste `{pid}` PASSANT — aucun avis sur le titre "
                             f"(`titre_a_revoir` attendu)")

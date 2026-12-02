@@ -30,6 +30,9 @@
   header .hdr-profil:hover{background:rgba(127,176,255,.15);color:#fff}
 
   /* mode vitrine : plus de chrome, plus de curseur de manipulation */
+  html.embed.demo .lb{pointer-events:auto!important}
+  html.embed.demo #gl{cursor:grab!important}
+  html.embed #langbtn,html.embed .langbtn,html.embed #lang,
   html.embed header,html.embed #nav,html.embed #helpbtn,html.embed #keys,
   html.embed #recentrer,html.embed aside,html.embed #filname{display:none!important}
   html.embed #gl{cursor:default}
@@ -685,6 +688,22 @@ const DZ=1500;
 /* mode vitrine : la constellation cadrée en enfilade, sans commandes — utilisé par l'accueil */
 const EMBED=(new URLSearchParams(location.search)).get('embed')==='1';
 if(EMBED)document.documentElement.classList.add('embed');
+/* ?face=1 : incrustation FIXE, vue de face — une constellation qui tourne toute seule
+   dans une page d'accueil se lit mal et attire l'oeil au mauvais endroit. */
+const FACE=(new URLSearchParams(location.search)).get('face')==='1';
+/* ?demo=1 : copie de demonstration. On peut tout manipuler, rien ne sort du navigateur
+   — les notes vivent sous une cle a part et aucun envoi ne part au serveur. */
+const DEMO=(new URLSearchParams(location.search)).get('demo')==='1';
+if(DEMO){
+  document.documentElement.classList.add('demo');
+  const _fetch=window.fetch;
+  window.fetch=function(u,o){
+    const url=String(u&&u.url||u||'');
+    if(/\/api\//.test(url) && o && /post/i.test(o.method||''))
+      return Promise.resolve(new Response('{"ok":true,"demo":true}',{status:200,headers:{'content-type':'application/json'}}));
+    return _fetch.apply(this,arguments);
+  };
+}
 /* ANTIOVERLAP-2026 : hook de test non-intrusif (positions+tailles reelles des noeuds), inactif sans ?ovtest=1 */
 const OVTEST=(new URLSearchParams(location.search)).get('ovtest')==='1';
 if(OVTEST)window.__OVNODES=[];
@@ -734,7 +753,7 @@ function charger(){
   document.getElementById('loading').style.display='flex';
   fetch('constellation-data.json',{cache:'no-cache'})
     .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-    .then(d=>{D=d;CLE='constel-notes-'+D.watch+'-'+(D.runs&&D.runs[0]||'run');CLE_AXES='constel-profil-'+D.watch+'-'+(D.runs&&D.runs[0]||'run');Object.keys(STORE).forEach(k=>delete STORE[k]);try{Object.assign(STORE,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch(e){}VUS.clear();Object.keys(STORE).forEach(k=>{if(k.indexOf('vu::')===0)VUS.add(k.slice(4));});try{localStorage.removeItem('constel-notes-ai-watch-run');localStorage.removeItem('constel-profil-ai-watch-run');}catch(e){}demarrer();})
+    .then(d=>{D=d;CLE=(DEMO?'demo-':'')+'constel-notes-'+D.watch+'-'+(D.runs&&D.runs[0]||'run');CLE_AXES=(DEMO?'demo-':'')+'constel-profil-'+D.watch+'-'+(D.runs&&D.runs[0]||'run');Object.keys(STORE).forEach(k=>delete STORE[k]);try{Object.assign(STORE,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch(e){}VUS.clear();Object.keys(STORE).forEach(k=>{if(k.indexOf('vu::')===0)VUS.add(k.slice(4));});try{localStorage.removeItem('constel-notes-ai-watch-run');localStorage.removeItem('constel-profil-ai-watch-run');}catch(e){}demarrer();})
     .catch(e=>{
       document.getElementById('loading').style.display='none';
       document.getElementById('erreurtxt').textContent="Données indisponibles ("+e.message+").";
@@ -772,7 +791,7 @@ async function demarrer(){
   if(typeof D!=="undefined"&&D&&D.mode==="publish")document.documentElement.classList.add("pub");
   initTrois(); construire(); construireNav(); marquerNotes(); majEpaisseurs();
   /*légende core-edge retirée (Le lecteur)*/
-  if(EMBED){ active=D.runs.length-1; cadrerVitrine(); } else { allerA(active,true); }
+  if(EMBED&&!DEMO){ active=D.runs.length-1; FACE?cadrerFace():cadrerVitrine(); } else { if(EMBED&&FACE){ cadrerFace(); ctl.enabled=true; } else allerA(active,true); }
   // MOBILE-2026 : sans cet appel, les etiquettes des livraisons voisines restent affichees
   // jusqu'au premier deplacement de camera — trois titres superposes au chargement.
   majProfondeur();
@@ -1619,6 +1638,12 @@ function volerA(cible,d){
   })(performance.now());
 }
 /* ---- vitrine : vue en enfilade, orbite lente, aucune interaction ---- */
+function cadrerFace(){
+  ctl.enabled=false;
+  const z=zPlane(D.runs.length-1);
+  ctl.target.set(0,0,z);
+  cam.position.set(0,0,z+3750); cam.up.set(0,1,0); cam.lookAt(ctl.target);
+}
 function cadrerVitrine(){
   ctl.enabled=false;
   const zRecent=zPlane(D.runs.length-1), zAncien=zPlane(0);
@@ -2989,11 +3014,22 @@ document.getElementById('exportbtn').onclick=finirNotation;
 })();
 
 let enPause=false;
-addEventListener('message',e=>{ if(e.data==='pause')enPause=true; if(e.data==='reprise')enPause=false; });
+addEventListener('message',e=>{ if(e.data==='pause')enPause=true; if(e.data==='reprise')enPause=false;
+  /* La page qui nous incruste peut faire tourner la caméra : un visiteur doit pouvoir
+     tourner autour de la constellation sans entrer dedans. */
+  const d=e&&e.data;
+  if(d && typeof d==='object' && d.type==='tourner'){
+    try{
+      const t=ctl.target, vx=cam.position.x-t.x, vz=cam.position.z-t.z;
+      const r=Math.hypot(vx,vz), a=Math.atan2(vx,vz)+(+d.d||0);
+      cam.position.x=t.x+Math.sin(a)*r; cam.position.z=t.z+Math.cos(a)*r; cam.lookAt(t);
+    }catch(err){}
+  }
+});
 function animer(){
   requestAnimationFrame(animer);
   if(enPause) return;   /* la vitrine ne consomme rien quand elle est hors ecran */
-  if(EMBED){ orbA+=0.00028; majVitrine(); } else { ctl.update(); }
+  if(EMBED&&!DEMO){ if(!FACE){ orbA+=0.00028; majVitrine(); } } else { ctl.update(); }
   if(animer._plansActif!==active){          // les rayons ne changent qu'ici
     animer._plansActif=active;
     plans.forEach(p=>{
@@ -3186,6 +3222,7 @@ html.pub #lang-toggle{top:14px}
   // FR→EN direct string replacement map (for dynamic text we can't tag)
   // Keep keys ordered longest-first to avoid partial-match collisions.
   const FR_TO_EN = [
+    ['Neutre','Neutral'],          /* le seul cran de l'echelle qui restait en francais */
     ["Vue de la constellation", "Constellation view"],
     ["Changer de langue", "Toggle language"],
     ["Rejouer le tutoriel", "Replay walkthrough"],
@@ -3356,6 +3393,10 @@ html.pub #lang-toggle{top:14px}
 
   // Detect INITIAL language of the loaded data (fr default; if English content detected on core, en)
   function detectInitialLang(){
+    /* Passee dans l'URL, la langue prime : une page incrustee suit celle qui l'accueille,
+       sans toucher a la preference enregistree du lecteur. */
+    const qs=(new URLSearchParams(location.search)).get('lang');
+    if(qs==='en'||qs==='fr') return qs;
     // First priority: user preference from localStorage
     const stored = localStorage.getItem('constel-lang');
     if(stored==='en'||stored==='fr') return stored;
@@ -4742,6 +4783,8 @@ html.pub #lang-toggle{top:14px}
 
   const WT_SEEN_KEY = 'constel-walkthrough-v2-seen'; // gitleaks:allow (nom de cle localStorage, pas un secret)
   function startWalkthrough(){
+    // incruste dans une autre page : on montre la constellation, pas un didacticiel
+    if(document.documentElement.classList.contains('embed'))return;
     if(localStorage.getItem(WT_SEEN_KEY))return;
     let tries=0;
     const iv = setInterval(()=>{

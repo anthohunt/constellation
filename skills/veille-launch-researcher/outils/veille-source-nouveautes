@@ -3,21 +3,21 @@
 #
 #   veille-source-nouveautes <url-de-la-source> <fraicheur> [archives.json]
 #
-#   fraicheur : 48h | semaine | mois | trimestre | annee   (celle de l'axe)
+#   fraicheur : 48h | semaine | mois | trimestre | année   (celle de l'axe)
 #
-# POURQUOI CETTE COMMANDE. Une source nommee ne se « consulte » pas, elle
-# s'ENUMERE. Sans enumeration, un chasseur ouvre la page d'accueil de la chaine,
+# POURQUOI CETTE COMMANDE. Une source nommée ne se « consulte » pas, elle
+# s'ENUMERE. Sans énumération, un chasseur ouvre la page d'accueil de la chaine,
 # tombe sur ce que l'algorithme y met, et rate ce qui est sorti la veille. Et
-# sans ecart aux archives, chaque run reprend les memes publications : le
-# lecteur relit les memes histoires et croit que rien n'a bouge.
+# sans écart aux archives, chaque run reprend les mêmes publications : le
+# lecteur relit les mêmes histoires et croit que rien n'a bouge.
 #
 # Une chaine YouTube s'enumere par son FLUX (feeds/videos.xml) : quinze
-# publications AVEC leur date, en une requete, sans quota. La page d'accueil,
+# publications AVEC leur date, en une requête, sans quota. La page d'accueil,
 # elle, ne date rien et montre ce que l'algorithme decide.
 #
-# Rend une ligne par publication NEUVE, la plus recente d'abord :
+# Rend une ligne par publication NEUVE, la plus récente d'abord :
 #   <date ISO> <TAB> <url> <TAB> <titre>
-# Sortie vide = rien de neuf dans la fenetre. C'est un resultat valide.
+# Sortie vide = rien de neuf dans la fenetre. C'est un résultat valide.
 set -uo pipefail
 
 URL="${1:?usage: veille-source-nouveautes <url> <fraicheur> [archives.json]}"
@@ -49,5 +49,5 @@ if printf '%s' "$URL" | grep -qiE 'youtube\.com|youtu\.be'; then
 fi
 
 curl -sL -m 40 -A "$UA" "$FLUX" \
-  | python3 "$OUTILS/parse-flux.py" \
-  | python3 "$OUTILS/filtrer-nouveautes.py" "$DEPUIS" "$ARCHIVES"
+  | python3 "$OUTILS/lire_flux.py" \
+  | python3 "$OUTILS/filtrer_nouveautes.py" "$DEPUIS" "$ARCHIVES"

@@ -2,16 +2,16 @@
 """etat-run.py — l'inventaire d'une run, en UN appel.
 
 Pourquoi cet outil existe : sur une run complete, 153 des 452 commandes des trois
-gros nœuds etaient des scripts Python jetables, reecrits a chaque fois pour
-recompter les memes choses — combien de findings, quels champs manquent, quelle
+gros nœuds étaient des scripts Python jetables, reecrits a chaque fois pour
+recompter les mêmes choses — combien de findings, quels champs manquent, quelle
 longueur fait cet essentiel, quel est le md5 de ce fichier. Un tour de parole par
-question, et chaque tour renvoie tout l'historique au modele.
+question, et chaque tour renvoie tout l'historique au modèle.
 
 Il rend en UNE fois ce que ces scripts recalculaient : les comptes, les champs
-presents et manquants, les longueurs, les empreintes. L'agent lit, il n'ecrit plus.
+présents et manquants, les longueurs, les empreintes. L'agent lit, il n'écrit plus.
 
     etat-run.py <workspace> [--json] [--seulement findings|retenus|essentiels|fichiers]
-    etat-run.py <workspace> --element G01        # tout ce qu'on sait d'un element
+    etat-run.py <workspace> --element G01        # tout ce qu'on sait d'un élément
     etat-run.py <workspace> --champs essentiel_fr,titre_en   # qui les porte, qui non
 """
 import argparse, collections, datetime, hashlib, json, os, pathlib, sys
@@ -56,7 +56,7 @@ def inventaire_liste(elems, nom):
            'champs_sur_tous': sorted(tous),
            'champs_partiels': dict(sorted(partiels.items(), key=lambda x: -x[1]))}
     # On ne repartit que des valeurs SCALAIRES : compter des dictionnaires rend une
-    # ligne par element, ce qui deverse le fichier au lieu de le resumer.
+    # ligne par élément, ce qui deverse le fichier au lieu de le résumer.
     for cle in ('tier', 'axe', 'role', 'freshness', 'verdict', 'lien', 'tour'):
         c = collections.Counter(
             str(e.get(cle)) for e in elems
@@ -178,7 +178,7 @@ def main():
         print(json.dumps(rap, ensure_ascii=False, indent=1))
         return 0
 
-    # sortie lisible : ce qu'on veut voir sans deplier un JSON
+    # sortie lisible : ce qu'on veut voir sans déplier un JSON
     for nom in ('findings', 'retenus', 'essentiels'):
         b = rap.get(nom)
         if not b:

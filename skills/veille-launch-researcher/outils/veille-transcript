@@ -6,8 +6,8 @@
 # Une page ne porte pas ce qui est dit : titre, description, et rien d'autre.
 # Un agent qui la « lit » rapporte le resume de l'auteur, jamais le contenu.
 #
-# TROIS VOIES, prises dans cet ordre. Aucune ne depend d'une machine tierce
-# sauf la derniere, qui n'est qu'un filet.
+# TROIS VOIES, prises dans cet ordre. Aucune ne dépend d'une machine tierce
+# sauf la dernière, qui n'est qu'un filet.
 #
 # 1. YOUTUBE — la piste automatique DANS LA LANGUE DE LA VIDEO (suffixe
 #    `-orig`). YouTube ferme toute adresse de datacentre, donc la demande sort
@@ -16,28 +16,28 @@
 #
 #    POURQUOI LA PISTE `-orig`, ET PAS « fr ». Le 429 « Too Many Requests » ne
 #    frappe QUE les sous-titres AUTO-TRADUITS — demander « fr » sur une video
-#    anglaise declenche une traduction a la volee, et c'est elle qui est
-#    limitee. La piste d'origine, elle, se sert sans quota. YouTube en genere
+#    anglaise declenche une traduction a la volée, et c'est elle qui est
+#    limitée. La piste d'origine, elle, se sert sans quota. YouTube en génère
 #    une pour presque toute video : c'est la voie normale, pas un cas de
-#    chance. *Mesure : la meme recuperation a coute 351 s en reessais sur la
+#    chance. *Mesure : la même récupération a coute 351 s en reessais sur la
 #    piste traduite, contre quelques secondes sur la piste d'origine.*
 #
 # 2. TOUT LE RESTE, ET YOUTUBE SANS SOUS-TITRES — le serveur telecharge le son,
 #    le transcrit en local (faster-whisper, CPU), puis EFFACE. Rien ne sort,
-#    rien ne se paie. Mesure : 60 s d'audio en ~10 s avec le modele `base`.
+#    rien ne se paie. Mesure : 60 s d'audio en ~10 s avec le modèle `base`.
 #
 # 3. FILET — si WARP est coupe, la demande passe par une machine qui sort en
-#    adresse residentielle. Jamais necessaire tant que 1 et 2 tiennent.
+#    adresse résidentielle. Jamais nécessaire tant que 1 et 2 tiennent.
 #
 # Rend le texte sur stdout, sans horodatage ni balise.
 #   0 = texte obtenu · 3 = aucune voie disponible · 4 = pas de texte a cette adresse
-# Un agent qui recoit 3 ou 4 CONSIGNE le fait et n'invente rien depuis la page.
+# Un agent qui reçoit 3 ou 4 CONSIGNE le fait et n'invente rien depuis la page.
 set -uo pipefail
 
 URL="${1:?usage: veille-transcript <url>}"
 MODELE="${VEILLE_WHISPER:-small}"
 PROXY="${VEILLE_PROXY:-socks5://127.0.0.1:40000}"
-RELAIS="${VEILLE_RELAIS:-}"   # ex. utilisateur@machine-relais (Windows) ; vide = voie 3 coupee
+RELAIS="${VEILLE_RELAIS:-}"   # ex. utilisateur@machine-relais (Windows) ; vide = voie 3 coupée
 CLE="${VEILLE_RELAIS_CLE:-$HOME/.ssh/id_rsa_tunnel}"
 YTDLP="${YTDLP:-/usr/local/bin/yt-dlp}"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
@@ -90,13 +90,13 @@ if est_youtube; then
     F=$(ls "$TMP"/y.*.vtt 2>/dev/null | head -1)
     if [ -s "${F:-}" ]; then cat "$F" | nettoyer_vtt; exit 0; fi
   fi
-  # pas de piste utilisable : on prend le son et on le transcrit nous-memes
+  # pas de piste utilisable : on prend le son et on le transcrit nous-mêmes
   "$YTDLP" --proxy "$PROXY" --impersonate chrome -q -f "bestaudio/best" \
     -o "$TMP/m.%(ext)s" "$URL" >/dev/null 2>&1
   M=$(ls "$TMP"/m.* 2>/dev/null | head -1)
   if [ -s "${M:-}" ]; then transcrire_le_son "$M"; exit $?; fi
 else
-  # ── Voie 2 : tout le reste — on fait le travail nous-memes
+  # ── Voie 2 : tout le reste — on fait le travail nous-mêmes
   M="$TMP/m"
   if printf '%s' "$URL" | grep -qiE '\.(mp3|m4a|wav|ogg|opus|mp4|webm|m4v)(\?|$)'; then
     curl -sL -m 900 "$URL" -o "$M" || M=""
@@ -108,7 +108,7 @@ else
   echo "aucun media a lire a cette adresse" >&2; exit 4
 fi
 
-# ── Voie 3 : le filet residentiel, pour YouTube seulement
+# ── Voie 3 : le filet résidentiel, pour YouTube seulement
 [ -n "$RELAIS" ] || { echo "aucune voie disponible pour cette source (VEILLE_RELAIS non defini)" >&2; exit 3; }
 NOM="vt$$"
 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=10 -i "$CLE" "$RELAIS" \

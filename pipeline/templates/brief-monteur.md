@@ -106,7 +106,7 @@ Pour **chaque fil actif dans le run** (≥ 2 findings courants OU ≥ 1 finding 
 Le synthétiseur reçoit en entrée : les findings du fil (courants) + les findings des mêmes fils dans les runs passés (lus depuis `owners/<owner>/db/memory/<watch>.json`). Il écrit `synthese` dans l'objet `fils[]` du bundle.
 
 ### 2. `constellation-data.json` (dans le bundle de déploiement)
-Généré via `build_constellation.py` à partir de `findings.json`. Doit porter chaque
+Généré via `construire_constellation.py` à partir de `findings.json`. Doit porter chaque
 node avec ses champs (voir `contracts/constellation.schema.json`).
 
 ## Ce que tu ne dois PAS faire

@@ -9,7 +9,7 @@ This product includes third-party software:
 
 - three.js r185, OrbitControls, CSS2DRenderer
   Copyright 2010-2026 Three.js Authors — MIT License
-  (server/public/vendor/, viewer/vendor/; license header kept in each file)
+  (viewer/vendor/; license header kept in each file)
   https://github.com/mrdoob/three.js
 
 Loaded at runtime from public CDNs, not redistributed here:

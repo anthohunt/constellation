@@ -5,7 +5,7 @@ description: Constellation — le système de veille autonome (graphe `veille` e
 
 # Constellation — moteur de veille
 
-**Constellation** produit les veilles : le moteur flux déroule le graphe `pipeline/workflows/veille.json` (8 étapes), chaque étape est suivie de sa vérification et d'un validateur bloquant (`pipeline/validate.py`), et toutes les pages sont servies depuis un seul template racine.
+**Constellation** produit les veilles : le moteur flux déroule le graphe `pipeline/workflows/veille.json` (8 étapes), chaque étape est suivie de sa vérification et d'un validateur bloquant (`pipeline/valider.py`), et toutes les pages sont servies depuis un seul template racine.
 
 ## Lancer / reprendre une run
 

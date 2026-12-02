@@ -233,7 +233,7 @@ Résultat d'abord : le lecteur doit savoir en deux phrases s'il est concerné.
 
 ### LE MOT COURANT PLUTOT QUE LE MOT SAVANT
 
-Tes phrases sont courtes et tes accords justes, et pourtant le texte pese : ce sont les MOTS. Un
+Tes phrases sont courtes et tes accords justes, et pourtant le texte pèse : ce sont les MOTS. Un
 mot long, abstrait, d'origine savante demande au lecteur un aller-retour mental a chaque
 occurrence. Trois par phrase, et il decroche sans savoir pourquoi.
 
@@ -247,23 +247,23 @@ occurrence. Trois par phrase, et il decroche sans savoir pourquoi.
 
 Trois reflexes :
 
-1. **Le verbe plutot que le nom.** « proceder a une verification » -> « verifier ». Le francais
+1. **Le verbe plutot que le nom.** « proceder a une verification » -> « verifier ». Le français
    administratif transforme les actions en objets ; remets-les en actions.
-2. **Le mot de tous les jours quand il existe.** utiliser plutot qu'employer, montrer plutot que
-   demontrer, changer plutot que modifier, servir a plutot que permettre de.
+2. **Le mot de tous les jours quand il existe.** utiliser plutôt qu'employer, montrer plutôt que
+   démontrer, changer plutôt que modifier, servir a plutôt que permettre de.
 3. **Pas plus d'un mot savant par phrase**, et seulement s'il est le mot juste et qu'il est glose.
 
-Le contrat de l'etape mesure la lisibilite (Kandel-Moles, plancher 50/100). Il ne se triche pas en
-coupant les phrases : l'indice pese autant les mots que la syntaxe.
+Le contrat de l'étape mesure la lisibilité (Kandel-Moles, plancher 50/100). Il ne se triche pas en
+coupant les phrases : l'indice pèse autant les mots que la syntaxe.
 
 ### UN CHIFFRE NE VOYAGE JAMAIS SEUL
 
 Un score, un pourcentage, un « ×3 » ne veut rien dire hors de son monde. Le lecteur ne connaît
-ni l'echelle, ni ce qu'un bon resultat vaut sur ce test. **Chaque chiffre arrive donc avec ce
-qu'il change** — dans la meme phrase, ou dans celle qui suit.
+ni l'échelle, ni ce qu'un bon résultat vaut sur ce test. **Chaque chiffre arrive donc avec ce
+qu'il change** — dans la même phrase, ou dans celle qui suit.
 
 - ❌ « Le modele passe de 41,6 % a 67,2 % sur SWE-bench. »
-- ✅ « Le modele repare desormais deux bugs sur trois dans de vrais depots logiciels, contre
+- ✅ « Le modèle repare désormais deux bugs sur trois dans de vrais dépôts logiciels, contre
   quatre sur dix avant — mesure sur *SWE-bench*, un test qui lui donne de vraies anomalies
   GitHub a corriger. »
 
@@ -272,10 +272,10 @@ Trois exigences :
 1. **Le banc d'essai est presente a sa premiere apparition** — que mesure-t-il, sur quoi ?
    « *LIBERO*, une batterie de taches de manipulation d'objets pour robots ». Un nom de
    benchmark nu (SWE-bench, MMLU, ARC-AGI, LIBERO, GPQA, ImageNet…) est un mot de jargon.
-2. **La variation est traduite en effet** : ce que le systeme sait faire maintenant et qu'il
+2. **La variation est traduite en effet** : ce que le système sait faire maintenant et qu'il
    ne faisait pas avant. Pas « +25,6 points », mais ce que ces points permettent.
-3. **L'ordre de grandeur est situe** quand il ne parle pas de lui-meme : est-ce le niveau d'un
-   humain, d'un modele courant, du precedent record ?
+3. **L'ordre de grandeur est situe** quand il ne parle pas de lui-même : est-ce le niveau d'un
+   humain, d'un modèle courant, du précédent record ?
 
 Si tu ne peux pas dire ce qu'un chiffre change, **ne le cite pas** : il n'apporte rien au
 lecteur, il ne fait que prouver que tu as lu le papier.

@@ -56,11 +56,11 @@ Après le tri humain de l'étape 5 et le feedback (étape 6), ce skill :
 
 Un publish n'est « fait » que quand livrables + archive + boucle d'apprentissage + **mémoire de domaine (5.5)** + màj `watch-feedback-status` sont TOUS constatés. Pas d'extra optionnel.
 
-## Why
+## Pourquoi
 
 Une fois que le lecteur a classé la constellation via `/veille-feedback`, ce skill produit les livrables polis, met à jour la KB de l'owner et referme la boucle d'apprentissage — **tout siloed sous `owners/<owner>/`** pour qu'un run client ne pollue jamais le profil de l'owner.
 
-## Pipeline position
+## Place dans la pipeline
 
 ```
 ... → /veille-assemble-niveau1 → [Le lecteur classe sur la constellation] → /veille-feedback
@@ -87,13 +87,13 @@ Si owner manquant/inconnu → demander lequel avant de continuer (jamais suppose
 Si feedback n'a pas tourné → répondre :
 > *« Publish impossible : lance d'abord `/veille-feedback <watch>` pour que je sache quoi garder et que les règles NEXT soient posées. »*
 
-## Step 0 — Resolve owner + run config
+## Étape 0 — Retrouver l'owner et le réglage de la run
 
 1. Lire `WORKSPACE.txt` → owner, watch, workspace path.
 2. Sync le silo owner depuis serveur : `owners/<owner>/profile.md`, `run-config.json`, `preferences/`, existing `db/`.
 3. Lire `run-config.json` → quels **formats** (livrables) et **médiums** ce run doit produire. Un run peut produire plusieurs livrables (ex. newsletter perso + rapport consulting client) — un Publisher agent par livrable.
 
-## Step 1 — Collecte des GARDÉS
+## Étape 1 — Collecte des GARDÉS
 
 1. Lire `notation-terminee.json` + `constellation-data.json` du run.
 2. Garder les findings avec **tier Excellent + Intéressant** (par défaut ; ajustable via `run-config.json:threshold_tier` si l'owner veut monter la barre).
@@ -103,7 +103,7 @@ Si 0 gardé → dire au lecteur, stopper (rien à publier).
 
 **Owner CUMULATIF (`accumulation: "cumulative"` dans `run-config.json`) — collecte élargie au STACK.** Pour un profil cumulatif (les runs s'empilent), le livrable de synthèse périodique ne parle PAS que de la run courante : il puise dans le **corpus accumulé** `owners/<owner>/db/findings/<watch>/` (toutes les runs passées) UNION les gardés du run courant. Le **roundup** (cadence `share_cadence`) synthétise le stack. Les livrables « courants » (digest de la semaine) restent limités au run.
 
-## Step 2 — Déployer la constellation PUBLIÉE, cumulative
+## Étape 2 — Déployer la constellation PUBLIÉE, cumulative
 
 La page publiée ne montre pas la seule run qui vient de finir : elle montre **toute la
 bibliothèque** du silo, livraison par livraison en profondeur. Une fiche d'aujourd'hui ne vaut
@@ -111,7 +111,7 @@ que rapportée à ce que la veille disait il y a trois semaines — publier la r
 exactement cela.
 
 ```bash
-python3 $CONSTELLATION_HOME/viewer/build_publie.py \n  <workspace> <owner-dir> <watch> $CONSTELLATION_DATA/runs/<run>-publie
+python3 $CONSTELLATION_HOME/viewer/construire_publie.py \n  <workspace> <owner-dir> <watch> $CONSTELLATION_DATA/runs/<run>-publie
 ```
 
 L'outil lit la bibliothèque (`owners/<owner>/db/findings/<watch>/`) et en fait une livraison par
@@ -121,7 +121,7 @@ distingue celui qui apprend quelque chose de celui qui remplit.
 
 Vérifier ensuite que la page annonce bien le compte attendu — « N signaux · M livraisons ».
 
-## Step 3 — Livrables (Publisher agents)
+## Étape 3 — Livrables (agents Publisher)
 
 ### Ce que porte chaque Publisher — la règle du monde clos
 
@@ -209,7 +209,7 @@ Un seul matériau (les gardés), plusieurs sorties. **Aucune ne réécrit le fon
 
 3. **Newsletter (push email)** — **ASSEMBLÉE, jamais rédigée.** Les essentiels ont été écrits et vérifiés à l'étape 3 : la newsletter les MONTE, elle ne les réécrit pas. Ce que l'agent compose, ce sont les **liants** : le regroupement par thème, l'ordre, les transitions, une ouverture qui dit ce que la livraison a de commun. **Le texte de chaque finding est son essentiel, en entier** — jamais tronqué par « … », jamais reformulé. Langue + ton du profil owner.
 
-4. **Rapport de feedback (LIVRABLE)** — le rapport de session produit par `/veille-feedback` (Step 8.0), format Notion standard. À inclure dans le bundle final : copier `owners/<owner>/db/feedback-reports/<run-id>.html` (+ le `.md`) dans `deliverables/`. Ce n'est PAS une projection des gardés (c'est la trace de la boucle HITL : NEXT appris + deck produit + thermomètre) — l'agent vérificateur ne lui applique pas la checklist des projections, seulement : fichier présent, stats cohérentes, zéro emoji.
+4. **Rapport de feedback (LIVRABLE)** — le rapport de session produit par `/veille-feedback` (étape 8.0), format Notion standard. À inclure dans le bundle final : copier `owners/<owner>/db/feedback-reports/<run-id>.html` (+ le `.md`) dans `deliverables/`. Ce n'est PAS une projection des gardés (c'est la trace de la boucle HITL : NEXT appris + deck produit + thermomètre) — l'agent vérificateur ne lui applique pas la checklist des projections, seulement : fichier présent, stats cohérentes, zéro emoji.
 
 5. **Roundup cumulatif** (owners `accumulation: "cumulative"`) — livrable de synthèse périodique qui puise dans le **stack accumulé** (db owner, toutes runs) et non le seul run courant. Présente le meilleur du corpus depuis le dernier partage. Closed-world sur la db archivée.
 
@@ -234,7 +234,7 @@ Un seul matériau (les gardés), plusieurs sorties. **Aucune ne réécrit le fon
 
 Verdict par livrable : **OK** (passe) ou **FAIL + raison précise** → re-spawn le Publisher avec la correction demandée (max 2 itérations), puis re-vérifier. **Ne JAMAIS livrer un digest >1 page ni un claim hors-gardé.**
 
-## Step 4 — Archive des gardés (siloed)
+## Étape 4 — Archive des gardés (dans le silo)
 
 1. Écrire chaque gardé (forme finale) → `owners/<owner>/db/findings/<watch>/<date>-<slug>.json` + métadonnées. (Garder aussi la projection markdown `.md` à côté pour relecture humaine.)
 2. Update `owners/<owner>/db/index.jsonl`.
@@ -242,43 +242,43 @@ Verdict par livrable : **OK** (passe) ou **FAIL + raison précise** → re-spawn
 
 Les non-gardés restent dans `state/passants-raw.jsonl` du workspace — réutilisables au run suivant sans re-vérification.
 
-## Step 5 — Boucle d'apprentissage (siloed + gated)
+## Étape 5 — Boucle d'apprentissage (dans le silo, sous condition)
 
-1. **Consolider les règles per-rôle** : merger les règles NEXT du feedback dans `owners/<owner>/preferences/<role>-rules.md` (synthetiseur / publisher / selection). Lues au prochain `/veille-start`.
+1. **Consolider les règles per-rôle** : merger les règles NEXT du feedback dans `owners/<owner>/preferences/<role>-rules.md` (synthétiseur / publisher / sélection). Lues au prochain `/veille-start`.
 
 2. **Carnet de sources** — apprend QUELLES sources donnent des findings aimés. Pré-requis : `findings-sources.json` du run + ratings synced.
    ```bash
    scp "<BASE>/findings-sources.json" $VEILLE_SERVER:/tmp/veille-fs-<watch>.json
-   ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/build-source-ledger.py <watch> --owner <owner> --run-dir /tmp/srcled-<watch> --run-id <run-id>"
+   ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/carnet_sources.py <watch> --owner <owner> --run-dir /tmp/srcled-<watch> --run-id <run-id>"
    ```
    Note ≥7 (ou tier Excellent/Cool) → la source monte (`trusted` quand yield≥3) ; ≤4 (ou Bof/Inutile) → descend ; décroissance des sources muettes. Récap 1 ligne : « Carnet sources <watch> : +X promues, −Y rétrogradées, Z trusted. »
 
-## Step 5.5 — Mettre à jour la MÉMOIRE DE DOMAINE (memory-updater)
+## Étape 5.5 — Mettre à jour la MÉMOIRE DE DOMAINE (memory-updater)
 
 **C'est le pas qui rend la veille cumulative** (ferme la boucle lue en `/veille-start`). Un agent **memory-updater** réécrit l'état distillé du domaine à partir de CE run.
 
 **Entrées** (toutes siloed owner) :
-- Mémoire actuelle : `owners/<owner>/db/memory/<watch>.json` (via `veille-memory.py show <owner> <watch>`).
+- Mémoire actuelle : `owners/<owner>/db/memory/<watch>.json` (via `memoire_domaine.py show <owner> <watch>`).
 - Les **gardés** de ce run + leurs **tags de continuité** (`NEW`/`MÀJ`/`SUITE`/`PROMEUT`).
 - Les **verdicts de feedback** de ce run : tiers + commentaires (depuis le rapport `db/feedback-reports/<run-id>.md`).
 
-**Ce que l'agent écrit** (réécrit le JSON entier, schéma dans `veille-memory.py` → `SCHEMA`) :
+**Ce que l'agent écrit** (réécrit le JSON entier, schéma dans `memoire_domaine.py` → `SCHEMA`) :
 - **entities** : ajoute/actualise les acteurs récurrents (state à jour, facts, last_run) ; passe en `dormant` ceux qu'aucun run récent n'a touchés.
 - **watchlist** : les commentaires qui indiquent des sujets à creuser plus tard atterrissent ici (signal `building`/`seed`). Un signal existant re-vu ce run → `times_seen++` et maturité qui monte. Un signal **matérialisé** (finding `PROMEUT:` publié) → `status: promoted`. Un signal mort/périmé → `dead`.
 - **covered** : append les findings de ce run avec `{title, run, tier, comment}` (anti-répétition + lignée pour les « suite/màj » futurs).
 
 **Exécution** :
 1. Spawn 1 agent memory-updater (`mode: bypassPermissions`), modèle tier ≠ Publisher. Il lit les entrées, réécrit `owners/<owner>/db/memory/<watch>.json`, **compact** (ne gonfle pas : fusionne, élague les entités mortes au-delà de ~20).
-2. Bookkeeping déterministe : `ssh … "python3 $VEILLE_SCRIPTS/veille-memory.py note-run <owner> <watch> --run <run-id> && python3 $VEILLE_SCRIPTS/veille-memory.py validate <owner> <watch> && python3 $VEILLE_SCRIPTS/veille-memory.py brief <owner> <watch>"`.
+2. Bookkeeping déterministe : `ssh … "python3 $VEILLE_SCRIPTS/memoire_domaine.py note-run <owner> <watch> --run <run-id> && python3 $VEILLE_SCRIPTS/memoire_domaine.py validate <owner> <watch> && python3 $VEILLE_SCRIPTS/memoire_domaine.py brief <owner> <watch>"`.
 3. Le `validate` doit dire VALID ; sinon renvoyer l'agent corriger. Le brief rendu = ce que le PROCHAIN run lira.
 
 **Récap 1 ligne** au lecteur : « Mémoire domaine <watch> : <±E> entités, watchlist <open/promoted/dead>, <C> covered ajoutés. »
 
-## Step 6 — Cleanup
+## Étape 6 — Rangement
 
 - Update `watch-feedback-status.json` (marquer ce run `published+archived`).
 
-## Step 7 — Report to the operator
+## Étape 7 — Rendre compte à l'opérateur
 
 ```
 **Veille `<watch>` publiée + archivée — owner `<owner>`.**
@@ -295,18 +295,18 @@ Les non-gardés restent dans `state/passants-raw.jsonl` du workspace — réutil
 Pipeline `<watch>` terminé.
 ```
 
-## Hard rules
+## Règles strictes
 
-- **NEVER** cross owner silos (read/write only `owners/<owner>/`).
-- **NEVER** let the Publisher invent — closed world : toute projection ne sort QUE des faits présents dans les gardés ; un claim hors-gardé = reject + re-spawn.
+- **JAMAIS** sortir du silo de l'owner (lire et écrire seulement sous `owners/<owner>/`).
+- **JAMAIS** laisser le Publisher inventer — monde clos : toute projection ne sort QUE des faits présents dans les gardés ; un claim hors-gardé = reject + re-spawn.
 - **TOUTES les sorties sont des projections des mêmes gardés** — ne jamais réécrire le fond au publishing.
-- **NEVER** claim un médium produit sans vérifier que le fichier existe / la page Notion est créée.
-- **TOUJOURS faire passer chaque livrable par l'agent vérificateur (Step 3.5) avant de l'annoncer** — digest **exactement 1 page**, closed-world, URL 200, zéro emoji. FAIL → re-spawn Publisher (max 2 iter).
-- **Vérificateur ≠ modèle du Publisher** (anti self-preference).
-- **ALWAYS** injecter la section « Ce que porte chaque Publisher » + `veille-style` en entier dans chaque dispatch.
-- **ALWAYS** mettre à jour la mémoire de domaine (Step 5.5) avant le cleanup — un run publié sans màj mémoire = accumulation perdue. `validate` doit dire VALID.
+- **JAMAIS** annoncer un médium produit sans vérifier que le fichier existe / la page Notion est créée.
+- **TOUJOURS faire passer chaque livrable par l'agent vérificateur (étape 3.5) avant de l'annoncer** — digest **exactement 1 page**, closed-world, URL 200, zéro emoji. FAIL → re-spawn Publisher (max 2 iter).
+- **Vérificateur ≠ modèle du Publisher** (anti self-préférence).
+- **TOUJOURS** injecter la section « Ce que porte chaque Publisher » + `veille-style` en entier dans chaque dispatch.
+- **TOUJOURS** mettre à jour la mémoire de domaine (étape 5.5) avant le cleanup — un run publié sans màj mémoire = accumulation perdue. `validate` doit dire VALID.
 
-## What this skill does NOT do
+## Ce que ce skill ne fait PAS
 
 - Ne classe pas les findings (c'est `/veille-feedback` sur la constellation d'éval).
 - Ne re-source pas et ne re-écrit pas les niveau 1 (étapes 1-3).

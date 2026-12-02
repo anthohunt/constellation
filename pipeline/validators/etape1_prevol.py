@@ -92,7 +92,7 @@ def validate(workspace):
         except json.JSONDecodeError as e:
             errs.append(f"C5: `casting.json` JSON invalide: {e}")
 
-    # ── C9 : la run applique-t-elle le profil decide au feedback precedent ?
+    # ── C9 : la run applique-t-elle le profil decide au feedback précédent ?
     prof = pathlib.Path(os.path.expanduser(os.environ.get('VEILLE_OWNERS_DIR', '~/veille-owners'))) / _owner(ws) / 'preferences' / 'profil-prochaine-run.json'
     if rc.exists() and rc.stat().st_size and prof.exists():
         try:

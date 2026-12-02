@@ -165,7 +165,7 @@ Deux observables, tous deux vérifiables sans jugement de goût :
 
 C'est le critère qui attrape le risque inverse du remplissage : une carte trop prudente qui laisse la substance enfermée dans un rapport que personne n'ouvrira.
 
-**Obligation de nommer** : tu identifies **le fait décisif des sources** — celui qui, retiré, changerait la conclusion — et tu **le cites textuellement**, en indiquant sa section d'origine. Puis tu indiques s'il se trouve dans l'essentiel de la carte, ou nulle part. **Sans citation du fait décisif, note 0.**
+**Obligation de nommer** : tu identifiés **le fait décisif des sources** — celui qui, retiré, changerait la conclusion — et tu **le cites textuellement**, en indiquant sa section d'origine. Puis tu indiques s'il se trouve dans l'essentiel de la carte, ou nulle part. **Sans citation du fait décisif, note 0.**
 
 Regarde en priorité les sections 5 (« Ce que ça change ») et 6 (« Limites et inconnues ») des sources. Ce sont celles que la distillation perd le plus souvent, parce qu'elles arrivent tard dans un texte long et que la compression sur-représente le début et la fin.
 

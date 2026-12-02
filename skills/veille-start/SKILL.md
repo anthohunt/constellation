@@ -3,29 +3,29 @@ name: veille-start
 description: Prépare une run de veille quand le lecteur invoque `/veille-start <veille>` ou `/veille-start --owner=<x>`. Résout D'ABORD l'owner puis son sujet, vérifie la concurrence, crée un workspace neuf, synchronise sujet/état/archives/préférences depuis le serveur, applique le profil décidé au feedback précédent et déduit le casting des axes (1 par axe + 2 transversaux + 1 éclaireur). Le profil est CHARGÉ, jamais créé : un profil incomplet arrête la run. Aucun dialogue, aucun agent lancé — il prépare le contexte et écrit les traces de pré-vol sous `state/prevol/`. Étape suivante — la chasse. Déclencheurs — "/veille-start ai-watch", "lance une run sur health-watch", "déclenche immersive-watch maintenant".
 ---
 
-# Veille start — context setup
+# Veille start — préparer la run
 
-## Why
+## Pourquoi
 
-The watch pipeline runs locally as Claude Code agents. Before any agent can start, the leader (the main conversation) needs a workspace with subject file, state, archives, and freshly-built preferences synced from serveur.
+La pipeline de veille tourne en local, sous forme d'agents Claude Code. Avant qu'un agent démarre, le meneur (la conversation principale) a besoin d'un workspace : fichier de sujet, état, archives et préférences fraîchement reconstruites depuis le serveur.
 
-This skill does **only setup**. It does not launch any agent. After setup, the leader calls `/veille-launch-researcher` to begin sourcing.
+Ce skill ne fait **que la préparation**. Il ne lance aucun agent. Ensuite, le meneur appelle `/veille-launch-researcher` pour commencer la chasse.
 
-## CRITICAL architecture rules
+## Règles d'architecture à ne pas enfreindre
 
-- **YOU (main conversation) are the leader.** Sub-agents cannot spawn other agents.
+- **C'est TOI (la conversation principale) le meneur.** Un sous-agent ne peut pas lancer d'autres agents.
 - **Plafond de simultanéité : ~10 agents actifs pendant la phase de chasse** (au-delà : mode décalé par vagues de ~5). Partout ailleurs, la limite reste 5.
-- **Each pipeline phase = separate skill**: split-by-phase architecture pour robustesse — si une étape est interrompue, la suivante détecte l'état du workspace et reprend au bon endroit.
+- **Chaque phase de la pipeline est un skill à part**, pour la robustesse : si une étape est interrompue, la suivante détecte l'état du workspace et reprend au bon endroit.
 
-## When to invoke
+## Quand l'invoquer
 
-- User types `/veille-start <name>` or `/veille-start <name> --owner=<owner>`
-- User types `/veille-start` **alone** → interactive menu (list veilles + owners, let le lecteur pick)
-- User says equivalent in French/English: "lance une run sur X", "déclenche X maintenant", "re-run X"
+- Le lecteur tape `/veille-start <nom>` ou `/veille-start <nom> --owner=<owner>`
+- Le lecteur tape `/veille-start` **seul** → menu (liste des veilles et des owners, le lecteur choisit)
+- Le lecteur le dit en mots : « lance une run sur X », « déclenche X maintenant », « relance X »
 
-## Owner model
+## Le modèle owner
 
-Every run belongs to an **owner** = a reader profile. The owner determines downstream: which preferences/rules condition the agents, and the deliverable format/médiums at `/veille-publish`. Owners are isolated silos `owners/<owner>/` on serveur (`profile.md`, `run-config.json`, `preferences/`, `db/`). A client run never touches another owner's silo. See [[project-veille-publish-architecture]].
+Chaque run appartient à un **owner**, c'est-à-dire un profil de lecteur. L'owner décide de tout ce qui suit : les préférences et règles qui orientent les agents, puis le format et les médiums des livrables à `/veille-publish`. Les owners sont des silos isolés `owners/<owner>/` sur le serveur (`profile.md`, `run-config.json`, `preferences/`, `db/`). Une run ne touche jamais le silo d'un autre owner. See [[project-veille-publish-architecture]].
 
 ## On part du lecteur, pas d'une liste de sujets
 
@@ -33,9 +33,9 @@ On choisit un **owner**, et son sujet vient avec — depuis `run-config.json` (`
 
 Le cas « un même sujet, plusieurs lecteurs » reste possible (un sujet, deux lentilles, deux livrables). C'est **l'exception explicite**, plus le point de départ.
 
-## How to invoke
+## Déroulé
 
-### Step 1 — Resolve owner first, then subject
+### Étape 1 — L'owner d'abord, puis le sujet
 
 **Un seul silo de profils** :
 ```bash
@@ -57,11 +57,11 @@ ssh $VEILLE_SERVER "ls -d $VEILLE_OWNERS_DIR/*/ 2>/dev/null | xargs -n1 basename
 
 **`+ nouveau profil`** → **déléguer à `/veille-profile <new>`** (skill canonique). Ne PAS refaire le dialogue ici. Une fois créé, revenir à `/veille-start`.
 
-**Profil créé au wizard** : il est déjà dans le silo, axes et fraîcheur par axe compris — ne pas rappeler `/veille-axes`. Seul le casting reste à dériver (Step 4bis).
+**Profil créé au wizard** : il est déjà dans le silo, axes et fraîcheur par axe compris — ne pas rappeler `/veille-axes`. Seul le casting reste à dériver (étape 4bis).
 
-### Step 2 — Garde de concurrence
+### Étape 2 — Garde de concurrence
 
-La sonde vit dans `veille-preflight.sh` (Step 4), section `===CONCURRENCE_TMUX===` : elle lit
+La sonde vit dans `veille-preflight.sh` (étape 4), section `===CONCURRENCE_TMUX===` : elle lit
 l'état des runs flux (`flux/state/<wf>/<workspace>/`), ne garde que les sessions tmux **encore
 vivantes**, et ne compare que le préfixe `<veille>-<owner>-`.
 
@@ -69,7 +69,7 @@ vivantes**, et ne compare que le préfixe `<veille>-<owner>-`.
 - **Le doublon, c'est la même veille pour le même owner** → ne pas démarrer : reprendre la run
   existante, ou l'arrêter par PID avant de relancer.
 
-### Step 3 — Create local workspace
+### Étape 3 — Créer le workspace local
 
 **JAMAIS dans `%TEMP%`** — Windows peut nettoyer le dossier sans prévenir.
 
@@ -91,7 +91,7 @@ ssh $VEILLE_SERVER "mkdir -p $R/transcripts $R/verifications $R/state"
 
 **Ne jamais mirrorer les JSONL bruts** (500-700 Ko chacun) : les index suffisent au serveur.
 
-### Step 4 — Sync from serveur (single bash call)
+### Étape 4 — Synchroniser depuis le serveur (un seul appel)
 
 **D'ABORD un seul appel de diagnostic — `veille-preflight.sh`** (une connexion, ~5 s). Ne PAS ouvrir des ssh réactifs un par un (chaque ssh repaie sa poignée de main — 8 connexions = ~2 min 45 mesurées).
 
@@ -130,7 +130,7 @@ ssh $VEILLE_SERVER "ls -t ${ODIR}/db/findings/${SUBJECT}/*.md 2>/dev/null | head
   | while read f; do scp "$VEILLE_SERVER:$f" "$BASE/archives/"; done
 
 # Build fresh preferences pad
-ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/build-watch-preferences.py ${SUBJECT} --owner ${OWNER}"
+ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/preferences_veille.py ${SUBJECT} --owner ${OWNER}"
 scp $VEILLE_SERVER:${ODIR}/preferences/${SUBJECT}-preferences.md "$BASE/state/"
 
 # Carnet de sources (owner-aware, best-effort)
@@ -139,7 +139,7 @@ scp "$VEILLE_SERVER:$SRC" "$BASE/state/${SUBJECT}-sources.json" 2>/dev/null || e
 
 # DECK de préférence + MÉMOIRE DE DOMAINE + FINDINGS retenus — obligatoires pour le launcher-researcher
 scp "$VEILLE_SERVER:${ODIR}/preferences/deck-${SUBJECT}.json" "$BASE/state/" 2>/dev/null || echo "(pas de deck — 1er run)"
-ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/veille-memory.py scaffold ${OWNER} ${SUBJECT} >/dev/null 2>&1; python3 $VEILLE_SCRIPTS/veille-memory.py brief ${OWNER} ${SUBJECT}" > "$BASE/state/domain-brief.md" 2>/dev/null || echo "(pas de mémoire de domaine — 1er run)"
+ssh $VEILLE_SERVER "python3 $VEILLE_SCRIPTS/memoire_domaine.py scaffold ${OWNER} ${SUBJECT} >/dev/null 2>&1; python3 $VEILLE_SCRIPTS/memoire_domaine.py brief ${OWNER} ${SUBJECT}" > "$BASE/state/domain-brief.md" 2>/dev/null || echo "(pas de mémoire de domaine — 1er run)"
 scp "$VEILLE_SERVER:${ODIR}/db/memory/${SUBJECT}.json" "$BASE/state/memory-${SUBJECT}.json" 2>/dev/null || true
 ssh $VEILLE_SERVER "ls ${ODIR}/db/findings/${SUBJECT}/*-retenus.json 2>/dev/null" \
   | while read f; do scp "$VEILLE_SERVER:$f" "$BASE/state/"; done
@@ -149,7 +149,7 @@ ssh $VEILLE_SERVER "ls ${ODIR}/db/findings/${SUBJECT}/*-retenus.json 2>/dev/null
 
 **Le deck + la mémoire + les findings retenus sont OBLIGATOIRES** pour l'étape de chasse : `veille-launch-researcher` doit les injecter dans le prompt de chaque chasseur (voir sa section « Injection obligatoire »).
 
-### Step 4bis — Appliquer le profil décidé au feedback précédent
+### Étape 4bis — Appliquer le profil décidé au feedback précédent
 
 **Le profil est posé en amont par le wizard : on le CHARGE, on ne le crée pas.** Ce skill ne
 propose aucun axe, n'arbitre aucun casting et ne fait rien valider — le graphe ne prévoit ni
@@ -190,7 +190,7 @@ lire la moyenne des 3 derniers ratios `dejavu_count / total_notes` : **< 10 %** 
 `state/prevol/1.4-lecteur.md` — la chasse dérive vers le mainstream. **Jamais de correctif
 automatique**, et pas de question posée : c'est un constat écrit, que le lecteur lit au rapport de run.
 
-### Step 4ter — Écrire les traces de pré-vol
+### Étape 4ter — Écrire les traces de pré-vol
 
 Chaque contrôle de l'étape 1 laisse son fichier sous `state/prevol/` — c'est ce qui rend le pré-vol
 vérifiable après coup :
@@ -204,7 +204,7 @@ vérifiable après coup :
 
 Un contrôle sans son fichier est une faille que la vérification de l'étape relèvera.
 
-### Step 5 — Persist workspace path
+### Étape 5 — Noter le chemin du workspace
 
 Écrire `<base>/WORKSPACE.txt` :
 - Subject name
@@ -215,7 +215,7 @@ Un contrôle sans son fichier est une faille que la vérification de l'étape re
 
 Ce fichier est lu par les nœuds aval (`veille-launch-researcher`, `veille-feedback`, `veille-publish`) et sert de repère de fraîcheur. L'owner est **gelé** ici pour toute la run.
 
-### Step 5 bis — Poser le moteur de la run
+### Étape 5 bis — Poser le moteur de la run
 
 Écrire `<base>/state/moteur` avec la seule ligne `perso`.
 
@@ -230,32 +230,32 @@ mesurée (7 chasseurs, 676 tours), l'écart valait ~11 M de jetons sur 62,7 M.
 Sans ce fichier, la run retombe sur le moteur `defaut` de `moteurs.json` et perd
 ce gain sans le dire.
 
-### Step 6 — Report to user
+### Étape 6 — Rendre compte
 
 ```
 Workspace prêt : <local-base-path>
-- Veille: <subject> · Owner: <owner>
-- Subject: <subject>.md (<size> chars)
+- Veille : <subject> · Owner : <owner>
+- Sujet : <subject>.md (<size> caractères)
 - Profil owner: <registre> · médiums <…>
-- State files: <N> synced · Archives: <N> for dedup
-- Preferences: <N> ratings built into preferences pad · algo <actif/sommeil>
+- Fichiers d'état : <N> synchronisés · Archives : <N> pour le dédoublonnage
+- Préférences : <N> notes reprises dans le carnet de préférences · algo <actif/sommeil>
 - Deck: <présent | absent 1er run>  · Mémoire de domaine: <N entités · K watchlist open>  · Findings retenus: <N runs passés>
 
 Prochaine étape : /veille-launch-researcher
 ```
 
-## What this skill does NOT do
+## Ce que ce skill ne fait PAS
 
 - Ne lance AUCUN agent (c'est `veille-launch-researcher`)
 - Ne vérifie AUCUN candidat — la vérification est un nœud séparé du graphe
 - N'assemble AUCUN finding, ne lance aucun auditeur, n'écrit aucun rapport (phases aval)
 
-## Hard rules
+## Règles strictes
 
-- **NEVER** réutiliser un ancien workspace — toujours fresh timestamp dir
-- **NEVER** modifier les prompts veille / subject file dans ce skill, sauf pour appliquer `profil-prochaine-run.json` (utiliser `veille-modify` hors run)
-- **NEVER** exécuter la pipeline en SSH sur serveur — elle tourne en local
-- Toujours inclure le timestamp dans le nom du dir pour traçabilité
+- **JAMAIS** réutiliser un ancien workspace : toujours un dossier neuf, horodaté
+- **JAMAIS** modifier les prompts veille / subject file dans ce skill, sauf pour appliquer `profil-prochaine-run.json` (utiliser `veille-modify` hors run)
+- **JAMAIS** exécuter la pipeline en SSH sur serveur — elle tourne en local
+- Toujours mettre l'horodatage dans le nom du dossier, pour la traçabilité
 - **Deck + mémoire du domaine + carnet de sources + archives DOIVENT être rapatriés** avant la chasse — sans quoi le run part « à froid »
 - **Aucune question au lecteur à l'étape 1** : ce qui manque au profil arrête la run, il ne se complète pas ici
 - **`CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=1000` dans `~/.claude/settings.json`** — le défaut de 200 est calibré pour du dev, pas pour dix agents qui constatent une circulation en ligne

@@ -356,7 +356,7 @@ Cherche **l'important-mais-peu-relayé, ce qui rend une pratique obsolète sans 
 
 Chaque sous-agent lancé par `Agent` écrit un JSONL dans :
 ```
-~/.claude/projects/<slug>/<session-id>/subagents/agent-<agentId>.jsonl
+${CLAUDE_CONFIG_DIR:-~/.claude}/projects/<slug>/<session-id>/subagents/agent-<agentId>.jsonl
 agent-<agentId>.meta.json   → {agentType, description, toolUseId, parentAgentId, spawnDepth}
 ```
 Chaque ligne = événement `user`/`assistant` avec ses blocs `tool_use` et `tool_result` — les requêtes WebSearch littérales, les URLs ouvertes, le raisonnement intermédiaire.

@@ -1,15 +1,15 @@
 """
-Validateur etape 3.8 — PREVENIR LE LECTEUR.
+Validateur étape 3.8 — PREVENIR LE LECTEUR.
 
 Un seul contrat : l'invitation est PARTIE, et on peut le constater.
-Le noeud existe pour une raison — le lecteur ne doit pas etre invite sur une
-constellation que la verification n'a pas laissee passer — donc la trace de
+Le noeud existe pour une raison — le lecteur ne doit pas être invite sur une
+constellation que la vérification n'a pas laissée passer — donc la trace de
 l'envoi doit dire QUI, VERS QUOI, et AVEC QUEL RETOUR.
 
 C1. `state/notification-envoyee.json` existe et est du JSON lisible.
-C2. Il porte un destinataire, l'URL envoyee, et le code de retour de l'API.
-C3. Le retour est un succes : une invitation refusee par l'API n'est pas une
-    invitation envoyee.
+C2. Il porte un destinataire, l'URL envoyée, et le code de retour de l'API.
+C3. Le retour est un succès : une invitation refusée par l'API n'est pas une
+    invitation envoyée.
 
 Retour : liste de strings, une par contrat casse.
 """

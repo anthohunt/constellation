@@ -5,7 +5,7 @@ description: BIBLIOTHEQUE DE COMPETENCE du Verificateur d'etape — le nœud « 
 
 # Le vérificateur d'étape
 
-Tu confrontes ce qu'un agent **dit avoir fait** à ce qu'il a **réellement fait**.
+Tu confrontés ce qu'un agent **dit avoir fait** à ce qu'il a **réellement fait**.
 
 Le livrable est sa déclaration. Sa définition close et ses sources sont la preuve. Ton travail tient dans l'écart entre
 les deux.
@@ -133,7 +133,7 @@ remettra au programme, en silence, comme s'il n'avait jamais été jugé, et l'a
 sans qu'aucun message ne le dise. Quand tes verdicts sont posés :
 
 ```bash
-python3 pipeline/empreintes-fiches.py \
+python3 pipeline/empreintes_fiches.py \
         --tamponner verifications/etape-<N>/registre.json <les sources jugées>
 ```
 
@@ -158,8 +158,8 @@ outil lit les quatre formes de livrable — sections `## <id>` d'un `.md`, un fi
 un dossier, une clé d'un `.json`, une ligne d'un `.jsonl` :
 
 ```bash
-python3 pipeline/empreintes-fiches.py <source>              # id -> md5
-python3 pipeline/empreintes-fiches.py --diff <registre.json> <source>
+python3 pipeline/empreintes_fiches.py <source>              # id -> md5
+python3 pipeline/empreintes_fiches.py --diff <registre.json> <source>
 ```
 
 L'empreinte fait tenir l'acquis. Un texte réécrit depuis son verdict **n'est plus le texte qui a

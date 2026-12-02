@@ -1,6 +1,6 @@
-"""Serveur de developpement.
+"""Serveur de développement.
 
-Sert public/ et route /profil/<etape> vers wizard.html, comme server.js en prod.
+Sert public/ et route /profil/<étape> vers wizard.html, comme server.js en prod.
 Multi-thread : un serveur mono-connexion se bloquait des que le navigateur
 gardait plusieurs connexions ouvertes (page + iframe + modules), et la page
 ne rechargeait plus.
@@ -10,7 +10,7 @@ import http.server, os, sys
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 
 class H(http.server.SimpleHTTPRequestHandler):
-    protocol_version = "HTTP/1.1"          # connexions persistantes gerees proprement
+    protocol_version = "HTTP/1.1"          # connexions persistantes gérées proprement
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=RACINE, **kw)
     def do_GET(self):

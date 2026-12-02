@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# deployer-eval.sh — construit le JSON de la constellation d'evaluation et le deploie.
+# deployer-eval.sh — construit le JSON de la constellation d'évaluation et le déploie.
 #
-# Remplace la sequence que le monteur faisait a la main : retrouver le script de build,
-# retrouver le chemin de destination, sauvegarder, copier, verifier en HTTP. Un appel,
+# Remplace la séquence que le monteur faisait a la main : retrouver le script de build,
+# retrouver le chemin de destination, sauvegarder, copier, vérifier en HTTP. Un appel,
 # un tour d'agent.
 #
 #   deployer-eval.sh <workspace>
 #
-# Sortie : une ligne par etape, puis un RESUME. Code 0 si la page et son JSON repondent
+# Sortie : une ligne par étape, puis un RESUME. Code 0 si la page et son JSON répondent
 # 200 et que le md5 servi est celui du livrable local ; non nul sinon.
 #
-# N'appelle PAS corriger_accents_run.py : run-node.py le passe deja en fin de noeud.
+# N'appelle PAS corriger_accents_run.py : run-node.py le passe déjà en fin de noeud.
 
 set -uo pipefail
 
@@ -35,8 +35,8 @@ echo "destination : $DEST"
 # 1. construire le JSON depuis findings.json
 [ -f "$WS/findings.json" ] || { echo "findings.json absent — rien a construire" >&2; exit 2; }
 
-# findings.json doit etre lisible ET non vide : le builder avale un JSON casse en silence
-# et produit une constellation a 0 signal, qui se deploierait comme un succes.
+# findings.json doit être lisible ET non vide : le builder avale un JSON casse en silence
+# et produit une constellation a 0 signal, qui se deploierait comme un succès.
 N_IN=$(python3 - "$WS/findings.json" <<'PY' 2>/dev/null
 import json,sys
 b=json.load(open(sys.argv[1],encoding="utf-8"))
@@ -52,7 +52,7 @@ for f in run-config.json subject.md; do
   [ -f "$WS/$f" ] && cp "$WS/$f" "$BUILD/$f"
 done
 echo "-- build"
-python3 "$ASSETS/build_constellation.py" "$BUILD" || { echo "build en echec" >&2; exit 1; }
+python3 "$ASSETS/construire_constellation.py" "$BUILD" || { echo "build en echec" >&2; exit 1; }
 
 PRODUIT="$BUILD/constellation/constellation-data.json"
 [ -s "$PRODUIT" ] || { echo "le build n'a produit aucun JSON" >&2; exit 1; }
@@ -69,7 +69,7 @@ mkdir -p "$(dirname "$LIVRABLE")"
 cp "$PRODUIT" "$LIVRABLE"
 echo "-- livrable : $LIVRABLE ($(stat -c%s "$LIVRABLE") o)"
 
-# 3. premier deploiement : la page et ses assets, une seule fois
+# 3. premier déploiement : la page et ses assets, une seule fois
 if [ ! -d "$DEST" ]; then
   echo "-- premier deploiement : creation de $DEST"
   mkdir -p "$DEST"
@@ -79,7 +79,7 @@ else
   cp "$DEST/constellation-data.json" "$DEST/constellation-data.json.bak-$STAMP" 2>/dev/null
 fi
 
-# 4. deployer les donnees
+# 4. déployer les données
 cp "$LIVRABLE" "$DEST/constellation-data.json"
 echo "-- deploye"
 
@@ -95,6 +95,10 @@ MD5_LOCAL=$(md5sum "$LIVRABLE" | cut -d' ' -f1)
 MD5_SERVI=$(curl -s -m 40 "$BASEURL/constellation-data.json" | md5sum | cut -d' ' -f1)
 NODES=$(python3 -c "import json;print(len(json.load(open('$LIVRABLE'))['nodes']))" 2>/dev/null || echo '?')
 
+if [ "$(curl -s -o /dev/null -m 10 -w "%{http_code}" "$BASEURL/")" = "000" ]; then
+  echo "RESUME : site injoignable a $BASEURL — les fichiers sont poses dans $DEST, mais rien n'est servi" >&2
+  exit 1
+fi
 if [ "$MD5_LOCAL" = "$MD5_SERVI" ]; then
   echo "RESUME : $NODES signaux servis, md5 conforme — $BASEURL/"
 else

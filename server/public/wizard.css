@@ -1,0 +1,838 @@
+  :root{
+    /* DA constellation — nuit */
+    --paper:#0b1220; --paper-2:#131f36; --card:#131f36;
+    --line:#1c2942; --line-strong:#33456a;
+    --ink:#ffffff; --ink-2:#c3d2ee; --ink-3:#93a3bf; --ink-4:#5f708f;
+    --accent:#7fb0ff; --accent-2:#a8c8ff; --accent-weak:rgba(127,176,255,.13); --accent-line:#33456a;
+    --on-accent:#071020;
+    --bad:#f87171;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{overflow-x:hidden}
+  body{margin:0;background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;min-height:100vh;
+    background-image:radial-gradient(1200px 600px at 100% -10%, #ffffff 0%, rgba(255,255,255,0) 60%);}
+
+  /* progress */
+  .prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--paper-2);z-index:20}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#12a08e);
+    transition:width .5s var(--ease);border-radius:0 3px 3px 0}
+
+  /* top bar */
+  .top{display:flex;align-items:baseline;gap:16px;padding:22px 30px 0;max-width:1080px;margin:0 auto;width:100%}
+  /* Meme marque que l'accueil : le logo seul ne se lisait pas comme un retour. */
+  .top-logo{display:inline-flex;align-items:center;gap:8px;align-self:center;text-decoration:none;margin-right:6px;
+    font-family:var(--serif);font-weight:600;font-size:16.5px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+  .top-logo span{color:var(--accent);margin-left:-3px;font-weight:500}
+  /* En-tete du questionnaire sur ecran etroit.
+     Avant : tout tenait sur une seule rangee de 346 px. « 1 / 5 » se cassait en
+     trois lignes (9 px de large, 60 de haut), « Recommencer cette etape » en
+     quatre lignes de un mot, et l'en-tete montait a 260 px sur 664 — 40 % de
+     l'ecran AVANT la premiere question. On passe sur deux rangees : marque,
+     langue et reprise en haut ; la progression en dessous, insecable. */
+  .home .rz-ic{display:none}
+  @media(max-width:640px){
+    .top{flex-wrap:wrap;align-items:center;padding:14px 18px 0;gap:8px 10px;row-gap:6px}
+    .top::after{content:"";flex-basis:100%;height:0;order:1}
+    .top-logo{font-size:0;gap:8px;order:0}
+    .top-logo span{display:inline;font-size:15px;margin-left:0}
+    .top .grow{order:0}
+    .top #lang-zone-top{order:0}
+    .top #reset{order:0}
+    .count{order:2;white-space:nowrap}
+    .sec{order:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    /* cibles tactiles : 44 px, et les deux langues ecartees */
+    .top .lp-lang{padding:2px;gap:4px}
+    .top .lp-lang button{padding:11px 12px;font-size:13px;min-height:44px;min-width:44px}
+    /* « Recommencer cette etape » : le libelle passe en info-bulle + aria-label,
+       le geste reste, en 44x44. Rien n'est retire, c'est la forme qui change. */
+    .home .rz-t{display:none}
+    .home .rz-ic{display:grid;place-items:center;width:44px;height:44px;font-size:21px;
+      border:1.5px solid var(--line);border-radius:12px;line-height:1}
+    .home:hover .rz-ic{border-color:var(--accent)}
+  }
+  .top-logo img{height:28px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(127,176,255,.22));transition:filter .18s}
+  .top-logo:hover img{filter:drop-shadow(0 0 10px rgba(127,176,255,.5))}
+  .count{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);font-size:13px;letter-spacing:.02em}
+  .count b{color:var(--accent)}
+  .sec{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4)}
+  .grow{flex:1}
+  .home{font-size:12.5px;color:var(--ink-3);text-decoration:none;letter-spacing:.02em}
+  .home:hover{color:var(--accent)}
+
+  /* stage */
+  .stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 30px 8px}
+  .stage{width:100%;max-width:640px}
+  .stage.enter{animation:enter .5s var(--ease) both}
+  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .stage.leave{animation:leave .22s var(--ease) both}
+  @keyframes leave{to{opacity:0;transform:translateY(-8px)}}
+
+  .kicker{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--accent);margin:0 0 12px;
+    display:inline-flex;align-items:center;gap:8px}
+  .kicker::before{content:"";width:18px;height:1.5px;background:var(--accent-line)}
+  .q{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4.4vw,44px);line-height:1.08;
+    letter-spacing:-.015em;color:var(--ink);margin:0 0 14px}
+  .q .opt{font-family:var(--sans);font-weight:400;font-size:.44em;color:var(--ink-4);letter-spacing:0;vertical-align:middle;margin-left:8px}
+  .hint{font-size:15px;color:var(--ink-3);margin:0 0 28px;max-width:52ch}
+  .hint-suite{margin-bottom:12px}
+  /* Un chapeau qui doit se lire d'un coup d'oeil : le geste en gras, les exemples en
+     italique, et chaque option annoncee par son numero. */
+  .hint-riche{max-width:none;margin-bottom:26px}
+  .hint-riche .lead{font-size:15.5px;color:var(--ink-2);margin:0 0 16px}
+  .hint-riche .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.hint-riche .duo{grid-template-columns:1fr}}
+  .hint-opt{border-left:2px solid var(--accent-line);padding:2px 0 2px 15px}
+  .hint-opt .n{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:6px}
+  .hint-opt p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-3)}
+  .hint-opt ul{margin:9px 0 9px;padding:0;list-style:none}
+  .hint-opt li{position:relative;padding-left:16px;font-size:14px;line-height:1.55;color:var(--ink-2);margin:3px 0}
+  .hint-opt li::before{content:"";position:absolute;left:3px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .hint-opt b{color:var(--ink);font-weight:600}
+  .hint-opt .opt-c{margin-top:26px;width:100%}
+  .hint-riche .duo{align-items:stretch}
+  .hint-opt{display:flex;flex-direction:column}
+  .hint-opt .opt-c{margin-top:auto}
+  .hint-opt p:last-of-type{margin-bottom:26px}   /* l'air entre l'explication et sa reponse */
+  .hint-opt em{font-style:italic;color:var(--ink-2)}
+  /* Vue compte : c'est la porte d'entree, pas une etape — ni compteur, ni progression. */
+  .top .lp-lang{margin-right:0}
+  .top .lp-lang button{padding:4px 9px;font-size:12px}
+  body.vue-auth .prog,
+  body.vue-auth .count,
+  body.vue-auth #reset,
+  body.vue-auth .nav .kbd{display:none}
+  /* Un formulaire ne se remplit bien qu'avec un formulaire REMPLI a cote : a gauche
+     l'exemple complet (sujet + axes), a droite le meme, a soi. Sur mobile ils s'empilent,
+     le sien d'abord. La page s'elargit pour cette etape : deux colonnes dans 640 px
+     donnent deux colonnes etriquees. */
+  .stage.large{max-width:1180px}
+  .subj-2col{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .subj-col{min-width:0}
+  .subj-col-t{display:flex;align-items:baseline;gap:10px;font-size:12.5px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+  .subj-col-t em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--ink-3);opacity:.75}
+  /* les deux colonnes doivent commencer et respirer pareil, sinon l'oeil ne compare rien */
+  .subj-2col .area{min-height:196px}
+  .subj-2col .sub-h{margin-top:26px}
+  .subj-ex{opacity:.7}
+  /* Au recapitulatif, on lit SON profil : l'exemple ne revient que si on le demande. */
+  .sans-ex .subj-ex{display:none}
+  .sans-ex .subj-2col{grid-template-columns:1fr}
+  .ex-tog{display:inline-flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--line-strong);
+    border-radius:999px;padding:9px 17px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);
+    cursor:pointer;margin-bottom:22px}
+  .ex-tog:hover{border-color:var(--accent);color:var(--accent)}
+  .ex-tog .chev{transition:transform .2s var(--ease)}
+  .ex-tog.on .chev{transform:rotate(90deg)}
+  .subj-ex *{pointer-events:none !important}
+  .subj-ex .area,.subj-ex .axis input,.subj-ex .axis textarea{background:transparent}
+  .ex-repli{display:none}
+  @media(max-width:900px){
+    .stage.large{max-width:640px}
+    .subj-2col{grid-template-columns:1fr;gap:26px}
+    .subj-ex{order:2}
+    .subj-champ{order:1}
+    /* Ouvert, l'exemple se place ENTRE le bouton et le champ : c'est l'ordre du
+       bureau (on lit a gauche, on ecrit a droite) rendu vertical. Le laisser
+       sous le champ donnait un bouton qui semblait ne rien faire — ce qu'il
+       ouvrait etait 780 px plus bas. */
+    .ex-repliable .subj-champ{order:3}
+    .ex-repliable .subj-ex{order:4}
+    .ex-repliable.ex-ouvert .subj-ex{order:1}
+    /* le repli de l'exemple — voir repliExemple() */
+    .ex-repli{order:0;justify-self:start;display:inline-flex;align-items:center;gap:9px;
+      background:none;border:1.5px solid var(--line-strong);border-radius:999px;
+      padding:10px 18px;min-height:44px;font:inherit;font-size:14.5px;font-weight:600;
+      color:var(--ink);cursor:pointer;margin-bottom:-14px}
+    .ex-repli:hover{border-color:var(--accent);color:var(--accent)}
+    .ex-repli .chev{transition:transform .2s var(--ease);font-size:17px;line-height:1}
+    .ex-repli.on .chev{transform:rotate(90deg)}
+    .ex-repliable:not(.ex-ouvert) .subj-ex{display:none}
+    /* empile, c'est le champ a remplir qui doit accrocher l'oeil, pas l'exemple */
+    .subj-champ .subj-col-t{color:var(--accent-2);border-bottom-color:var(--accent-line)}
+    .subj-ex{opacity:.62}
+  }
+
+  /* text inputs */
+  .txt{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line-strong);
+    font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,30px);color:var(--ink);
+    padding:6px 2px 12px;outline:none;transition:border-color .18s}
+  .txt::placeholder{color:var(--ink-4);font-weight:400}
+  .txt:focus{border-color:var(--accent)}
+  /* phrase à compléter */
+  .prefix-line{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,30px);color:var(--ink-3);margin-bottom:8px}
+  .sentence-area{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line-strong);
+    font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.5vw,25px);line-height:1.4;color:var(--ink);
+    padding:4px 2px 12px;outline:none;resize:none;transition:border-color .18s}
+  .sentence-area::placeholder{color:var(--ink-4)}
+  .sentence-area:focus{border-color:var(--accent)}
+  .eg{margin-top:18px;font-size:15px;font-style:italic;color:var(--ink-3);line-height:1.6}
+  textarea.area{width:100%;background:var(--card);border:1px solid var(--line-strong);border-radius:14px;
+    font-family:var(--sans);font-size:16.5px;line-height:1.6;color:var(--ink);padding:16px 18px;outline:none;
+    resize:vertical;min-height:130px;overflow:hidden;field-sizing:content;transition:border-color .18s,box-shadow .18s}
+  textarea.area:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-weak)}
+
+  /* option cards (single / multi) */
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt-c{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 17px;
+    font-family:var(--sans);color:var(--ink-2);transition:border-color .16s,background .16s,transform .12s,box-shadow .16s}
+  .opt-c:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .opt-c.sel{border-color:var(--accent);background:var(--accent-weak);box-shadow:0 0 0 3px var(--accent-weak)}
+  .opt-key{flex:0 0 auto;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line-strong);
+    display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--ink-3);background:var(--paper);transition:.16s}
+  .opt-c.sel .opt-key{background:var(--accent);border-color:var(--accent);color:#fff}
+  .opt-main{flex:1;min-width:0}
+  .opt-t{font-weight:600;font-size:16px;color:var(--ink);line-height:1.25}
+  .opt-d{font-size:13.5px;color:var(--ink-3);margin-top:2px}
+  .opt-check{flex:0 0 auto;color:var(--accent);opacity:0;transform:scale(.6);transition:.16s;font-size:18px}
+  .opt-c.sel .opt-check{opacity:1;transform:none}
+
+  /* chips */
+  .chip-in{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line-strong);
+    font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);color:var(--ink);padding:4px 2px 10px;outline:none;transition:border-color .18s}
+  .chip-in::placeholder{color:var(--ink-4)}
+  .chip-in:focus{border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--accent-line);
+    color:var(--accent-2);border-radius:999px;padding:7px 8px 7px 15px;font-size:14.5px;font-weight:500;
+    animation:pop .2s var(--ease) both}
+  @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+  .chip.neg{border-color:#e8c4bc;color:var(--bad);background:#fdf3f1}
+  .chip button{border:0;background:transparent;cursor:pointer;color:inherit;font-size:17px;line-height:1;
+    width:22px;height:22px;border-radius:999px;display:grid;place-items:center;opacity:.6}
+  .chip button:hover{opacity:1;background:rgba(0,0,0,.06)}
+
+  /* axes */
+  .axes{display:flex;flex-direction:column;gap:12px}
+  .axis{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;position:relative}
+  .axis input{width:100%;background:transparent;border:0;font-family:var(--sans);font-weight:600;font-size:16px;
+    color:var(--ink);outline:none;padding-right:64px}
+  .axis input::placeholder{color:var(--ink-4);font-weight:500}
+  .axis textarea{width:100%;background:transparent;border:0;border-top:1px solid var(--line);margin-top:9px;padding-top:9px;
+    font-family:var(--sans);font-size:14.5px;color:var(--ink-2);outline:none;resize:vertical;min-height:40px;line-height:1.5}
+  .axis textarea::placeholder{color:var(--ink-4)}
+  .axis-tools{position:absolute;top:9px;right:9px;display:flex;gap:3px}
+  .axis-btn{width:28px;height:28px;border:0;background:transparent;color:var(--ink-4);
+    cursor:pointer;font-size:16px;border-radius:8px;line-height:1;display:grid;place-items:center;transition:.14s}
+  .axis-btn:hover{background:var(--paper-2);color:var(--accent-2)}
+  .axis-btn.danger:hover{background:#fdf3f1;color:var(--bad)}
+  .axis-btn:disabled{opacity:.4;cursor:default}
+  .axis.axis-busy{opacity:.55;pointer-events:none;position:relative}
+  .axis.axis-busy::after{content:"↻ recherche web…";position:absolute;top:9px;right:12px;font-size:12px;font-style:italic;
+    color:var(--accent-2);animation:pulse 1s ease-in-out infinite}
+  .axes-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .add{border:1.5px dashed var(--line-strong);background:transparent;
+    color:var(--accent-2);border-radius:12px;padding:11px 17px;cursor:pointer;font-family:var(--sans);font-size:14.5px;font-weight:600}
+  .add:hover{border-color:var(--accent);background:var(--accent-weak)}
+  .add.ghost{border-style:solid;border-color:var(--line);color:var(--ink-3)}
+  .add.ghost:hover{border-color:var(--line-strong);background:var(--paper-2);color:var(--ink-2)}
+  .axes-loading{display:flex;align-items:center;gap:13px;color:var(--ink-2);padding:22px 2px;font-size:15.5px;line-height:1.5}
+  .axes-loading .sub{color:var(--ink-4);font-size:13px}
+  .axes-loading .dot{flex:0 0 auto;width:10px;height:10px;border-radius:999px;background:var(--accent);animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+  /* slider */
+  .sld{margin-top:6px}
+  .sld-val{font-family:var(--serif);font-size:clamp(22px,3vw,30px);color:var(--ink);margin-bottom:20px;min-height:1.2em}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:999px;
+    background:var(--line-strong);outline:none;margin:8px 0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:999px;
+    background:var(--accent);border:4px solid #fff;box-shadow:0 2px 8px rgba(11,107,95,.35);cursor:pointer;transition:transform .12s}
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
+  .sld-na{margin-top:14px;display:inline-block;font-family:var(--sans);font-size:14px;line-height:1.3;
+    padding:8px 14px;border:1px solid var(--ink-4);border-radius:999px;background:transparent;
+    color:var(--ink-3);cursor:pointer;transition:.16s}
+  .sld-na:hover{border-color:var(--accent);color:var(--accent)}
+  .sld-na.on{border-color:var(--accent);background:var(--accent);color:#fff}
+  .sld-off input[type=range]{opacity:.35;pointer-events:none}
+  input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:999px;background:var(--accent);
+    border:4px solid #fff;box-shadow:0 2px 8px rgba(11,107,95,.35);cursor:pointer}
+  .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:10px}
+  .ends span.on{color:var(--accent);font-weight:600}
+
+  /* recap */
+  .recap{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+  .recap .rr{display:flex;gap:14px;padding:13px 18px;border-top:1px solid var(--line);font-size:14.5px}
+  .recap .rr:first-child{border-top:0}
+  .recap .rk{flex:0 0 116px;color:var(--ink-3);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;padding-top:2px}
+  .recap .rv{flex:1;color:var(--ink);min-width:0}
+  .recap .rv b{font-weight:600}
+  .recap .rv-sub{font-size:12.5px;color:var(--ink-4);margin-top:3px;font-style:italic}
+  /* recap ÉDITABLE : chaque menu empilé, carte par carte */
+  .recap-edit{display:flex;flex-direction:column;gap:16px}
+  .re-sec{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+  .re-k{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:10px}
+  .re-v{margin:0}
+  .re-v.area,.re-v.txt{width:100%}
+  /* sous-titre « Sous quels axes ? » dans l'écran sujet+axes */
+  .sub-h{margin:22px 0 4px;font-size:16px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:20px}
+  .sub-hint{margin:0 0 12px;font-size:14px;color:var(--ink-3);line-height:1.5}
+  /* page COMPTE : labels de champ empilés */
+  .acct .fld-l{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);text-transform:uppercase;
+    letter-spacing:.06em;margin:18px 0 7px}
+  .acct .fld-l:first-child{margin-top:0}
+  .acct .txt{width:100%;box-sizing:border-box}
+  .acct .ev-verif{margin-top:12px}
+  .acct-tog{font-size:13.5px;color:var(--ink-3);margin-bottom:18px}
+  .acct-tog .lp-link{font-size:13.5px}
+  form.acct{margin:0}
+  .acct-submit{position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;opacity:0;overflow:hidden;pointer-events:none}
+  /* fraîcheur par axe */
+  .fresh-axe{margin:16px 0 4px}
+  .fresh-axe-nom{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:9px}
+  /* cohérence volume ↔ axes */
+  .vol-coh{margin-top:14px;font-size:13.5px;line-height:1.5;padding:10px 13px;border-radius:10px}
+  .vol-coh.ok{background:var(--accent-weak);border:1px solid var(--accent-line);color:var(--accent-2)}
+  .vol-coh.ko{background:rgba(255,154,154,.1);border:1px solid rgba(255,154,154,.35);color:#ffb0b0}
+  /* fraîcheur intégrée à la carte d'axe */
+  .axis-fresh{margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+  .axis-fresh-l{display:block;font-size:12px;color:var(--ink-3);font-weight:600;margin-bottom:7px}
+  .axis-fresh-row{display:flex;flex-wrap:wrap;gap:7px}
+  .pill.sm{padding:5px 12px;font-size:13px}
+  .cad{margin-top:16px;background:var(--accent-weak);border:1px solid var(--accent-line);border-radius:12px;
+    padding:13px 16px;font-size:14px;color:var(--accent-2)}
+
+  /* nav */
+  /* La barre d action se decale au-dessus du bandeau de consentement, qui est en
+     bas de fenetre et en z-index maximal : sinon il recouvre Suivant (entierement
+     sur telephone, ou il mesure 154 px) et le questionnaire devient infranchissable.
+     --signaler-bas : la hauteur que la pastille de signalement doit laisser libre. */
+  :root{--signaler-bas:100px}
+  .nav{position:sticky;bottom:var(--ph-bandeau,0px);background:linear-gradient(0deg,var(--paper) 55%,rgba(251,250,246,0));
+    padding:16px 30px 22px;display:flex;align-items:center;gap:16px;max-width:1080px;margin:0 auto;width:100%}
+  .back{border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-family:var(--sans);font-size:14.5px;
+    display:inline-flex;align-items:center;gap:7px;padding:8px 2px}
+  .back:hover{color:var(--ink)}
+  .back:disabled{opacity:0;pointer-events:none}
+  .kbd{margin-left:auto;font-size:12.5px;color:var(--ink-4);display:none}
+  @media(min-width:640px){.kbd{display:inline}}
+  /* sans le rappel clavier (masque sous 640), plus rien ne poussait Suivant a
+     droite : il se collait a Retour, sous le pouce gauche, et le coin droit
+     restait vide. */
+  @media(max-width:639px){.next{margin-left:auto}
+    .back{padding:12px 6px;min-height:44px}}
+  /* ===== Cibles tactiles du questionnaire =====
+     Releve d'audit sur telephone : « × » retirer un axe 28x28, pastilles de
+     fraicheur 32 de haut, liens de bascule compte 79x22. Sur ce formulaire,
+     chaque doigt qui glisse modifie une donnee sans confirmation — on remonte
+     tout le monde a 44 px, sans grossir le dessin la ou ca deformerait la carte
+     (le « × » garde son trait fin, c'est sa zone qui grandit). */
+  @media(max-width:640px){
+    .axis-tools{top:6px;right:6px}
+    .axis-btn{width:44px;height:44px;font-size:20px}
+    .axis input{padding-right:52px}
+    .pill.sm{min-height:44px;display:inline-flex;align-items:center;padding:6px 15px}
+    .axis-fresh-row{gap:8px}
+    .chip{padding:9px 8px 9px 16px}
+    .chip button{width:32px;height:32px;font-size:19px}
+    .lp-link{min-height:44px;display:inline-flex;align-items:center}
+    .acct-tog{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+    .sld-na{min-height:44px;display:inline-flex;align-items:center}
+    .src-tag{min-height:44px}
+    .add{min-height:44px}
+    .ex-tog{min-height:44px}
+  }
+  .kbd b{font-family:var(--sans);background:var(--card);border:1px solid var(--line-strong);border-bottom-width:2px;
+    border-radius:6px;padding:1px 7px;color:var(--ink-2);font-size:12px;font-weight:600}
+  .next{border:0;background:var(--accent);color:#fff;cursor:pointer;font-family:var(--sans);font-weight:600;font-size:15px;
+    border-radius:12px;padding:13px 24px;display:inline-flex;align-items:center;gap:9px;transition:background .16s,transform .1s;
+    box-shadow:0 4px 14px rgba(11,107,95,.25)}
+  .next:hover{background:var(--accent-2)}
+  .next:active{transform:translateY(1px)}
+  .next:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+  .next .ar{transition:transform .16s}
+  .next:hover .ar{transform:translateX(3px)}
+
+  /* pills (fraîcheur) */
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{border:1.5px solid var(--line-strong);border-radius:999px;padding:10px 18px;cursor:pointer;font-family:var(--sans);
+    font-size:14.5px;font-weight:500;color:var(--ink-2);background:var(--card);transition:border-color .14s,background .14s,color .14s;white-space:nowrap}
+  .pill:hover{border-color:var(--accent)}
+  .pill.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pill.sel .pill-d{color:rgba(255,255,255,.72)}
+  /* sources */
+  .src-list{display:flex;flex-direction:column;gap:9px}
+  .src-row{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:8px 20px}
+  .src-tag{justify-self:start;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line-strong);background:var(--card);
+    color:var(--ink-2);border-radius:999px;padding:9px 16px;cursor:pointer;font-family:var(--sans);font-size:14.5px;font-weight:500;transition:.14s}
+  .src-row.on .src-tag{border-color:var(--accent);background:var(--accent-weak);color:var(--accent-2);font-weight:600}
+  .src-check{opacity:0;width:0;overflow:hidden;color:var(--accent);font-size:13px;transition:.14s}
+  .src-row.on .src-check{opacity:1;width:auto}
+  .src-wgt{display:flex;align-items:center;gap:12px}
+  .src-wgt input[type=range]{flex:0 0 150px;width:150px;margin:0}
+  .src-wl{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+  @media(max-width:640px){.src-row{grid-template-columns:1fr}.src-wgt{padding-left:8px}}
+  /* Priorite des sources — une teinte par cran, prise dans la palette de la
+     constellation : discret, courant, prioritaire. La couleur porte
+     l'information en meme temps que le mot. */
+  /* Deux couleurs par cran, et non une seule :
+     --p  porte l'identite du cran (bordure, curseur, coche) ;
+     --pt sert au TEXTE et reste clair, sinon une source « secondaire » tombait
+     a 4,44 de contraste — sous le seuil AA — et paraissait plus effacee qu'une
+     source non selectionnee, ce qui inversait la hierarchie. */
+  .src-row[data-poids="1"]{--p:#8098bd; --pt:#c2d2ee; --pf:rgba(128,152,189,.18)}
+  .src-row[data-poids="2"]{--p:#7fb0ff; --pt:#cfe0ff; --pf:rgba(127,176,255,.20)}
+  .src-row[data-poids="3"]{--p:#6ee7c9; --pt:#b6f4e4; --pf:rgba(110,231,201,.22)}
+  .src-row.on .src-tag{border-color:var(--p);background:var(--pf);color:var(--pt);font-weight:600}
+  .src-row.on .src-check{color:var(--p)}
+  .src-row.on .src-wl{color:var(--pt);font-weight:600}
+  /* l'etat selectionne doit rester le plus saillant, quel que soit son cran */
+  .src-row:not(.on) .src-tag{color:var(--ink-3);font-weight:500}
+  .src-row:not(.on) .src-tag:hover{color:var(--ink-2);border-color:var(--line-strong)}
+  .src-row.on input[type=range]{background:linear-gradient(90deg,var(--p) 0%,var(--p) var(--rempli,50%),var(--line-strong) var(--rempli,50%))}
+  .src-row.on input[type=range]::-webkit-slider-thumb{background:var(--p);box-shadow:0 2px 10px var(--pf)}
+  .src-row.on input[type=range]::-moz-range-thumb{background:var(--p)}
+  .src-row[data-poids="3"] .src-tag{font-weight:700}
+
+  .src-freelabel{font-size:13.5px;font-weight:600;color:var(--ink-2);margin:24px 0 9px}
+  .src-free{min-height:62px}
+  .fresh-free{font-size:clamp(18px,2.4vw,24px)}
+  .pill-d{font-weight:400;color:var(--ink-4);font-size:.85em}
+  /* vérif email */
+  .verify-info{font-size:14.5px;color:var(--ink-2);margin:2px 0 18px}
+  /* Largeur = 6 chiffres + 6 interlettres. Avec max-width:6.5ch l'interlettre
+     n'etait pas comptee et le dernier chiffre debordait. Chiffres a chasse fixe
+     pour que la ligne ne bouge pas a la saisie. */
+  .axis-src{margin-top:12px}
+  .axis-src textarea{width:100%;margin-top:6px}
+  .code-in{font-family:var(--sans);font-size:clamp(28px,5vw,42px);font-weight:600;
+    letter-spacing:.24em;text-align:center;font-variant-numeric:tabular-nums;
+    width:100%;max-width:calc(6ch + 6 * .24em + 12px);padding:6px .24em 12px 0;
+    margin:2px auto 0;display:block}
+  .hint-spam{display:block;margin-top:.5rem;font-size:.86rem;line-height:1.45;opacity:.8}
+  .code-in::placeholder{color:var(--ink-4);opacity:.45}
+  /* email + verification sur le meme ecran : la verification s'ouvre sous la saisie */
+  .ev-verif{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);
+    animation:enter .4s var(--ease) both}
+  .ev-verif[hidden]{display:none}
+  .ev-verif .code-in{margin-left:0}
+  .verify-info.vi-verifie{color:#6ee7c9}
+  .done-home{margin-top:26px;font-size:15px;padding:13px 24px}
+  .verify-info.vi-erreur{color:var(--bad)}
+  .verify-info.vi-envoi{color:var(--ink-3)}
+  .vf-err{min-height:1.3em;margin-top:10px}
+  .vf-resend{margin-top:20px;font-size:13.5px;padding:9px 16px}
+  /* écran de confirmation */
+  .done{text-align:center;max-width:30ch;margin:6vh auto 0}
+  .done-mark{width:66px;height:66px;margin:0 auto 26px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;box-shadow:0 8px 26px rgba(11,107,95,.28)}
+  .done-h{font-family:var(--serif);font-size:clamp(30px,5vw,42px);font-weight:500;letter-spacing:-.01em;margin:0 0 16px}
+  .done-p{font-size:16.5px;line-height:1.6;color:var(--ink-2);margin:0 auto 14px}
+  /* welcome */
+  .lead{font-size:17px;color:var(--ink-2);margin:2px 0 30px;max-width:46ch;line-height:1.6}
+  .lead b{color:var(--ink);font-weight:600}
+  .start{font-size:16px;padding:15px 28px}
+  .welcome-note{margin-top:18px;font-size:13.5px;color:var(--ink-4)}
+  .err{color:var(--bad);font-size:14px;margin-top:14px}
+  .shake{animation:shake .35s}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-6px)}}
+  /* Le message d'erreur se posait a 30 px du bas, c'est-a-dire SUR le bouton
+     Suivant (recouvrement mesure sur telephone : x 98-293 contre x 96-201).
+     Il passe au-dessus de la barre d'action, et il s'ecarte aussi du bandeau
+     de consentement quand celui-ci est la. */
+  .toast{position:fixed;left:50%;bottom:calc(var(--ph-bandeau,0px) + 92px);transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;
+    padding:12px 20px;border-radius:12px;font-size:14.5px;box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;
+    max-width:min(92vw,440px);text-align:center;line-height:1.4;
+    transition:opacity .22s,transform .22s;pointer-events:none;z-index:30}
+  /* le champ qui bloque se designe lui-meme */
+  .champ-fautif{border-color:var(--bad) !important;box-shadow:0 0 0 3px rgba(248,113,113,.16) !important}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+
+  /* ============ LANDING ============ */
+  .lp[hidden]{display:none}
+  .lp{display:block;width:100%;position:relative;z-index:1;
+    background:radial-gradient(1200px 700px at 84% -10%, rgba(127,176,255,.12) 0%, rgba(127,176,255,0) 60%),
+               radial-gradient(900px 800px at -8% 34%, rgba(127,176,255,.07) 0%, rgba(127,176,255,0) 58%)}
+  /* ciel — canvas génératif, aucune donnée chargée */
+  #sky{position:fixed;inset:0;z-index:0;display:block;pointer-events:none}
+  #sky[hidden]{display:none}
+  .lp .ar{transition:transform .16s;display:inline-block}
+  .lp .go:hover .ar{transform:translateX(4px)}
+  @keyframes lp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .lp-anim{animation:lp-rise .7s var(--ease) both;animation-delay:var(--d,0s)}
+
+  .lp-top{display:flex;align-items:center;justify-content:space-between;
+    max-width:none;margin:0;padding:26px max(40px, calc((100% - 1120px)/2 + 40px));
+    position:sticky;top:0;z-index:50;
+    /* .85 laissait passer les grands titres blancs qui defilaient dessous : on
+       lisait « The thr[EN]ee steps ». Un fond quasi opaque suffit a regler ca
+       sans rien retirer. */
+    background:rgba(11,18,32,.975);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .lp-brand{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);letter-spacing:-.01em;
+    display:inline-flex;align-items:center;gap:11px;text-decoration:none;cursor:pointer}
+  .lp-brand span{color:var(--accent);margin-left:-4px;font-weight:500}
+  .lp-logo{height:34px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(127,176,255,.25));transition:filter .18s}
+  .lp-brand:hover .lp-logo{filter:drop-shadow(0 0 10px rgba(127,176,255,.5))}
+  /* Bascule de langue : deux etats visibles d'un coup d'oeil, celui en cours est plein. */
+  .lp-lang{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line-strong);
+    border-radius:11px;padding:2px;margin-right:10px}
+  .lp-lang button{border:0;background:transparent;color:var(--ink-3);cursor:pointer;
+    font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.04em;border-radius:9px;padding:6px 11px;transition:.16s}
+  .lp-lang button:hover{color:var(--ink)}
+  .lp-lang button.on{background:var(--accent);color:#0b1220}
+  @media(max-width:520px){.lp-lang{margin-right:6px}
+    /* cible tactile : 44 px de haut minimum, et les deux pastilles ecartees
+       pour qu'on ne bascule plus la langue par erreur */
+    .lp-lang{padding:2px;gap:4px}
+    .lp-lang button{padding:11px 12px;font-size:13px;min-height:44px;min-width:44px}}
+  .lp-mini{border:1.5px solid var(--line-strong);background:transparent;color:var(--ink-2);cursor:pointer;
+    font-family:var(--sans);font-size:14px;font-weight:600;border-radius:11px;padding:9px 16px;transition:.16s}
+  .lp-mini:hover{border-color:var(--accent);color:var(--accent-2)}
+  .lp-top-actions{display:flex;align-items:center;gap:12px}
+  .lp-mini-link{border:0;background:transparent;color:var(--ink-2);cursor:pointer;font-family:var(--sans);
+    font-size:14px;font-weight:600;padding:9px 6px;transition:.16s}
+  .lp-mini-link:hover{color:var(--accent-2)}
+  .lp-me{font-size:14px;font-weight:600;color:var(--ink-2);padding:0 4px}
+  /* Menu de compte des ecrans etroits.
+     Avant : sous 520 px, « Se connecter », « Mon profil », « Deconnexion » et le
+     nom du compte etaient simplement masques — un client deja inscrit n'avait
+     AUCUN moyen d'atteindre son compte depuis un telephone. On ne masque plus :
+     on replie les memes actions dans un menu deroulant. */
+  .lp-compte{display:none;align-items:center;justify-content:center;width:44px;height:44px;
+    border:1.5px solid var(--line-strong);background:transparent;color:var(--ink-2);
+    border-radius:12px;cursor:pointer;padding:0;flex:0 0 auto}
+  .lp-compte:hover,.lp-compte[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-2)}
+  .lp-compte svg{width:22px;height:22px;display:block}
+  @media(max-width:520px){
+    /* la marque garde le mot qui porte le concept ; le prefixe de marque cede */
+    .lp-brand{font-size:0;gap:8px}
+    .lp-brand span{display:inline;font-size:15.5px;margin-left:0}
+    .lp-top{gap:8px}
+    .lp-lang{margin-right:2px}
+    .lp-compte{display:flex}
+    .lp-top-actions{position:absolute;top:calc(100% - 6px);right:16px;left:auto;
+      flex-direction:column;align-items:stretch;gap:4px;min-width:210px;padding:8px;
+      background:#0d1526;border:1.5px solid var(--line-strong);border-radius:16px;
+      box-shadow:0 18px 44px rgba(0,0,0,.55);z-index:60}
+    .lp-top-actions:not(.ouvert){display:none}
+    .lp-top-actions .lp-me{display:block;padding:8px 12px 6px;font-size:13px;color:var(--ink-3);
+      border-bottom:1px solid var(--line);margin-bottom:4px}
+    /* .lp-mini est masque plus bas sous 520 px (doublon du CTA du heros) ;
+       DANS le menu il porte « Deconnexion » quand on est connecte, donc il doit
+       rester. Specificite 0-2-0 : gagne quel que soit l'ordre des regles. */
+    .lp-top-actions .lp-mini-link,
+    .lp-top-actions .lp-mini{display:block;width:100%;text-align:left;min-height:44px;font-size:15px;
+      border-radius:10px;padding:11px 12px}
+    .lp-top-actions .lp-mini-link{border:0;background:transparent}
+    .lp-top-actions .lp-mini-link:hover{background:var(--paper-2)}
+  }
+
+  .lp-hero{max-width:1120px;margin:0 auto;padding:40px 40px 30px;display:grid;
+    grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:74vh;
+    position:relative;isolation:isolate}
+  .lp-hero-txt{position:relative;z-index:2}
+  /* champ de constellations — fond fixe de toute la page d'accueil */
+  /* Le masque perdu lors du passage en champ : il éteint les bords et
+     protège la colonne de texte. L'opacité seule atténuait sans éteindre. */
+  /* Plus de masque radial : il éteignait la constellation.
+     On ne garde que le fondu à gauche, pour dégager la colonne de texte. */
+  /* Le champ fait la hauteur de la page et descend avec elle : aucun code
+     de defilement, donc aucun retard possible. On scrolle sur la carte. */
+  /* Canvas de la taille de la fenetre : on ne dessine que ce qui est visible.
+     Le champ, lui, s'etend sur toute la page et defile avec le scroll — lu
+     directement a chaque image, sans lissage, donc sans aucun retard. */
+  /* Le canvas defile avec la page, comme n'importe quel element : c'est le
+     compositeur qui le deplace, en meme temps que le texte. Tant qu'on lisait
+     scrollY dans la boucle de rendu, le fond avait une image de retard sur le
+     contenu — mesure : 60 px d'ecart, un cran de molette entier, sur 8% des
+     images d'un defilement reel.
+     Contrepartie : le canvas couvre toute la hauteur de page, donc on le rend
+     a resolution reduite et le navigateur l'agrandit. Un decor diffus ne perd
+     rien a cet agrandissement, et le total de pixels reste inferieur a ce
+     qu'on dessinait avant. */
+  #champ{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  #champ canvas{width:100%;height:100%;display:block}
+  #voileg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(11,18,32,.60) 0%,rgba(11,18,32,.28) 11%,rgba(11,18,32,0) 26%)}
+  .lp{position:relative}
+  /* voile local : le fond reste vivant, le texte reste lisible */
+  .lp-hero-txt::before,.lp-how::before{content:"";position:absolute;z-index:-1;
+    top:-8%;left:-14%;width:128%;height:116%;
+    background:radial-gradient(66% 62% at 42% 50%,rgba(11,18,32,.94) 0%,rgba(11,18,32,.66) 44%,rgba(11,18,32,0) 100%)}
+  .lp-how{position:relative}
+  .lp-how::before{left:-6%;width:112%;
+    background:radial-gradient(70% 68% at 50% 46%,rgba(11,18,32,.90) 0%,rgba(11,18,32,.60) 48%,rgba(11,18,32,0) 100%)}
+  #champ canvas{width:100%;height:100%;display:block}
+  #champ #herolab{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  /* le contenu passe au-dessus du champ */
+  .lp>section,.lp>footer{position:relative;z-index:1}
+  /* libellés : c'est ce qui dit que les billes portent de l'information */
+  .hlb{font-family:var(--sans);white-space:nowrap;transform:translateX(11px);
+    text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 22px rgba(11,18,32,.8)}
+  .hlb.sig{font-size:11px;font-weight:500;color:#9fb2d4}
+  .hlb.axe{font-size:12.5px;font-weight:700;color:#dbe9ff;letter-spacing:-.005em}
+  .hlb.core{transform:translate(-50%,20px);text-align:center}
+  .hlb.core b{display:block;font-size:14.5px;font-weight:700;color:#fff}
+  /* constellations secondaires : le sujet seul, discret */
+  .hlb.loin{font-size:11px;font-weight:600;color:#7e93b8;letter-spacing:.02em}
+  /* deuxième plan de la principale : la livraison précédente, en retrait */
+  .hlb.avant{opacity:.5}
+  .hlb.axe.avant{font-size:11px;font-weight:600;color:#9db3d8}
+  .hlb.sig.avant{font-size:10px;color:#7086a8}
+  .hlb.core.avant i{font-size:9px;letter-spacing:.13em;color:#6b7f9f}
+  .hlb.core i{display:block;font-style:normal;font-size:9.5px;font-weight:600;color:#5f708f;
+    letter-spacing:.15em;text-transform:uppercase;margin-bottom:3px}
+  @media(max-width:860px){
+    .lp-hero3d{left:50%;transform:translate(-50%,-50%);width:118vw;opacity:.55}
+  }
+  .lp-eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+    display:inline-flex;align-items:center;gap:9px;margin-bottom:20px}
+  .lp-eyebrow::before{content:"";width:22px;height:1.5px;background:var(--accent-line)}
+  .lp-eyebrow.center{margin:0 auto 16px}
+  .lp-h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.6vw,68px);line-height:1.03;
+    letter-spacing:-.02em;color:var(--ink);margin:0 0 22px}
+  .lp-h1 em{font-style:italic;color:var(--accent-2)}
+  .lp-sub{font-size:clamp(16px,1.5vw,19px);color:var(--ink-2);line-height:1.6;max-width:30em;margin:0 0 32px}
+  .lp-sub b{color:var(--ink);font-weight:600}
+  .lp-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .lp-btn{border:0;background:var(--accent);color:#fff;cursor:pointer;font-family:var(--sans);font-weight:600;
+    font-size:16.5px;border-radius:14px;padding:16px 30px;display:inline-flex;align-items:center;gap:10px;
+    box-shadow:0 10px 30px rgba(11,107,95,.28);transition:background .16s,transform .1s,box-shadow .16s}
+  .lp-btn:hover{background:var(--accent-2);box-shadow:0 14px 38px rgba(11,107,95,.34)}
+  .lp-btn:active{transform:translateY(1px)}
+  .lp-cta-sub{font-size:13.5px;color:var(--ink-4)}
+
+  /* mindmap exemple */
+  .lp-hero-viz{display:flex;justify-content:center}
+  .mm{width:100%;max-width:540px;height:auto;overflow:visible}
+  @keyframes mm-draw{to{stroke-dashoffset:0}}
+  @keyframes mm-fade{to{opacity:.65}}
+  @keyframes mm-pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+  .mm .lk{stroke-dasharray:1;stroke-dashoffset:1;pathLength:1;
+    animation:mm-draw 1s var(--ease) forwards;animation-delay:var(--d,.3s)}
+  .mm .lk2{opacity:0;animation:mm-fade .5s ease forwards;animation-delay:.85s}
+  .mm .ax,.mm .lf,.mm-core{animation:mm-pop .55s var(--ease) both;animation-delay:var(--d,0s);
+    transform-box:fill-box;transform-origin:center}
+  .mm .ax text{fill:#dbe9ff;font-family:var(--sans);font-weight:700;font-size:12.5px;text-anchor:middle;dominant-baseline:middle}
+  .mm .lf text{fill:#93a3bf;font-family:var(--sans);font-weight:500;font-size:11.5px;dominant-baseline:middle}
+  .mm-core-t1,.mm-core-t2{text-anchor:middle;font-family:var(--sans)}
+  .mm-core-t1{fill:#5f708f;font-size:10px;font-weight:600;letter-spacing:.16em}
+  .mm-core-t2{fill:#fff;font-size:16px;font-weight:700;letter-spacing:-.01em}
+
+  .lp-pillars{max-width:1120px;margin:0 auto;padding:36px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .lp-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+    box-shadow:0 1px 2px rgba(24,23,18,.03);transition:transform .18s,box-shadow .18s,border-color .18s}
+  .lp-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(24,23,18,.07);border-color:var(--line-strong)}
+  .lp-ic{width:44px;height:44px;border-radius:12px;background:var(--accent-weak);color:var(--accent);
+    display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+  .lp-card h3{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin:0 0 8px;letter-spacing:-.01em}
+  .lp-card p{font-size:15px;color:var(--ink-2);line-height:1.55;margin:0}
+
+  .lp-how{max-width:1120px;margin:0 auto;padding:56px 40px 40px;text-align:center}
+  .lp-h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1.1;
+    letter-spacing:-.015em;color:var(--ink);margin:0 0 40px}
+  /* Trois recits qu'on deroule : le texte, puis ce que ca donne vraiment. */
+  .lp-recit{max-width:1120px;margin:0 auto;padding:0 40px 84px}
+  .lp-recit-h{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-bottom:26px}
+  .lp-recit .lp-num{font-size:15px}
+  .lp-recit h4{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--ink);margin:0 0 10px;letter-spacing:-.015em}
+  .lp-recit p{font-size:15.5px;color:var(--ink-3);line-height:1.65;margin:0;max-width:64ch}
+  .lp-recit p b{color:var(--ink-2);font-weight:600}
+  .lp-viz{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:rgba(9,15,28,.9);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .lp-viz iframe{display:block;width:100%;height:min(66vh,540px);border:0;background:#0b1220}
+  .lp-viz-legende{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:11px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+  .lp-viz-legende a{color:var(--accent);text-decoration:none;font-weight:600}
+  .lp-viz-legende a:hover{text-decoration:underline}
+  /* Tourner autour de la constellation sans entrer dedans. */
+  .tourner{position:absolute;right:14px;bottom:60px;display:flex;gap:8px;z-index:2}
+  .tourner .rot{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line-strong);
+    background:rgba(9,15,28,.82);color:var(--ink-2);font-size:19px;line-height:1;cursor:pointer;
+    backdrop-filter:blur(6px);transition:.16s}
+  .tourner .rot:hover{border-color:var(--accent);color:var(--accent)}
+  .tourner .rot:active{transform:scale(.94)}
+  /* schema facon editeur de flux : des noeuds sur une trame, relies par des cables */
+  .flow{padding:14px 10px 6px}
+  .flow svg{display:block;width:100%;height:auto}
+  .flow .n rect{fill:rgba(13,21,38,.92);stroke:var(--line-strong);stroke-width:1.4}
+  .flow .n use{color:var(--accent)}
+  .flow .n .t{fill:var(--ink);font-family:var(--sans);font-size:13.5px;font-weight:600;text-anchor:middle}
+  .flow .n .st{fill:var(--ink-3);font-family:var(--sans);font-size:11.5px;font-style:italic;text-anchor:middle}
+  .flow .n.v rect{stroke:rgba(127,176,255,.5)}
+  .flow .n.h rect{stroke:var(--accent);fill:rgba(127,176,255,.09)}
+  .flow .n.h .t{fill:var(--accent-2)}
+  .flow .verif rect{fill:rgba(13,21,38,.92);stroke:rgba(127,176,255,.45);stroke-width:1.3;stroke-dasharray:5 4}
+  .flow .verif use{color:var(--accent)}
+  .flow .verif .lp{fill:none;stroke:rgba(127,176,255,.45);stroke-width:1.4}
+  .flow .verif .jeton{fill:rgba(170,206,255,.9)}
+  .flow .boucle{fill:var(--ink-3);font-family:var(--sans);font-size:12px;font-style:italic;text-anchor:middle}
+  /* Pied de vignette sur ecran etroit. Avant : « Open full size → » se cassait
+     sur trois lignes (43 px de large) et le mot « Open » passait SOUS le bouton
+     de rotation, qui occupait la meme colonne. On sort les boutons du calage
+     absolu : ils redeviennent une rangee dans le flux, le lien passe en dessous,
+     entier, et chaque cible fait 44 px. */
+  @media(max-width:560px){
+    .tourner{position:static;justify-content:flex-end;padding:10px 14px 0}
+    .tourner .rot{width:44px;height:44px;font-size:20px}
+    .lp-viz-legende{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 14px 12px}
+    .lp-viz-legende a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+    .lp-viz iframe{height:min(74vh,560px)}
+  }
+  /* le protocole empile — voir le commentaire du bloc .flow-col dans le corps */
+  .flow-col{display:none}
+  /* Bascule a 1000 px : en dessous, le libelle du schema large tombe sous 13 px
+     de boite (mesure : 9 px a 768, 11 a 900, 13 a 1024). C'est la lisibilite du
+     texte qui fixe le seuil, pas une taille d'appareil. */
+  @media(max-width:1000px){
+    .flow{padding:6px 4px 2px}
+    .flow>svg{display:none}
+    .flow-col{display:block;list-style:none;margin:0 auto;padding:12px 10px;max-width:560px}
+    .flow-col li{display:flex;align-items:center;gap:13px}
+    .flow-col .fc-e{background:rgba(13,21,38,.92);border:1.4px solid var(--line-strong);
+      border-radius:16px;padding:13px 15px}
+    .flow-col .fc-e.fc-h{border-color:var(--accent);background:rgba(127,176,255,.09)}
+    .flow-col .fc-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;
+      display:grid;place-items:center;color:var(--accent);
+      border:1px solid var(--accent-line);background:rgba(127,176,255,.07)}
+    .flow-col .fc-ic svg{width:22px;height:22px;display:block}
+    .flow-col .fc-tx{min-width:0}
+    .flow-col .fc-tx b{display:block;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}
+    .flow-col .fc-e.fc-h .fc-tx b{color:var(--accent-2)}
+    .flow-col .fc-tx i{display:block;font-size:12.5px;font-style:italic;color:var(--ink-3);margin-top:2px}
+    /* la boucle de verification entre deux etapes : le cable devient un cran */
+    .flow-col .fc-v{padding:9px 0 9px 19px;font-size:12.5px;font-style:italic;color:var(--ink-3);
+      position:relative;gap:10px}
+    .flow-col .fc-v::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:1.4px;
+      background:linear-gradient(180deg,rgba(127,176,255,.5),rgba(127,176,255,.5));
+      -webkit-mask-image:repeating-linear-gradient(180deg,#000 0 5px,transparent 5px 9px);
+      mask-image:repeating-linear-gradient(180deg,#000 0 5px,transparent 5px 9px)}
+    .flow-col .fc-ic.sm{width:30px;height:30px;border-radius:10px;border-style:dashed;
+      background:rgba(13,21,38,.92);position:relative;z-index:1}
+    .flow-col .fc-ic.sm svg{width:17px;height:17px}
+  }
+  @media(max-width:760px){.lp-recit{padding:0 22px 60px}.lp-recit-h{grid-template-columns:1fr;gap:6px}}
+  /* la demo est la preuve du produit : sur telephone on lui rend les 20 px de
+     marge que le recit lui prenait (place APRES la regle 760, sinon la forme
+     raccourcie `padding` la reecrivait) */
+  @media(max-width:560px){.lp-recit{padding-left:12px;padding-right:12px}}
+  .lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+  .lp-step{position:relative;padding-top:18px;border-top:2px solid var(--line-strong)}
+  .lp-num{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--accent);letter-spacing:.05em}
+  .lp-step h4{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink);margin:12px 0 8px;letter-spacing:-.01em}
+  .lp-step p{font-size:14.5px;color:var(--ink-3);line-height:1.62;margin:0}
+  .lp-step p b{color:var(--ink-2);font-weight:600}
+
+  .lp-final{text-align:center;padding:40px 40px 64px;max-width:820px;margin:0 auto}
+  .lp-examples{max-width:1120px;margin:0 auto;padding:20px 40px 64px;text-align:center}
+  .lp-ex-go{font-size:14px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:7px}
+  .lp-ex-go .ar{transition:transform .16s}
+  .lp-ex:hover .ar{transform:translateX(4px)}
+
+  /* exemple unique — la constellation ai-watch */
+  .lp-ex{display:block;text-decoration:none;cursor:pointer;max-width:880px;margin:0 auto;text-align:left;
+    background:linear-gradient(180deg,rgba(19,31,54,.92),rgba(11,18,32,.92));
+    border:1px solid var(--line-strong);border-radius:22px;overflow:hidden;
+    transition:border-color .2s,transform .2s,box-shadow .2s}
+  .lp-ex:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 22px 60px rgba(0,0,0,.45)}
+  .lp-ex-viz{position:relative;height:420px;background:#0b1220;overflow:hidden}
+  .lp-ex-viz iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+    opacity:0;transition:opacity .8s ease}
+  .lp-ex-viz iframe.on{opacity:1}
+  .lp-ex-viz::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(11,18,32,.55) 0%,rgba(11,18,32,0) 26%,rgba(11,18,32,0) 62%,rgba(11,18,32,.96) 100%)}
+  .lp-ex-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--ink-4)}
+  @media(max-width:640px){.lp-ex-viz{height:300px}}
+  .lp-ex-body{padding:22px 26px 26px;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .lp-ex-body>div{flex:1;min-width:240px}
+  .lp-ex-tag{font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+  .lp-ex h3{font-family:var(--serif);font-weight:600;font-size:23px;color:var(--ink);margin:0 0 8px;letter-spacing:-.01em}
+  .lp-ex p{font-size:14.5px;color:var(--ink-3);line-height:1.55;margin:0}
+  .lp-ex-nums{display:flex;gap:26px;margin:16px 0 0;padding:0;list-style:none}
+  .lp-ex-nums b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);line-height:1.1}
+  .lp-ex-nums span{font-size:12px;color:var(--ink-4);letter-spacing:.04em}
+  @media(max-width:640px){.lp-ex-viz{height:210px}.lp-ex-nums{gap:18px}}
+  /* le bandeau de consentement recouvrait le pied de page tant qu'on n'y avait
+     pas repondu ; il publie sa hauteur, on la lui laisse */
+  .lp-foot{text-align:center;padding:26px 40px calc(40px + var(--ph-bandeau,0px));font-size:13px;color:var(--ink-4);border-top:1px solid var(--line)}
+
+  /* Le voile local (::before) deborde de 14 % a droite. Sur large ecran il se
+     perd dans les marges ; sous 900 px il sortait de la fenetre, la zone de
+     defilement passait a 417 px pour 390 px d'ecran, et Chrome mobile elargit
+     alors le cadre des elements fixes : le bandeau de consentement se dessinait
+     sur 417 px et son texte etait tranche en plein mot. On clippe l'axe
+     horizontal — le voile est un degrade deja eteint a cette distance. */
+  @media(max-width:900px){
+    .lp-hero,.lp-how{overflow-x:clip}
+  }
+  @media(max-width:860px){
+    .lp-hero{grid-template-columns:1fr;min-height:auto;padding-top:20px;gap:24px}
+    .lp-hero-viz{order:-1;max-width:360px;margin:0 auto}
+    .lp-pillars{grid-template-columns:1fr}
+    .lp-steps{grid-template-columns:1fr 1fr}
+    .lp-top,.lp-hero,.lp-pillars,.lp-how{padding-left:22px;padding-right:22px}
+  }
+  @media(max-width:520px){.lp-steps{grid-template-columns:1fr}.lp-mini{display:none}}
+
+  /* ============ PATCH NUIT — points durs (texte blanc posé sur l'accent, fonds clairs codés en dur) ============ */
+  body{background-image:radial-gradient(1200px 700px at 82% -12%, #16233d 0%, rgba(22,35,61,0) 62%)}
+  .opt-c.sel .opt-key,.next,.pill.sel,.done-mark,.lp-btn{color:var(--on-accent)}
+  .next{box-shadow:0 4px 14px rgba(127,176,255,.22)}
+  .lp-btn{box-shadow:0 10px 30px rgba(127,176,255,.20)}
+  .lp-btn:hover{box-shadow:0 14px 38px rgba(127,176,255,.28)}
+  .done-mark{box-shadow:0 8px 26px rgba(127,176,255,.24)}
+  .pill.sel .pill-d{color:rgba(7,16,32,.66)}
+  input[type=range]::-webkit-slider-thumb{border-color:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  input[type=range]::-moz-range-thumb{border-color:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .nav{background:linear-gradient(0deg,var(--paper) 55%,rgba(11,18,32,0))}
+  .toast{background:var(--card);color:var(--ink);border:1px solid var(--line-strong)}
+  .chip.neg{background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.38)}
+  .axis-btn.danger:hover{background:rgba(248,113,113,.12)}
+  .prog i{background:linear-gradient(90deg,var(--accent),#c9dcff)}
+  .kbd b{background:var(--paper-2);border-color:var(--line-strong)}
+  .lp-card{box-shadow:none}
+  .lp-card:hover{box-shadow:0 16px 40px rgba(0,0,0,.34)}
+  textarea.area:focus{box-shadow:0 0 0 4px rgba(127,176,255,.14)}
+  .opt-c.sel{box-shadow:0 0 0 3px rgba(127,176,255,.14)}
+  ::selection{background:rgba(127,176,255,.3);color:#fff}
+  /* lien secondaire du landing : voie « discute avec ton IA » */
+  .lp-link{background:none;border:0;color:var(--accent-2);font:inherit;font-size:14.5px;font-weight:600;
+    cursor:pointer;padding:0;text-decoration:none;border-bottom:1px solid transparent;width:fit-content}
+  .lp-link:hover{border-bottom-color:var(--accent-2)}
+  /* ===== VOIE 2 : panneau BYO-LLM ===== */
+  .llm-wrap{max-width:760px;margin:0 auto;padding:52px 24px 80px}
+  .llm-back{background:none;border:0;color:var(--ink-3);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0 0 20px}
+  .llm-back:hover{color:var(--ink-2)}
+  .llm-h1{font-family:var(--serif,Georgia,serif);font-size:34px;line-height:1.12;font-weight:600;margin:6px 0 14px;color:var(--ink)}
+  .llm-h1 em{font-style:italic;color:var(--accent-2)}
+  .llm-sub{font-size:15.5px;line-height:1.55;color:var(--ink-2);margin:0 0 32px;max-width:60ch}
+  .llm-step{margin-top:26px}
+  .llm-step-h{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:12px}
+  .llm-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+    background:var(--accent-weak);border:1px solid var(--accent-line);color:var(--accent-2);font-size:13px;font-weight:600}
+  .llm-prompt-wrap{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+  .llm-prompt{margin:0;padding:16px;max-height:280px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;line-height:1.5;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
+  .llm-prompt-actions{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .llm-deplier{display:none}
+  @media(max-width:700px){
+    /* plus de defilement imbrique : le prompt se deplie dans la page */
+    .llm-prompt{max-height:none;overflow:visible}
+    .llm-prompt-wrap.replie .llm-prompt{max-height:184px;overflow:hidden;
+      -webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 100%);
+      mask-image:linear-gradient(180deg,#000 66%,transparent 100%)}
+    .llm-deplier{display:inline-flex}
+    .llm-btn{min-height:44px;align-items:center}
+  }
+  .llm-btn{background:var(--accent);border:0;color:#0b1220;font:inherit;font-size:14px;font-weight:600;
+    padding:9px 16px;border-radius:9px;cursor:pointer}
+  .llm-btn:hover{filter:brightness(1.06)}
+  .llm-btn.ghost{background:transparent;border:1.5px solid var(--line-strong);color:var(--ink-2)}
+  .llm-btn.primary{background:var(--accent)}
+  .llm-json{width:100%;min-height:150px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;
+    color:var(--ink);resize:vertical;box-sizing:border-box}
+  .llm-json:focus{outline:none;box-shadow:0 0 0 4px rgba(127,176,255,.14);border-color:var(--accent-line)}
+  .llm-import-row{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+  .llm-err{font-size:13.5px;color:#ff9a9a;flex:1;min-width:0}
+  .llm-err.ok{color:#7fe0b0}

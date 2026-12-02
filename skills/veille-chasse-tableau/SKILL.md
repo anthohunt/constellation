@@ -22,10 +22,10 @@ Elles viennent de corrections explicites du lecteur. Ne pas y déroger sans qu'i
 • **Les totaux figurent toujours** — en bout de ligne (par chasseur) *et* en bas de colonne (par tour). Le total de `passants` en particulier : son absence a été signalée comme un manque.
 • **L'ordre est celui du casting**, pas l'ordre alphabétique. C'est l'ordre dans lequel le lecteur lit ses chasseurs.
 
-## Usage
+## Utilisation
 
 ```bash
-python ~/.claude/skills/veille-chasse-tableau/tableau-chasse.py <base-de-run>
+python3 $FLUX_SKILLS_DIR/veille-chasse-tableau/tableau_chasse.py <base-de-run>
 # options : --seuil 50   --sortie <fichier.md>
 ```
 
@@ -36,7 +36,7 @@ Si le lecteur ne précise pas la run, prendre le workspace de l'**owner actif** 
 
 **Les sources sont mesurées, jamais déclarées.** Extraction sur `<base>/transcripts/chasseur-<persona>-round<n>.jsonl` : WebFetch, URL dans les commandes Bash, requêtes WebSearch. Le chasseur ne se compte pas lui-même — c'est le principe de tout le dispositif.
 
-Les transcripts doivent donc être **figés dans le workspace** sous ce nom exact. S'ils manquent, les copier depuis `~/.claude/projects/<slug>/<sessionId>/subagents/agent-<agentId>.jsonl`.
+Les transcripts doivent donc être **figés dans le workspace** sous ce nom exact. S'ils manquent, les copier depuis `${CLAUDE_CONFIG_DIR:-~/.claude}/projects/<slug>/<sessionId>/subagents/agent-<agentId>.jsonl`.
 
 **Les findings sont lus dans `<base>/state/comptes-chasse.json`**, tenu par le leader à chaque retour de vérificateur :
 

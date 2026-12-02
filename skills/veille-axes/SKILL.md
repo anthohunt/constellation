@@ -1,6 +1,6 @@
 ---
 name: veille-axes
-description: Use to GENERATE the axes (mindmap branches) of a veille owner automatically from their profile description, get the operator's validation, then derive the casting (1 chasseur per axis + 2 transversaux + 1 eclaireur) and write the pipeline-ready artefacts. This is the MISSING FIRST STEP between a freshly-created profile (wizard or veille-profile without axes) and the run. Triggers on "/veille-axes <owner>", "génère les axes", "propose les axes de <owner>", "les axes de la veille <owner>". Does NOT source or run the pipeline — its output feeds /veille-launch-researcher.
+description: À utiliser pour GÉNÉRER les axes (branches de la carte) d'un owner de veille à partir de la description de son profil, les faire valider par l'opérateur, puis en déduire le casting (1 chasseur par axe + 2 transversaux + 1 éclaireur) et écrire les fichiers prêts pour la pipeline. C'est l'ÉTAPE qui manquait entre un profil tout neuf (formulaire ou veille-profile sans axes) et la run. Déclencheurs : "/veille-axes <owner>", "génère les axes", "propose les axes de <owner>", "les axes de la veille <owner>". Ne cherche rien et ne lance pas la pipeline — sa sortie alimente /veille-launch-researcher.
 ---
 
 # Veille axes — génération + validation des axes (étape 0 du pipeline)
@@ -54,7 +54,7 @@ Spawn **UN** agent (`Agent`, `mode:"bypassPermissions"`, `run_in_background:fals
 
 Parser le JSON (robuste : extraire le premier `{...}` équilibré). Si l'agent échoue/retourne vide → relancer une fois avec une consigne renforcée, jamais inventer les axes soi-même sans recherche.
 
-### Étape 3 — Présenter + faire valider (human-in-the-loop)
+### Étape 3 — Présenter + faire valider (validation humaine)
 
 Afficher les axes proposés numérotés, sobrement (pas de punchline) :
 
@@ -154,7 +154,7 @@ résultat valide.
 
 `<owner>` = slug (minuscules, sans accents, `-`).
 
-## Gotchas
+## Pièges
 
 - **Ne jamais inventer les axes sans recherche web** — l'agent DOIT sourcer le domaine réel d'abord.
 - **Validation obligatoire** avant écriture — pas de génération silencieuse projetée.
