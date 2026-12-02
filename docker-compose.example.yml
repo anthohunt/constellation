@@ -1,7 +1,9 @@
 # Exemple : le site seul, derrière votre propre proxy HTTPS.
 services:
   constellation:
-    build: ./server
+    build:
+      context: .
+      dockerfile: server/Dockerfile
     image: constellation:latest
     restart: unless-stopped
     env_file: .env

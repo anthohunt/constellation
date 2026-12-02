@@ -6,3 +6,7 @@ __pycache__/
 *.bak
 *.bak-*
 pipeline/.lexique-fr.json
+
+# créés par le démarrage rapide et les runs
+veille-owners/
+examples/*/constellation-bundle/

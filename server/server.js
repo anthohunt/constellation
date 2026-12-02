@@ -10,7 +10,7 @@ const http = require("http");
 const path = require("path");
 const { adminPass, AUTH_ON, AUTH_USER, adminChallenge, adminOK, cookieClear, cookieSet, loginPage, redirect, safeNext, validToken, verifyPassword } = require("./lib/auth");
 const { anthropicAxes, claudeAxes, fallbackAxes, groqAxes } = require("./lib/axes");
-const { ANN, OWNERS, PORT, PUB, ROOT, RUNS } = require("./lib/config");
+const { ANN, DEMO_DATA, OWNERS, PORT, PUB, ROOT, RUNS, VENDOR } = require("./lib/config");
 const { allowSend, emailCodes, saveCodes, sendCode, sendDirect, sendReadyEmail } = require("./lib/mail");
 const { landing, sendFile } = require("./lib/pages");
 const { REPORT_TO, SIGNALEMENTS, htmlSignalement, pageSignalements, signalementAutorise } = require("./lib/reports");
@@ -533,7 +533,14 @@ const server = http.createServer((req, res) => {
   // --- static fallback ---
   let fp = path.join(PUB, path.normalize(p).replace(/^(\.\.[/\\])+/, ""));
   if (!fp.startsWith(PUB)) { send(res, 403, "text/plain", "forbidden"); return; }
-  sendFile(res, fp, req);
+  if (!fs.existsSync(fp)) {
+    // three.js et la carte d'exemple n'existent qu'en un exemplaire dans le dépôt
+    if (p.startsWith("/vendor/")) {
+      const v = path.join(VENDOR, path.basename(p));
+      if (path.dirname(path.normalize(p)) === "/vendor" && fs.existsSync(v)) fp = v;
+    } else if (p === "/constellation-data.json" && fs.existsSync(DEMO_DATA)) fp = DEMO_DATA;
+  }
+  sendFile(res, fp, null, req);
 });
 
 if (process.env.ADMIN_PASS && !adminPass())
