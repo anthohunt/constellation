@@ -18,9 +18,10 @@
 - **A card per finding**, in French and English: what happened, why it matters, the sources, and the scores the checking agents gave it.
 - **Rating in one click** (Excellent → Useless, plus "want more", "unclear", "already seen"). After the rating, a feedback step turns your corrections into rules per axis, and the next hunt follows them.
 
-| The map | A finding | On a phone |
-|---|---|---|
-| ![The map of one issue](docs/media/map.png) | ![A finding card with its rating bar](docs/media/card.png) | ![The map on a phone](docs/media/phone.png) |
+<p>
+  <img src="docs/media/card.png" alt="A finding card with its rating bar" width="72%">
+  <img src="docs/media/phone.png" alt="The map on a phone" width="24%">
+</p>
 
 The demo is a real issue of a general AI watch (68 findings, 20 August 2026), with the reader's name removed. `examples/ia-watch/` holds the same data; `examples/demo-run/` is a small invented run (home solar energy, 9 findings) for the quick start.
 
