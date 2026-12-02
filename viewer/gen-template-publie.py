@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Genere le template de PUBLICATION a partir de celui d'evaluation.
+"""Génère le template de PUBLICATION à partir de celui d'évaluation.
 
-Les deux surfaces n'ont pas le meme metier : on EVALUE sur l'une (on classe, on
-commente, un parcours guide la premiere fois), on LIT sur l'autre. Melanger les
+Les deux surfaces n'ont pas le même métier : on ÉVALUE sur l'une (on classe, on
+commente, un parcours guidé la première fois), on LIT sur l'autre. Mélanger les
 deux ramenait le tutoriel et la notation dans une page en lecture seule.
 
-Le template de publication n'est pas maintenu a part : il est DERIVE, pour qu'un
+Le template de publication n'est pas maintenu à part : il est DÉRIVÉ, pour qu'un
 correctif du template principal profite aux deux sans divergence possible.
 
 Usage : gen-template-publie.py <source.html> <sortie.html>
@@ -14,11 +14,11 @@ import sys, pathlib
 
 
 # --------------------------------------------------------------------------
-# Les filtres. La page publiee montre tout, livraison par livraison, et c'est
-# ce qui la rend difficile a lire : pour retrouver ce qui a ete juge excellent,
+# Les filtres. La page publiée montre tout, livraison par livraison, et c'est
+# ce qui la rend difficile a lire : pour retrouver ce qui a été juge excellent,
 # ou tout ce qui touche a l'energie, il faut ouvrir les semaines une par une et
 # se souvenir. Les filtres retiennent un niveau d'interet, un axe, ou les deux,
-# et effacent le reste — sans changer de vue : c'est la meme constellation, on
+# et effacent le reste — sans changer de vue : c'est la même constellation, on
 # y voit moins de choses.
 # --------------------------------------------------------------------------
 TUBE = r"""
@@ -307,7 +307,7 @@ function ouvrirSelection(){
 }
 """
 
-# Le style des pieces de la vue d'ensemble, injecte dans la feuille du template.
+# Le style des pièces de la vue d'ensemble, injecte dans la feuille du template.
 STYLE_ENSEMBLE = """  .ent.selrow{cursor:pointer;border-radius:0 8px 8px 0;transition:background .12s}
   .ent.selrow:hover{background:rgba(127,176,255,.10)}
   /* la vue d'ensemble : une grille de quatre cellules a onglets */
@@ -756,7 +756,7 @@ def generer(src, dst):
                   "  function buildOverlay(){\n"
                   "    if(window.__PUBLICATION) return;   // page de lecture", 1)
 
-    # 3. rien de ce qui sert a evaluer
+    # 3. rien de ce qui sert a évaluer
     s = s.replace("function tierPicker(d){",
                   "function tierPicker(d){\n"
                   "  if(window.__PUBLICATION) return document.createComment('lecture seule');", 1)
@@ -774,7 +774,7 @@ def generer(src, dst):
                   "  ctl.touches={ONE:null,TWO:null};",
                   "  ctl.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:null};\n"
                   "  ctl.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};")
-    # L'orbite reste AUTOUR de la vue de reference. Une constellation de plusieurs
+    # L'orbite reste AUTOUR de la vue de référence. Une constellation de plusieurs
     # livraisons est un empilement de plans : passe un certain angle on la regarde
     # par la tranche, tout s'etale hors cadre et plus rien n'est lisible. On tourne
     # donc dans un cone — assez pour sentir la profondeur, pas assez pour se perdre.
@@ -785,14 +785,14 @@ def generer(src, dst):
                   "  ctl.minPolarAngle=62*Math.PI/180; ctl.maxPolarAngle=106*Math.PI/180;")
 
     # 4 bis. LA VUE DU LECTEUR PRIME SUR LE RECADRAGE AUTOMATIQUE.
-    # En evaluation, personne ne pouvait bouger la camera : recadrer() en etait le
-    # seul maitre et la reposait entierement (distance calculee + vue de trois
+    # En évaluation, personne ne pouvait bouger la camera : recadrer() en était le
+    # seul maitre et la reposait entièrement (distance calculée + vue de trois
     # quarts) a chaque ouverture de panneau ou changement de taille. Ici le lecteur
-    # tourne et zoome : ces memes evenements lui reprenaient sa vue sans prevenir,
+    # tourne et zoome : ces mêmes événements lui reprenaient sa vue sans prévenir,
     # d'ou un zoom qui « saute » selon ce qu'on venait de faire. Des qu'il a pris la
     # main, le recadrage ne fait plus que suivre le centre — il garde sa distance et
     # son angle. Echap rend la vue standard.
-    # (a) la vue de reference devient une pose EXPLICITE, au lieu d'un effet de bord
+    # (a) la vue de référence devient une pose EXPLICITE, au lieu d'un effet de bord
     #     du recadrage. C'est la seule chose qui a le droit de bouger la camera sans
     #     que le lecteur l'ait demande.
     a = "  ctl.target.copy(centre);"
@@ -823,13 +823,13 @@ def generer(src, dst):
                   "  setTimeout(ajusterCadrage, 280);\n"
                   "}\n"
                   "function recadrer(){", 1)
-    # (b) l'arrivee posait la vue de face, ecrasant le trois-quarts
+    # (b) l'arrivée posait la vue de face, écrasant le trois-quarts
     ins = ("  if(instant){cam.position.set(0,0,zPlane(ri)+distanceFit(ri));"
            "ctl.target.copy(cible);ctl.update();return;}")
     assert ins in s, 'arrivee instantanee introuvable'
     s = s.replace(ins,
                   "  if(instant){ poserVueStandard(); return; }   // lecture : on arrive de biais", 1)
-    # (c) Echap rend la vue de reference
+    # (c) Echap rend la vue de référence
     esc = ("  if(e.key==='Escape'){if(panel.classList.contains('on')){retour();}"
            "else allerA(active);}")
     assert esc in s, 'raccourci Echap introuvable'
@@ -847,7 +847,7 @@ def generer(src, dst):
              "html.lecture #wt-scrim, html.lecture #wt-tooltip{display:none!important}\n"
              "html.lecture canvas{pointer-events:auto!important}\n"
              # sous filtre, ce qui n'est pas retenu ne doit plus distraire — et la
-             # boucle de rendu, qui repose l'opacite a chaque image, ne doit pas
+             # boucle de rendu, qui repose l'opacité a chaque image, ne doit pas
              # pouvoir le rallumer
              "html.lecture .lb.masque{opacity:0!important;pointer-events:none!important}\n"
              "</style>")
@@ -874,7 +874,7 @@ def generer(src, dst):
 
     # 6. LES FILTRES — un niveau d'interet, un axe, ou les deux, a travers tout.
     #    La page montre tout, livraison par livraison, et c'est ce qui la rend
-    #    difficile a lire : pour retrouver ce qui a ete juge excellent, ou tout
+    #    difficile a lire : pour retrouver ce qui a été juge excellent, ou tout
     #    ce qui touche a l'energie, il faut ouvrir les semaines une par une et se
     #    souvenir. Un filtre retient et efface le reste, sans changer de vue.
     assert 'function recadrer(){' in s, 'recadrer introuvable (filtres)'
@@ -890,7 +890,7 @@ def generer(src, dst):
                   "&& m.userData.type==='leaf'\n"
                   "    && retenu(m.userData.d));", 1)
 
-    #    la profondeur obeit au filtre : ce qui est retenu prime sur la livraison
+    #    la profondeur obéit au filtre : ce qui est retenu prime sur la livraison
     a_prof = ("      u.lb.style.display = vis ? '' : 'none';\n"
               "    }\n"
               "  });\n"
@@ -957,7 +957,7 @@ def generer(src, dst):
     assert a_g2 in s, 'garde click introuvable'
     s = s.replace(a_g2, a_g2.replace(".resizer')", ".resizer, #hud')"), 1)
 
-    #    la selection se rouvre depuis la pile de navigation, et ses lignes se
+    #    la sélection se rouvre depuis la pile de navigation, et ses lignes se
     #    survolent comme celles d'un axe
     a_rv = "    else if(v.type==='axe')  ouvrirAxe(v.axe,v.ri);"
     assert a_rv in s, 'rouvrir introuvable'

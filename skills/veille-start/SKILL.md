@@ -7,7 +7,7 @@ description: Prépare une run de veille quand le lecteur invoque `/veille-start 
 
 ## Why
 
-The watch pipeline runs locally as Claude Code agents. Before any agent can start, the leader (the main conversation) needs a workspace with subject file, state, archives, and freshly-built preferences synced from serveur.
+The watch pipeline runs locally as Claude Code agents. Before any agent can start, the leader (the main conversation) needs a workspace with subject file, state, archives, and freshly-built préférences synced from serveur.
 
 This skill does **only setup**. It does not launch any agent. After setup, the leader calls `/veille-launch-researcher` to begin sourcing.
 
@@ -21,11 +21,11 @@ This skill does **only setup**. It does not launch any agent. After setup, the l
 
 - User types `/veille-start <name>` or `/veille-start <name> --owner=<owner>`
 - User types `/veille-start` **alone** → interactive menu (list veilles + owners, let le lecteur pick)
-- User says equivalent in French/English: "lance une run sur X", "déclenche X maintenant", "re-run X"
+- User says équivalent in French/English: "lance une run sur X", "déclenche X maintenant", "re-run X"
 
 ## Owner model
 
-Every run belongs to an **owner** = a reader profile. The owner determines downstream: which preferences/rules condition the agents, and the deliverable format/médiums at `/veille-publish`. Owners are isolated silos `owners/<owner>/` on serveur (`profile.md`, `run-config.json`, `preferences/`, `db/`). A client run never touches another owner's silo. See [[project-veille-publish-architecture]].
+Every run belongs to an **owner** = a reader profile. The owner déterminés downstream: which preferences/rules condition the agents, and the deliverable format/médiums at `/veille-publish`. Owners are isolated silos `owners/<owner>/` on serveur (`profile.md`, `run-config.json`, `preferences/`, `db/`). A client run never touches another owner's silo. See [[project-veille-publish-architecture]].
 
 ## On part du lecteur, pas d'une liste de sujets
 

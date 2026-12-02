@@ -7,11 +7,11 @@ Contrats vérifiés (voir templates/brief-chasseur.md et brief-verificateur.md) 
    appartiennent à l'étape de vérification, qui est un nœud séparé — un chasseur
    ne se juge pas lui-même, il ne peut donc pas être bloqué sur le travail d'un autre.
 6. Aucun titre à énigme non signalé (heuristique).
-7. EFFORT: chaque chasseur a tenu le plancher d'effort (>=15 sources ouvertes, >=8 requetes,
-   >=5 hors premiere page, >=3 hors moteur) — l'effort est impose, la sortie est libre.
+7. EFFORT: chaque chasseur a tenu le plancher d'effort (>=15 sources ouvertes, >=8 requêtes,
+   >=5 hors première page, >=3 hors moteur) — l'effort est impose, la sortie est libre.
    Un chasseur qui rend < 3 pistes doit avoir écrit son motif.
-9. TIER: chaque piste porte la tier posee par son chasseur, dans le bareme des six, avec
-   la phrase qui dit pourquoi celle-la et pas la voisine. Le monteur la REPORTE (etape 3).
+9. TIER: chaque piste porte la tier posée par son chasseur, dans le barème des six, avec
+   la phrase qui dit pourquoi celle-la et pas la voisine. Le monteur la REPORTE (étape 3).
 8. EXPLORATION: `state/axes-candidats.json` existe et porte au moins une graine hors axes
    définis, rapportée par l'éclaireur. C'est le quota d'exploration (15-20 %, anti-bulle)
    de `veille-launch-researcher` — écrit dans les skills depuis toujours, jamais exécuté

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # poser-tutoriel.sh — installe la constellation d'exemple sous /c/tutoriel/.
 #
-# A la premiere visite d'une vraie veille, la page ouvre un parcours guide dans un
+# A la première visite d'une vraie veille, la page ouvre un parcours guide dans un
 # cadre pointant sur /c/tutoriel/ : on y apprend a noter sans toucher aux vraies
-# donnees. Une installation neuve n'a pas cette run ; ce script la pose a partir
-# d'une run construite (par defaut l'exemple fictif du depot).
+# données. Une installation neuve n'a pas cette run ; ce script la pose a partir
+# d'une run construite (par défaut l'exemple fictif du dépôt).
 #
 #   CONSTELLATION_DATA=<data du site> poser-tutoriel.sh [<workspace construit>]
 set -euo pipefail

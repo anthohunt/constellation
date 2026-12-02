@@ -3,10 +3,10 @@
 
     profil-style.py <fichier.md> [--corps-apres-tirets]
 
-Sert deux fois, avec le meme code des deux cotes : il a produit le profil GELE
-de la reference de redaction (`veille-style/profil-mesure.md`), et le juge de
-style le lance sur l'essentiel qu'il doit noter. Un ecart se lit alors comme un
-ecart de mesure, pas comme une impression.
+Sert deux fois, avec le même code des deux cotes : il a produit le profil GELE
+de la référence de rédaction (`veille-style/profil-mesure.md`), et le juge de
+style le lance sur l'essentiel qu'il doit noter. Un écart se lit alors comme un
+écart de mesure, pas comme une impression.
 
 Rend du JSON sur stdout.
 """

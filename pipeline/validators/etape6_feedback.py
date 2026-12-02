@@ -29,10 +29,10 @@ TIERS_HAUT = {'Excellent', 'Cool'}
 TIERS_BAS = {'Bof', 'Inutile'}
 
 def _polarite(deck, errs):
-    """Un deck ne peut pas presenter comme aime ce que le lecteur a rejete ou rabaisse.
+    """Un deck ne peut pas présenter comme aime ce que le lecteur a rejeté ou rabaisse.
 
-    C'est le defaut qui rend la boucle contre-productive : les exemples sont relus par
-    le juge de la run suivante ET transformes en requetes par les chasseurs.
+    C'est le défaut qui rend la boucle contre-productive : les exemples sont relus par
+    le juge de la run suivante ET transformes en requêtes par les chasseurs.
     """
     adores = deck.get('adorés') or deck.get('adores') or []
     detestes = deck.get('détestés') or deck.get('detestes') or []

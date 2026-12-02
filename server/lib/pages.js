@@ -6,17 +6,17 @@ const zlib = require("zlib");
 const { listOwners, listRuns, ownerProfile, runMeta } = require("./store");
 const { CT, esc, send } = require("./util");
 
-// ── POSTHOG : analytics + session replay, derriere un bandeau de consentement ─
-// Injecte dans TOUTE page HTML servie (home, wizard, constellations publiees et
-// d evaluation) — sendFile est leur passage commun, donc une page nouvelle est
+// ── POSTHOG : analytics + session replay, derrière un bandeau de consentement ─
+// Injecte dans TOUTE page HTML servie (home, wizard, constellations publiées et
+// d évaluation) — sendFile est leur passage commun, donc une page nouvelle est
 // instrumentee sans qu on y pense.
 //
 // RIEN NE PART SANS ACCORD : opt_out_capturing_by_default coupe la capture au
 // chargement ; seul le clic sur « Accepter » appelle opt_in_capturing(). Le
-// replay filme l ecran d un tiers — donnee personnelle, d ou le Cloud EU et le
+// replay filme l ecran d un tiers — donnée personnelle, d ou le Cloud EU et le
 // masquage des saisies.
 //
-// Sans POSTHOG_KEY, rien n est injecte : poser la cle suffit a tout activer.
+// Sans POSTHOG_KEY, rien n est injecte : poser la clé suffit a tout activer.
 const POSTHOG_KEY = process.env.POSTHOG_KEY || "";
 const POSTHOG_HOST = process.env.POSTHOG_HOST || "https://eu.i.posthog.com";
 
@@ -143,7 +143,7 @@ function sendFile(res, fp, fallbackCT, req) {
       d = Buffer.from(h, "utf8");
     }
     const head = { "content-type": ct, "cache-control": "no-store, must-revalidate" };
-    // compression a la volee : un bundle de constellation passe de ~950 Ko a ~270 Ko,
+    // compression a la volée : un bundle de constellation passe de ~950 Ko a ~270 Ko,
     // et les modules Three.js de 2,1 Mo a environ 500 Ko.
     const ae = String((req && req.headers && req.headers["accept-encoding"]) || "");
     const compressible = /json|text|javascript|svg/.test(ct);

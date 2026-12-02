@@ -1,23 +1,23 @@
 """Controle de la CONCENTRATION d'exploration (pas de quota d'URL).
 
-Decision post-mortem 2026-07-29 : le brief de chasse prime sur l'ancien plancher
-d'effort de 50 URL (regle du 2026-07-21, abrogee ici). « Ouvrir 50 pages au hasard
-est contre-productif ; mais rester sur 3 hotes sera signale. » Le SIGNAL de methode
-est donc la concentration d'hotes, jamais le nombre d'URL. Le nombre d'URL reste
+Décision post-mortem 2026-07-29 : le brief de chasse prime sur l'ancien plancher
+d'effort de 50 URL (regle du 2026-07-21, abrogée ici). « Ouvrir 50 pages au hasard
+est contre-productif ; mais rester sur 3 hôtes sera signale. » Le SIGNAL de méthode
+est donc la concentration d'hôtes, jamais le nombre d'URL. Le nombre d'URL reste
 mesure, mais a titre indicatif seulement.
 
 Usage :
     python quota-exploration.py <dossier-transcripts> [seuil]
 
 Compte, par transcript de chasseur :
-  - URL distinctes reellement appelees (WebFetch, curl en Bash, Playwright)
-  - hotes distincts (indicateur d'accompagnement, PAS un second seuil)
-  - requetes WebSearch litterales
+  - URL distinctes réellement appelées (WebFetch, curl en Bash, Playwright)
+  - hôtes distincts (indicateur d'accompagnement, PAS un second seuil)
+  - requêtes WebSearch litterales
 
-AVERTISSEMENT INTEGRE AU RESULTAT : l'extraction mecanique SOUS-COMPTE un chasseur
-qui script ses appels d'API (URL construites a l'execution). Cas mesure le 2026-07-20 :
-2 requetes comptees pour 25 reelles. Avant de declarer un chasseur sous le quota,
-reconstituer le compte reel dans le brut.
+AVERTISSEMENT INTEGRE AU RESULTAT : l'extraction mécanique SOUS-COMPTE un chasseur
+qui script ses appels d'API (URL construites a l'exécution). Cas mesure le 2026-07-20 :
+2 requêtes comptées pour 25 réelles. Avant de déclarer un chasseur sous le quota,
+reconstituer le compte réel dans le brut.
 """
 import io, os, re, sys, glob, collections
 
@@ -77,7 +77,7 @@ def main():
     for f in fichiers:
         nom = os.path.basename(f).replace(".jsonl", "")
         d = compter(f)
-        # Verdict = CONCENTRATION d'hotes (brief : « rester sur 3 hotes sera signale »), pas le compte d'URL.
+        # Verdict = CONCENTRATION d'hôtes (brief : « rester sur 3 hotes sera signale »), pas le compte d'URL.
         pct_top = 100.0 * d["top_host"][1] / max(d["urls"], 1) if d["hosts"] else 0
         if d["hosts"] <= 3 or pct_top > 60:
             verdict = "CONCENTRE (%d hotes, top %.0f%%) - a signaler" % (d["hosts"], pct_top)

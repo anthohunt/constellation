@@ -13,10 +13,10 @@ import json, os, glob, pathlib, re
 
 
 def _publie_cumulatif(ws, errs):
-    """La page publiee doit porter toutes les livraisons.
+    """La page publiée doit porter toutes les livraisons.
 
-    Deployer la seule run de la semaine perd le cumul — or c'est lui qui donne sa
-    valeur a la veille : une fiche ne se lit que contre ce qui a ete dit avant.
+    Déployer la seule run de la semaine perd le cumul — or c'est lui qui donne sa
+    valeur a la veille : une fiche ne se lit que contre ce qui a été dit avant.
     """
     import glob as _glob
     cands = sorted(_glob.glob(os.path.join(os.environ.get('CONSTELLATION_DATA', 'data'), 'runs', '*-publie', 'constellation-data.json')),
@@ -55,13 +55,13 @@ def validate(workspace):
 
 
 
-        # C22 - la publication s'ecrit dans le meme style que les essentiels. Digest,
-    # newsletter et resumes passent le meme controle qu'a l'etape 3 : celui qui
-    # ouvre la newsletter n'a pas moins droit a la clarte que celui qui note la
-    # constellation. Le controle est applique SECTION PAR SECTION : un digest
-    # agrege une dizaine de findings, le plafond de notions se juge sur ce que le
-    # lecteur doit tenir en tete dans un bloc. Le carnet de sources n'est pas un
-    # texte redige mais un inventaire : hors perimetre.
+        # C22 - la publication s'écrit dans le même style que les essentiels. Digest,
+    # newsletter et résumés passent le même contrôle qu'a l'étape 3 : celui qui
+    # ouvre la newsletter n'a pas moins droit a la clarté que celui qui note la
+    # constellation. Le contrôle est applique SECTION PAR SECTION : un digest
+    # agrégé une dizaine de findings, le plafond de notions se juge sur ce que le
+    # lecteur doit tenir en tête dans un bloc. Le carnet de sources n'est pas un
+    # texte rédigé mais un inventaire : hors périmètre.
     try:
         import sys as _s22, os as _o22
         _s22.path.insert(0, _o22.path.dirname(_o22.path.dirname(_o22.path.abspath(__file__))))
@@ -70,7 +70,7 @@ def validate(workspace):
     except Exception:
         _c22doc = None
         _est_collecte = lambda _w: False
-    # Une collecte aligne des elements ; le style de vulgarisation juge une
+    # Une collecte aligne des éléments ; le style de vulgarisation juge une
     # explication qu'elle n'a pas a produire.
     if _c22doc and not _est_collecte(ws):
         cibles = []

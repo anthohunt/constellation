@@ -281,7 +281,7 @@ Analyser les tiers de la session :
 
 ## Thermomètre dejavu (bon état de la veille)
 
-**Motif** : le tag `dejavu` posé par le lecteur est un signal de **novelty** (dimension orthogonale à la qualité — Castells et al. 2011), pas un signal de qualité. Il ne va donc PAS dans le deck de préférence (contamine le juge — preference leakage, arXiv 2502.01534) ni dans les règles chasseur (fabrique une bulle de filtre). Il alimente **uniquement** un thermomètre de bon état de la veille, consulté au démarrage du run suivant.
+**Motif** : le tag `dejavu` posé par le lecteur est un signal de **novelty** (dimension orthogonale à la qualité — Castells et al. 2011), pas un signal de qualité. Il ne va donc PAS dans le deck de préférence (contamine le juge — préférence leakage, arXiv 2502.01534) ni dans les règles chasseur (fabrique une bulle de filtre). Il alimente **uniquement** un thermomètre de bon état de la veille, consulté au démarrage du run suivant.
 
 **Action à la clôture** : compter les findings taggés `dejavu` dans `notation-terminee.json` et append une ligne dans `state/veille-health-<watch>.json`, recopié dans `owners/<owner>/preferences/veille-health-<watch>.json` :
 ```json

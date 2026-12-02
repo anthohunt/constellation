@@ -7,10 +7,10 @@ arch = sys.argv[2] if len(sys.argv) > 2 else ""
 nu = lambda u: re.sub(r"^https?://(www\.)?", "", u.strip().rstrip("/"))
 
 def moissonner(chemin, deja):
-    """Les URL deja livrees, quel que soit le fichier qui les porte.
+    """Les URL déjà livrées, quel que soit le fichier qui les porte.
 
     On accepte un fichier OU un dossier : les archives d'une run sont un
-    dossier, et exiger un fichier precis ferait echouer l'ecart en silence —
+    dossier, et exiger un fichier précis ferait échouer l'écart en silence —
     la pire des pannes, puisque tout continue de tourner en doublonnant.
     """
     fichiers = []

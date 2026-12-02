@@ -14,7 +14,7 @@ function listOwners() {
 }
 function ownerProfile(owner) { return loadJSON(path.join(OWNERS, owner, "profile.json"), null); }
 // Recopie les artefacts que la pipeline lit dans le silo owner, avec les droits de l'agent
-// (le conteneur ecrit en root ; sans chown, la run ne peut plus rien ecrire a cote).
+// (le conteneur écrit en root ; sans chown, la run ne peut plus rien ecrire a cote).
 function mirrorSilo(owner, files) {
   if (!SILO) return { ok: false, raison: "SILO non monte" };
   try {
@@ -81,9 +81,9 @@ function verifyPw(pw, stored) {
 // emails vérifiés récemment (autorise le signup) — en mémoire, courte durée
 const verifiedEmails = {};
 
-/** Le COMPTE proprietaire d'une veille — l'adresse inscrite sur la plateforme.
+/** Le COMPTE propriétaire d'une veille — l'adresse inscrite sur la plateforme.
  *  Une veille appartient a un compte ; un compte en porte plusieurs. Le fichier
- *  de compte fait foi ; s'il n'existe pas (silo cree a la main hors plateforme),
+ *  de compte fait foi ; s'il n'existe pas (silo crée a la main hors plateforme),
  *  on rend null et l'appelant garde ce qui etait deja pose. */
 function compteDuOwner(owner) {
   try {
@@ -96,8 +96,8 @@ function compteDuOwner(owner) {
 // Dérive les 3 artefacts pipeline (run-config.json, profile.md, subject.md) depuis l'état brut du wizard.
 function deriveArtifacts(owner, p) {
   const today = new Date().toISOString().slice(0, 10);
-  // Tout finding est ecrit en FR ET en EN : ce champ dit seulement dans quelle langue
-  // la constellation s'ouvre par defaut, pas dans quelle langue on ecrit.
+  // Tout finding est écrit en FR ET en EN : ce champ dit seulement dans quelle langue
+  // la constellation s'ouvre par défaut, pas dans quelle langue on écrit.
   const langCode = (p.language === "en") ? "en" : "fr";
   // Deux façons de chercher : une VEILLE suit un sujet et l'explique, une COLLECTE
   // ramène des éléments précis. Le mode commande le reste du brief.
@@ -106,7 +106,7 @@ function deriveArtifacts(owner, p) {
   // déjà. L'aval doit lire l'absence, pas une valeur inventée.
   const fam = null;
   // Les types de sources ne se demandent plus : la chasse va ou il faut. Ne reste que
-  // ce a quoi le lecteur tient, ecrit en clair.
+  // ce a quoi le lecteur tient, écrit en clair.
   const S = (p.sources && typeof p.sources === "object") ? p.sources : { free:"" };
   const sourcesPref = String(S.free || "").trim();
   const F = (p.freshness && typeof p.freshness === "object") ? p.freshness : { choice:"", free:"" };
@@ -125,7 +125,7 @@ function deriveArtifacts(owner, p) {
   const deliverables = [{ format: "mindmap", mediums: ["web"], structure: "par axes", length: "n/a" }];
   const livrablesLabel = { mindmap: "constellation web" };
 
-  // Le nom de la veille (watch) sert de cle aux fichiers d'accumulation (deck, memoire) :
+  // Le nom de la veille (watch) sert de clé aux fichiers d'accumulation (deck, mémoire) :
   // il ne se renomme jamais tout seul, sinon la run suivante repart sans son historique.
   const ancien = (SILO ? loadJSON(path.join(SILO, owner, "run-config.json"), null) : null)
     || loadJSON(path.join(OWNERS, owner, "run-config.json"), null);
@@ -134,8 +134,8 @@ function deriveArtifacts(owner, p) {
   const runConfig = {
     owner,
     email: p.email || "",
-    deliverables,                                            // formats declares par le lecteur — la publication les assemble
-    language: langCode,                                      // langue de LECTURE par defaut ; chaque finding est ecrit FR + EN
+    deliverables,                                            // formats déclarés par le lecteur — la publication les assemble
+    language: langCode,                                      // langue de LECTURE par défaut ; chaque finding est écrit FR + EN
     mode,                                                    // "veille" (comprendre un sujet) | "collecte" (ramener des éléments)
     familiarity: fam,
     sources: { types: {}, free: sourcesPref },
@@ -146,14 +146,14 @@ function deriveArtifacts(owner, p) {
     updated: today
   };
 
-  // Regles par axe : au premier tour, la description que le lecteur a ecrite de son axe EST
-  // la regle. La chasse exige qu'une requete ait vise chaque regle ; sans ce depart, aucune
-  // premiere run ne peut passer sa verification. Le feedback les affine ensuite.
+  // Regles par axe : au premier tour, la description que le lecteur a écrite de son axe EST
+  // la regle. La chasse exige qu'une requête ait vise chaque regle ; sans ce départ, aucune
+  // première run ne peut passer sa vérification. Le feedback les affine ensuite.
   const STOP = new Set(("alors aussi avec avoir cela cette celui chaque comme dans depuis deux dont elle entre etre faire fait leur leurs mais meme moins notre plus pour pres quand quelle quels sans selon sous sur tout tous toute toutes tres vers etc les des une aux qui que quoi ceux").split(" "));
   const motsCles = s => Array.from(new Set(String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
       .split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !STOP.has(w)))).slice(0, 6);
-  // Ce que le feedback a induit d'une notation reelle prime : on ne SEME que les axes qui
-  // n'ont encore aucune regle. Ecraser une regle induite ferait repartir la chasse a l'aveugle.
+  // Ce que le feedback a induit d'une notation réelle prime : on ne SEME que les axes qui
+  // n'ont encore aucune regle. Écraser une regle induite ferait repartir la chasse a l'aveugle.
   const ancienRegles = (SILO ? loadJSON(path.join(SILO, owner, "preferences", "regles-axes.json"), null) : null)
     || loadJSON(path.join(OWNERS, owner, "preferences", "regles-axes.json"), null) || {};
   const axesRegles = Object.assign({}, (ancienRegles.axes && typeof ancienRegles.axes === "object") ? ancienRegles.axes : {});

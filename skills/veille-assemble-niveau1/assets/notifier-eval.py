@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Prevenir le lecteur que son evaluation l'attend.
+"""Prevenir le lecteur que son évaluation l'attend.
 
-Une constellation deployee que personne ne sait deployee ne sert a rien : la
-barriere humaine ne se franchit que si quelqu'un vient. Le nœud qui deploie
-previent donc l'owner, a l'adresse de son profil, avec le lien et de quoi savoir
+Une constellation déployée que personne ne sait déployée ne sert a rien : la
+barrière humaine ne se franchit que si quelqu'un vient. Le nœud qui déploie
+prévient donc l'owner, a l'adresse de son profil, avec le lien et de quoi savoir
 ce qui l'attend.
 
 La trace de l'envoi est un livrable : sans elle, on ne saurait pas si le mail est
-parti, et le nœud pourrait se declarer fini sans avoir prevenu personne.
+parti, et le nœud pourrait se déclarer fini sans avoir prévenu personne.
 
 Usage : notifier-eval.py <workspace> <url> [--dry-run]
 """
@@ -55,7 +55,7 @@ def main():
         % (url, total, (' — ' + detail) if detail else '')
     )
     sujet = "Ta veille est prête — %d signaux à évaluer" % total
-    # un en-tete de courrier ne porte que de l'ASCII : la norme RFC 2047
+    # un en-tête de courrier ne porte que de l'ASCII : la norme RFC 2047
     # encode le reste, sinon les accents ressortent en charabia
     sujet_entete = Header(sujet, 'utf-8').encode()
 

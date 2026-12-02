@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
   }
 
   // --- Wizard de profil (page) ---
-  // /profil et /profil/<etape> pointent tous vers wizard.html (routage SPA côté client) :
+  // /profil et /profil/<étape> pointent tous vers wizard.html (routage SPA côté client) :
   // sans ça, rafraîchir ou ouvrir un lien direct d'étape renvoyait un 404.
   if (p === "/wizard" || p === "/wizard/" || p === "/setup-profile" || p === "/setup-profile/"
       || p === "/profil" || p === "/profil/" || p.startsWith("/profil/")) {
@@ -105,8 +105,8 @@ const server = http.createServer((req, res) => {
   // --- Vérification email : vérif du code ---
   // --- Une REPONSE vaut confirmation (webhook entrant de Brevo) ---
   // --- Entrer sans mot de passe : l'email confirme SUFFIT ---
-  // Le lien d'activation (ou une reponse) a deja prouve que la personne
-  // controle l'adresse. Exiger un mot de passe en plus n'ajoute aucune preuve,
+  // Le lien d'activation (ou une réponse) a déjà prouve que la personne
+  // contrôle l'adresse. Exiger un mot de passe en plus n'ajoute aucune preuve,
   // et donne un secret de plus a perdre.
   if (p === "/api/entrer" && req.method === "POST") {
     let b = ""; req.on("data", c => { b += c; if (b.length > 1e4) req.destroy(); });
@@ -166,8 +166,8 @@ const server = http.createServer((req, res) => {
         const f = (it && it.from) || {};
         const addr = String(f.address || f.email || "").trim().toLowerCase();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)) continue;
-        // On ne confirme que ce qui a ete demande : sans code en attente pour
-        // cette adresse, une reponse ne prouve rien qu'on ait sollicite.
+        // On ne confirme que ce qui a été demande : sans code en attente pour
+        // cette adresse, une réponse ne prouve rien qu'on ait sollicite.
         if (!emailCodes[addr]) continue;
         delete emailCodes[addr]; saveCodes();
         verifiedEmails[addr] = Date.now() + 30 * 60 * 1000;
@@ -179,7 +179,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // --- Le front demande si l'email a ete confirme entre-temps (par reponse) ---
+  // --- Le front demande si l'email a été confirme entre-temps (par réponse) ---
   if (p === "/api/email-confirme" && req.method === "GET") {
     const email = String((u.searchParams.get("email") || "")).trim().toLowerCase();
     const v = verifiedEmails[email];
@@ -454,7 +454,7 @@ const server = http.createServer((req, res) => {
       }
       console.log("[signalement] " + nom + " — " + ligne.page);
       send(res, 200, "application/json", '{"ok":true}');
-      // Le mail part apres la reponse : le testeur n'attend pas notre serveur de sortie.
+      // Le mail part après la réponse : le testeur n'attend pas notre serveur de sortie.
       if (REPORT_TO) {
         sendDirect(REPORT_TO, "Signalement de " + nom + " — Constellation", htmlSignalement(ligne))
           .then(r => console.log("[signalement] mail -> " + REPORT_TO + " via " + r.mx))
@@ -464,7 +464,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // --- Les signalements recus (console admin) ---
+  // --- Les signalements reçus (console admin) ---
   if (p === "/admin/signalements" || p === "/admin/signalements/") {
     if (!adminOK(req)) { adminChallenge(res); return; }
     pageSignalements(res); return;
@@ -489,7 +489,7 @@ const server = http.createServer((req, res) => {
     send(res, 404, "text/plain", "404"); return;
   }
 
-  // --- constellation par-run : /c/<id>/ (surface d evaluation Three.js, bundle self-contained) ---
+  // --- constellation par-run : /c/<id>/ (surface d évaluation Three.js, bundle self-contained) ---
   const mc = p.match(/^\/c\/([^/]+)(\/.*)?$/);
   if (mc) {
     const id = decodeURIComponent(mc[1]); const dir = path.join(RUNS, id);

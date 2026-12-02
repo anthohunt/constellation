@@ -111,28 +111,28 @@ TYPES = {
 
 # CE QUI EST CALIBRE, ET CE QUI NE L'EST PAS.
 #
-# Un type de question n'est un CRITERE que si deux lecteurs frais, sur le meme
-# texte inchange, en tirent la meme reponse. Sinon ce n'est pas un critere,
-# c'est une opinion — et une opinion qui bloque une etape fait boucler la
-# verification sans fin.
+# Un type de question n'est un CRITERE que si deux lecteurs frais, sur le même
+# texte inchangé, en tirent la même réponse. Sinon ce n'est pas un critère,
+# c'est une opinion — et une opinion qui bloque une étape fait boucler la
+# vérification sans fin.
 #
-# Calibration du 2026-09-04, 45 questions jugees, 5 fiches, deux verificateurs
+# Calibration du 2026-09-04, 45 questions jugées, 5 fiches, deux vérificateurs
 # frais et aveugles l'un a l'autre. Accord global 44/45 = 98 %, la ou un juge
-# LLM libre plafonne a 91-94 % dans la litterature :
+# LLM libre plafonne a 91-94 % dans la littérature :
 #
 #     reserve        32 questions   100 %   RETENU
-#     modalite        4 questions   100 %   RETENU
+#     modalité        4 questions   100 %   RETENU
 #     qualification   2 questions   100 %   RETENU
 #     attribution     2 questions   100 %   RETENU
 #     sens            5 questions    80 %   NON RETENU comme bloquant
 #
 # Les quatre premiers sont quasi binaires : « la page porte-t-elle cette
-# chaine, oui ou non ». Le cinquieme demande de resumer ce qu'une source
+# chaine, oui ou non ». Le cinquième demande de résumer ce qu'une source
 # CONCLUT — les deux lecteurs ont diverge sur une progression de score
 # (P4.Q18). Il se consigne donc, il ne refuse rien.
 #
-# A REFAIRE A CHAQUE CHANGEMENT DE MODELE : c'est precisement une bascule de
-# modele non enregistree qui avait fait passer un score de 93 a 84 sans qu'une
+# A REFAIRE A CHAQUE CHANGEMENT DE MODELE : c'est précisément une bascule de
+# modèle non enregistrée qui avait fait passer un score de 93 a 84 sans qu'une
 # ligne de texte ait bouge.
 NON_CALIBREE = ('sens',)
 

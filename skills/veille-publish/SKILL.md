@@ -244,7 +244,7 @@ Les non-gardés restent dans `state/passants-raw.jsonl` du workspace — réutil
 
 ## Step 5 — Boucle d'apprentissage (siloed + gated)
 
-1. **Consolider les règles per-rôle** : merger les règles NEXT du feedback dans `owners/<owner>/preferences/<role>-rules.md` (synthetiseur / publisher / selection). Lues au prochain `/veille-start`.
+1. **Consolider les règles per-rôle** : merger les règles NEXT du feedback dans `owners/<owner>/preferences/<role>-rules.md` (synthétiseur / publisher / sélection). Lues au prochain `/veille-start`.
 
 2. **Carnet de sources** — apprend QUELLES sources donnent des findings aimés. Pré-requis : `findings-sources.json` du run + ratings synced.
    ```bash
@@ -302,7 +302,7 @@ Pipeline `<watch>` terminé.
 - **TOUTES les sorties sont des projections des mêmes gardés** — ne jamais réécrire le fond au publishing.
 - **NEVER** claim un médium produit sans vérifier que le fichier existe / la page Notion est créée.
 - **TOUJOURS faire passer chaque livrable par l'agent vérificateur (Step 3.5) avant de l'annoncer** — digest **exactement 1 page**, closed-world, URL 200, zéro emoji. FAIL → re-spawn Publisher (max 2 iter).
-- **Vérificateur ≠ modèle du Publisher** (anti self-preference).
+- **Vérificateur ≠ modèle du Publisher** (anti self-préférence).
 - **ALWAYS** injecter la section « Ce que porte chaque Publisher » + `veille-style` en entier dans chaque dispatch.
 - **ALWAYS** mettre à jour la mémoire de domaine (Step 5.5) avant le cleanup — un run publié sans màj mémoire = accumulation perdue. `validate` doit dire VALID.
 

@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 """Empreinte md5 de chaque ELEMENT d'un livrable, quelle que soit sa forme.
 
-A quoi ca sert : l'acquis d'une verification se compte au grain de l'ELEMENT — la
+A quoi ca sert : l'acquis d'une vérification se compte au grain de l'ELEMENT — la
 plus petite chose qui porte un verdict (une fiche de chasse, un essentiel, une
-entree). Un element conforme dont le texte n'a pas bouge ne se rejuge pas, meme si
-le fichier qui le porte a ete reecrit ailleurs. Sans empreinte par element, la
-moindre correction fait repasser tout le lot au programme — et verifier une
-reparation coute alors plus cher que verifier le travail d'origine.
+entrée). Un élément conforme dont le texte n'a pas bouge ne se rejuge pas, même si
+le fichier qui le porte a été réécrit ailleurs. Sans empreinte par élément, la
+moindre correction fait repasser tout le lot au programme — et vérifier une
+réparation coute alors plus cher que vérifier le travail d'origine.
 
-La meme commande sert a toutes les etapes, parce que la verification a la meme
+La même commande sert a toutes les étapes, parce que la vérification a la même
 forme partout. Elle reconnait quatre formes de source :
 
-  <fichier>.md      -> une section `## <id> …` par element (l'id est le premier mot)
-  <dossier>/        -> un fichier par element (l'id est le nom sans extension)
-  <fichier>.json    -> un objet ou une liste ; l'id est la cle, ou le champ id/fid/pid
-  <fichier>.jsonl   -> une ligne par element ; l'id est le champ id/fid/pid
+  <fichier>.md      -> une section `## <id> …` par élément (l'id est le premier mot)
+  <dossier>/        -> un fichier par élément (l'id est le nom sans extension)
+  <fichier>.json    -> un objet ou une liste ; l'id est la clé, ou le champ id/fid/pid
+  <fichier>.jsonl   -> une ligne par élément ; l'id est le champ id/fid/pid
 
 Usage :
   empreintes-fiches.py <source> [<source> ...]          -> tableau lisible
   empreintes-fiches.py --json <source> [...]            -> {"<source>": {"<id>": "<md5>"}}
   empreintes-fiches.py --diff <registre.json> <source> [...]
-        -> les id A JUGER : jamais vus, ou empreinte differente du registre
+        -> les id A JUGER : jamais vus, ou empreinte différente du registre
 """
 import sys, os, re, json, hashlib
 
@@ -69,12 +69,12 @@ def elements_dossier(chemin):
 
 
 def _collection(d):
-    """La collection d'elements d'un JSON, sous l'entete qui la porte.
+    """La collection d'éléments d'un JSON, sous l'entete qui la porte.
 
     Un livrable de pipeline est presque toujours un objet a entete : `run`,
-    `date`, `totaux`... puis UNE liste (ou UN objet) qui porte les elements.
-    Hacher les cles de premier niveau donnerait une empreinte pour `date` et
-    aucune pour les fiches — et le perimetre d'une passe se calculerait sur du
+    `date`, `totaux`... puis UNE liste (ou UN objet) qui porte les éléments.
+    Hacher les clés de premier niveau donnerait une empreinte pour `date` et
+    aucune pour les fiches — et le périmètre d'une passe se calculerait sur du
     vide sans que rien ne le signale.
     """
     if isinstance(d, list):
@@ -86,7 +86,7 @@ def _collection(d):
         if isinstance(v, list) and v and all(isinstance(x, dict) for x in v) \
            and any(_id_de(x, None) for x in v):
             return v
-    # un objet dont TOUTES les valeurs sont des objets : les cles sont les id
+    # un objet dont TOUTES les valeurs sont des objets : les clés sont les id
     if d and all(isinstance(v, dict) for v in d.values()):
         return d
     # sinon on prend l'objet tel quel : c'est le cas d'un registre a plat
@@ -144,19 +144,19 @@ def _slug(uid):
 
 
 def acquis_du_registre(registre, source):
-    """Les empreintes deja conformes pour cette source, {id: md5}.
+    """Les empreintes déjà conformes pour cette source, {id: md5}.
 
     Deux appariements a faire, et rater l'un des deux vide silencieusement
     l'acquis — tout repasse au programme sans qu'aucun message ne le dise.
 
-    1. L'UNITE. Son champ `source` est ecrit par un agent : c'est une phrase
+    1. L'UNITE. Son champ `source` est écrit par un agent : c'est une phrase
        (« pistes-x-T1.md + state/retenus.json (fiches de x) »), pas un chemin.
-       On cherche donc le nom du fichier DANS la phrase, et a defaut le nom de
-       lot de son id dans le nom du fichier. Toutes les unites qui repondent
-       comptent, pas seulement la premiere : deux peuvent porter le meme lot.
+       On cherche donc le nom du fichier DANS la phrase, et a défaut le nom de
+       lot de son id dans le nom du fichier. Toutes les unités qui répondent
+       comptent, pas seulement la première : deux peuvent porter le même lot.
 
     2. L'ELEMENT. Le registre nomme une fiche par son lot (`signal-faible:P3`)
-       parce qu'il couvre toute l'etape ; le fichier, lui, ne connait que `P3`.
+       parce qu'il couvre toute l'étape ; le fichier, lui, ne connait que `P3`.
        On apparie donc sur l'id exact ET sur ce qui suit le dernier « : ».
     """
     base = os.path.basename(os.path.normpath(source))
@@ -184,11 +184,11 @@ def main():
         sys.exit(__doc__)
 
     if args[0] == '--tamponner':
-        # Le registre porte le verdict ET l'empreinte de l'element au moment ou
-        # il a ete juge. Ecrit a la main, l'empreinte se perd — et sans elle
+        # Le registre porte le verdict ET l'empreinte de l'élément au moment ou
+        # il a été juge. Écrit a la main, l'empreinte se perd — et sans elle
         # l'acquis ne peut PLUS jamais s'apparier : tout repasse au programme a
-        # chaque passe, en silence, comme si rien n'avait jamais ete valide.
-        # Le chef ne l'ecrit donc pas : il la fait tamponner.
+        # chaque passe, en silence, comme si rien n'avait jamais été valide.
+        # Le chef ne l'écrit donc pas : il la fait tamponner.
         if len(args) < 3:
             sys.exit('usage: --tamponner <registre.json> <source> [...]')
         chemin = args[1]

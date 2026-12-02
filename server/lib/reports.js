@@ -7,9 +7,9 @@ const { esc, send } = require("./util");
 
 // --- Signalements : le canal de retour des testeurs ---
 // Le module cote page ne demande qu'un nom et un message ; tout le contexte (page exacte,
-// langue, navigateur, taille d'ecran, compte connecte) arrive avec, sans etre demande.
-// Un signalement qui se perd est pire que pas de canal du tout : on ecrit d'abord sur
-// disque, la notification par mail n'est qu'un bonus qui a le droit d'echouer.
+// langue, navigateur, taille d'ecran, compte connecte) arrive avec, sans être demande.
+// Un signalement qui se perd est pire que pas de canal du tout : on écrit d'abord sur
+// disque, la notification par mail n'est qu'un bonus qui a le droit d'échouer.
 const SIGNALEMENTS = path.join(ROOT, "signalements.jsonl");
 const REPORT_TO = (process.env.REPORT_TO || "").trim();
 // Garde-fou par IP, pas un anti-spam : le canal reste ouvert sans compte, il ne doit

@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Tableau de controle de la chasse — schema v6.1 (1 chasseur par axe + 2 transversaux).
+"""Tableau de contrôle de la chasse — schéma v6.1 (1 chasseur par axe + 2 transversaux).
 
 Version locale a la run. Motif : le script global `veille-chasse-tableau/tableau-chasse.py`
-est reste au schema v5 (regex de slug sans tiret + plancher 15 en dur) et ne collecterait
-aucun transcript de cette run. Ecart consigne dans `state/ecarts-etape2.md` (E7).
-Le script global n'a PAS ete modifie.
+est reste au schéma v5 (regex de slug sans tiret + plancher 15 en dur) et ne collecterait
+aucun transcript de cette run. Écart consigne dans `state/ecarts-etape2.md` (E7).
+Le script global n'a PAS été modifie.
 
 Usage :
     python tableau-chasse-v6.py <base-de-run> [--sortie <fichier.md>]
 
-Sources  : mesurees sur <base>/transcripts/chasseur-<slug>-round<N>.jsonl (I9 : sur le
+Sources  : mesurées sur <base>/transcripts/chasseur-<slug>-round<N>.jsonl (I9 : sur le
            transcript, jamais sur ce que l'agent declare)
 Findings : <base>/state/comptes-chasse.json — INCREMENT par passe, jamais un cumul
 Planchers: <base>/state/comptes-chasse.json -> `_planchers` (propre a chaque chasseur)

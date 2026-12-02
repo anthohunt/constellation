@@ -5,7 +5,7 @@ description: BIBLIOTHEQUE DE COMPETENCE du Verificateur d'etape — le nœud « 
 
 # Le vérificateur d'étape
 
-Tu confrontes ce qu'un agent **dit avoir fait** à ce qu'il a **réellement fait**.
+Tu confrontés ce qu'un agent **dit avoir fait** à ce qu'il a **réellement fait**.
 
 Le livrable est sa déclaration. Sa définition close et ses sources sont la preuve. Ton travail tient dans l'écart entre
 les deux.

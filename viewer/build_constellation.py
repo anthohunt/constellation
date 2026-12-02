@@ -3,9 +3,9 @@
 
 PROFILE-AGNOSTIC (refonte 2026-07-23) : les axes et l'axe de chaque finding sont
 LUS DANS LES DONNEES DU RUN, plus jamais codes en dur pour ai-watch.
-Ordre de preference des entrees :
-  1. findings.json  (bundle canonique : id, titre, axe, url, essentiel, objets, cid)  + summaries.json (resumes)
-  2. fallback legacy : cartes/F*.json + findings-pool.md (## Fn) + heuristique mots-cles + resumes/ dir
+Ordre de préférence des entrées :
+  1. findings.json  (bundle canonique : id, titre, axe, url, essentiel, objets, cid)  + summaries.json (résumés)
+  2. fallback legacy : cartes/F*.json + findings-pool.md (## Fn) + heuristique mots-clés + resumes/ dir
 
 Usage : python build_constellation.py <workspace-du-run>
 Sortie : <workspace>/constellation/constellation-data.json
@@ -17,7 +17,7 @@ if len(sys.argv) < 2:
 BASE = sys.argv[1]
 OUT_DIR = os.path.join(BASE, "constellation")
 
-# --- axes legacy ai-watch : SEULEMENT si le run ne porte aucune donnee d'axe ----
+# --- axes legacy ai-watch : SEULEMENT si le run ne porte aucune donnée d'axe ----
 AXES_LEGACY = ["Builder ecosystem", "Frameworks self-host & runtimes",
         "Hardware self-host & local", "MCP & protocoles agents",
         "Modeles OSS self-hostables", "Nouveaux horizons",
@@ -35,8 +35,8 @@ REGLES = [
 def _fils_depuis_liens(racine, nodes):
     """Convertit `publish/liens.json` en fils affichables.
 
-    Une SUITE (meme sujet qui avance) devient une chaine datee, tracee dans la
-    constellation. Un RAPPROCHEMENT (deux fiches qui s'eclairent sans se suivre)
+    Une SUITE (même sujet qui avance) devient une chaine datée, tracée dans la
+    constellation. Un RAPPROCHEMENT (deux fiches qui s'éclairent sans se suivre)
     devient une chaine de deux, avec son texte : c'est lui qui traverse les axes.
     """
     import json as _json, pathlib as _pl
@@ -99,7 +99,7 @@ def norm(s):
 
 
 def match_axe(libre, axes, axtokens=None):
-    """Rattache une etiquette d'axe libre (courte ou pleine) a un axe du profil.
+    """Rattache une étiquette d'axe libre (courte ou pleine) a un axe du profil.
     Recouvrement de tokens contre NOM + DESCRIPTION de l'axe (le desc rattrape les
     synonymes : 'Regulation' -> 'Politique & economie' via le desc de l'axe)."""
     if not axes:
@@ -169,7 +169,7 @@ def main():
     cand = lire(os.path.join(BASE, "candidates.md"))
     degr = set(re.findall(r"\bF\d+\b", lire(os.path.join(BASE, "DEGRADATIONS.md"))))  # vide si absent
 
-    # --- 1. determiner la LISTE D'AXES (depuis les donnees du run) ---
+    # --- 1. déterminer la LISTE D'AXES (depuis les données du run) ---
     axes, axtokens = [], {}
     for a in (cfg.get("axes") or []):
         if isinstance(a, dict):
@@ -194,7 +194,7 @@ def main():
 
     # --- 2. construire les nodes ---
     def sources_de(f):
-        """Les sources d'une histoire, normalisees. Un objet a un seul finding en a une :
+        """Les sources d'une histoire, normalisées. Un objet a un seul finding en a une :
         le tableau est toujours rempli, c'est lui que la carte affiche."""
         out = []
         for sc in (f.get("sources") or []):
@@ -209,7 +209,7 @@ def main():
                         "trouve_par": (sc.get("trouve_par") or "").strip(),
                         "fid": (sc.get("fid") or "").strip()})
         if not out and (f.get("url") or "").strip():
-            # bundle sans tableau de sources : la source primaire fait une entree
+            # bundle sans tableau de sources : la source primaire fait une entrée
             out.append({"titre": (f.get("titre") or "").strip(),
                         "url": f["url"].strip(),
                         "date": norm_date(f.get("date_fait") or f.get("date") or ""),
@@ -217,7 +217,7 @@ def main():
         return out
 
     if findings_bundle and not legacy:
-        # chemin canonique : findings.json porte l'axe reel par finding
+        # chemin canonique : findings.json porte l'axe réel par finding
         for i, f in enumerate(findings_bundle.get("findings", [])):
             fid = f.get("id")
             essentiel = f.get("essentiel", "") or ""
@@ -273,7 +273,7 @@ def main():
                           "lead": premiere_phrase(essentiel), "rapport": rapport or None,
                           "url": meta.get("url", "")}})
 
-    # --- 3. resumes de niveau ---
+    # --- 3. résumés de niveau ---
     resume_livraison, resume_axe = "", {}
     if summaries:
         resume_livraison = (summaries.get("delivery") or "").strip()
@@ -310,7 +310,7 @@ def main():
     theme = cfg.get("theme") or (re.search(r"#\s*Sujet de veille\s*:\s*(.+)", subj) or [None, watch])[1]
     dates = sorted({n["date"] for n in nodes if n["date"]}) or ["2026-07-23"]
 
-    # fraicheur par axe (parametre du profil) — affichee dans le panneau d'axe du viewer
+    # fraicheur par axe (paramètre du profil) — affichée dans le panneau d'axe du viewer
     _gfr = (cfg.get("freshness") or {})
     _gfr = _gfr.get("choice") if isinstance(_gfr, dict) else _gfr
     axes_freshness = {}
@@ -321,7 +321,7 @@ def main():
     # --- axes bilingues : langue native = FR ; axes_en depuis findings.json (map fr->en) ---
     axes_i18n = (findings_bundle or {}).get("axes_i18n") or {}
     # Run a langue native ANGLAISE : findings.json peut porter `axes_i18n_fr`
-    # (map nom-d-axe-source -> nom francais). Sans cette cle, comportement inchange.
+    # (map nom-d-axe-source -> nom français). Sans cette clé, comportement inchangé.
     axes_i18n_fr = (findings_bundle or {}).get("axes_i18n_fr") or {}
     axes_fr = [axes_i18n_fr.get(a) or a for a in axes]
     axes_en = [axes_i18n.get(a) or a for a in axes]

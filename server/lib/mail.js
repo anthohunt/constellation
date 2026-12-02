@@ -6,9 +6,9 @@ const path = require("path");
 const { PORT, ROOT, SITE_NAME } = require("./config");
 
 // --- Vérification email (code OTP via Brevo) --------------------------------
-/* Les codes vivaient en memoire : un redemarrage du service les tuait tous a la
-   fois, et le visiteur se voyait refuser un code recu deux minutes plus tot. Ils
-   sont poses sur disque, relus au demarrage, et les perimes ne reviennent pas. */
+/* Les codes vivaient en mémoire : un redémarrage du service les tuait tous a la
+   fois, et le visiteur se voyait refuser un code reçu deux minutes plus tot. Ils
+   sont poses sur disque, relus au démarrage, et les périmés ne reviennent pas. */
 const CODES_FILE = path.join(ROOT, "email-codes.json");
 const emailCodes = (() => {                       // email -> { code, exp }
   try {
@@ -35,10 +35,10 @@ function allowSend(email, ip) {
 // Certaines passerelles (par exemple celles de grandes organisations) refusent les connexions des IP
 // mutualisees des routeurs d'emails : le message est accepte par le routeur puis
 // reste bloque en file ("deferred - connection timeout"), sans rebond, donc sans
-// alerte. On remet donc nous-memes le message au MX du destinataire, signe DKIM,
+// alerte. On remet donc nous-mêmes le message au MX du destinataire, signe DKIM,
 // et le routeur ne sert plus que de secours.
 const dns = require("dns").promises, net = require("net"), tls = require("tls");
-let DKIM_KEY = process.env.DKIM_KEY || "";              // cle privee PEM
+let DKIM_KEY = process.env.DKIM_KEY || "";              // clé privée PEM
 if (!DKIM_KEY && process.env.DKIM_KEY_FILE) {
   try { DKIM_KEY = fs.readFileSync(process.env.DKIM_KEY_FILE, "utf8"); }
   catch (e) { console.error("[dkim] cle illisible : " + (e.message || e)); }
@@ -63,7 +63,7 @@ function dkimSign(headers, body) {
   const b = crypto.createSign("RSA-SHA256").update(aSigner).sign(DKIM_KEY, "base64");
   return "DKIM-Signature: " + sig + b;
 }
-function dialogue(sock, attendu) {          // lit une reponse SMTP complete
+function dialogue(sock, attendu) {          // lit une réponse SMTP complete
   return new Promise((ok, ko) => {
     let buf = "";
     const fin = () => { sock.removeListener("data", onData); sock.removeListener("error", onErr); };
@@ -71,7 +71,7 @@ function dialogue(sock, attendu) {          // lit une reponse SMTP complete
       buf += d.toString();
       const lignes = buf.split(/\r?\n/).filter(Boolean);
       const last = lignes[lignes.length - 1] || "";
-      if (!/^\d{3} /.test(last)) return;                       // reponse multi-lignes en cours
+      if (!/^\d{3} /.test(last)) return;                       // réponse multi-lignes en cours
       fin();
       const code = parseInt(last.slice(0, 3), 10);
       if (attendu && !attendu.includes(code)) return ko(new Error("SMTP " + code + " : " + last));
@@ -87,7 +87,7 @@ async function sendDirect(to, subject, html) {
   if (!mx.length) throw new Error("aucun MX pour " + domaine);
   const from = process.env.MAIL_FROM || "noreply@example.org";
   const nomAffiche = process.env.MAIL_FROM_NAME || SITE_NAME;
-  // Un en-tete ne transporte que de l'ASCII : ce qui ne l'est pas s'encode (RFC 2047),
+  // Un en-tête ne transporte que de l'ASCII : ce qui ne l'est pas s'encode (RFC 2047),
   // sinon l'accent arrive casse chez le destinataire.
   const enTete = t => /^[\x00-\x7F]*$/.test(t) ? t : "=?UTF-8?B?" + Buffer.from(t, "utf8").toString("base64") + "?=";
   const headers = {
@@ -127,11 +127,11 @@ async function sendDirect(to, subject, html) {
   throw new Error("remise directe impossible : " + (derniere && derniere.message));
 }
 
-// Le produit est bilingue : le lecteur trouve sa langue dans le meme mail, l'anglais
-// sous le francais, et le code une seule fois entre les deux — c'est lui qu'on vient chercher.
+// Le produit est bilingue : le lecteur trouve sa langue dans le même mail, l'anglais
+// sous le français, et le code une seule fois entre les deux — c'est lui qu'on vient chercher.
 function lienActivation(email, code) {
   // Le jeton EST le code, porte par l'URL : rien de nouveau a stocker, et il
-  // expire avec lui. Cliquer et repondre menent au meme endroit.
+  // expire avec lui. Cliquer et répondre mènent au même endroit.
   return BASE_PUBLIQUE + "/api/activer?e=" + encodeURIComponent(email)
        + "&t=" + encodeURIComponent(code);
 }
@@ -148,12 +148,12 @@ function htmlCode(code, email) {
     + `<p style="color:#8a857a;font-size:13px;margin:0">The link expires in 10 minutes.</p>`
     + `</div>`;
 }
-// Remise directe d'abord, routeur d'emails en secours : c'est la seule facon d'atteindre
+// Remise directe d'abord, routeur d'emails en secours : c'est la seule façon d'atteindre
 // une boite dont la passerelle bloque les IP mutualisees des routeurs.
 // Un refus TEMPORAIRE (4xx) n'est pas un echec : c'est presque toujours du greylisting —
 // le serveur d'en face ecarte le premier contact d'une IP inconnue et attend qu'on repasse.
 // On repasse donc, en tache de fond, et le message finit par entrer. Une fois le trio
-// (notre IP, l'expediteur, le destinataire) memorise en face, les envois suivants passent tout de suite.
+// (notre IP, l'expéditeur, le destinataire) memorise en face, les envois suivants passent tout de suite.
 const RETENTATIVES_MS = [45000, 105000, 240000, 420000];
 const SUJET_CODE = "Ton code de vérification · Your verification code";
 async function sendCode(email, code) {
@@ -182,10 +182,10 @@ async function sendCode(email, code) {
     return "routeur";
   }
 }
-// Repondre a ce message vaut confirmation : une reponse est le signal le plus
-// fort qu'une boite mail sache lire, et elle prouve la meme chose que le code —
-// que la personne controle l'adresse. Le code reste la voie principale : si la
-// reponse ne parvient pas, personne n'est bloque.
+// Repondre a ce message vaut confirmation : une réponse est le signal le plus
+// fort qu'une boite mail sache lire, et elle prouve la même chose que le code —
+// que la personne contrôle l'adresse. Le code reste la voie principale : si la
+// réponse ne parvient pas, personne n'est bloque.
 const BASE_PUBLIQUE = process.env.BASE_PUBLIQUE || ("http://localhost:" + PORT);
 const REPLY_ADDR = process.env.REPLY_ADDR || "verif@reply.example.org";
 

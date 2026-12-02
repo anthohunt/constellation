@@ -1,16 +1,16 @@
 #!/bin/bash
 # veille-preflight.sh <owner> <subject-slug>
-# Dump COMPLET de l'etat du serveur necessaire au demarrage d'une run, en UNE session ssh.
-# Remplace les ~7 aller-retours ssh du preparateur : il appelle ce script UNE fois,
+# Dump COMPLET de l'etat du serveur nécessaire au démarrage d'une run, en UNE session ssh.
+# Remplace les ~7 aller-retours ssh du préparateur : il appelle ce script UNE fois,
 # puis raisonne en local sur la sortie. Lecture + setup idempotent (scaffold/preferences).
-# Sortie = sections balisees ===SECTION=== que le preparateur parse.
+# Sortie = sections balisees ===SECTION=== que le préparateur parse.
 set -u
 O="${1:?usage: veille-preflight.sh <owner> <subject-slug>}"
 S="${2:?usage: veille-preflight.sh <owner> <subject-slug>}"
 # Reglages (voir .env.example) :
-#   VEILLE_OWNERS_DIR  silo des profils, partage avec le site (defaut ~/veille-owners)
+#   VEILLE_OWNERS_DIR  silo des profils, partage avec le site (défaut ~/veille-owners)
 #   CONSTELLATION_DATA dossier data/ du site
-#   VEILLE_SCRIPTS     dossier des scripts de memoire facultatifs (veille-memory.py, build-watch-preferences.py)
+#   VEILLE_SCRIPTS     dossier des scripts de mémoire facultatifs (veille-memory.py, build-watch-preferences.py)
 #   FLUX_STATE_DIR     etat du moteur flux
 OWNERS="${VEILLE_OWNERS_DIR:-$HOME/veille-owners}"
 DATA="${CONSTELLATION_DATA:-./data}"
@@ -67,8 +67,8 @@ else echo "ABSENT (VEILLE_SCRIPTS non defini)"; fi
 printf "
 ===CONCURRENCE_TMUX===
 "   # Une run tourne-t-elle DEJA sur cette veille pour cet owner ?
-# Deux veilles differentes en parallele est autorise, et deux owners aussi.
-# Le doublon, c'est le meme couple veille+owner. La session flux est nommee
+# Deux veilles différentes en parallèle est autorise, et deux owners aussi.
+# Le doublon, c'est le même couple veille+owner. La session flux est nommée
 # flux-<workflow>-<noeud>-p<n> : elle ne dit pas quelle run, donc on lit l'etat
 # par run (flux/state/<wf>/<workspace>/) et on ne garde que les sessions vivantes.
 VIVANTES="$(tmux ls -F '#{session_name}' 2>/dev/null)"

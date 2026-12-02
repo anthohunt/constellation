@@ -4,11 +4,11 @@ Validateur étape 3 — CONSTELLATION (monteur + synthétiseur).
 Contrats vérifiés (voir templates/brief-monteur.md et brief-synthetiseur.md) :
 1. `findings.json` existe, JSON valide.
 2. Chaque finding a: id, titre, axe, url, date_fait, essentiel, tier valide, tier_justification.
-25. La tier reportee est celle posee a l'etape 2 : le monteur ne reclasse pas.
+25. La tier reportée est celle posée a l'étape 2 : le monteur ne reclasse pas.
 3. Chaque finding a `notes_chasse` non-défaut (< 5% de findings avec toutes-notes-à-0).
 4. Anti-symétrie: pas de distribution tier identique sur ≥ 6 axes.
 5. Chaque finding a `titre_a_revoir` renseigné, `verifier_pass_stamp` non vide.
-6. Essentiel present et decoupe en paragraphes (>= 3). La longueur n'est pas un critere.
+6. Essentiel présent et decoupe en paragraphes (>= 3). La longueur n'est pas un critère.
 23. Style: chaque essentiel est passe par le juge de style (`verifications-style/<fid>.json`),
     qui le compare a `veille-style/reference-redaction.md` et rend conforme/refuse avec motif.
 7. `constellation-bundle/constellation-data.json` déployé.
@@ -25,14 +25,14 @@ TIERS_VALIDES = {'Excellent', 'Cool', 'Intéressant', 'Neutre', 'Bof', 'Inutile'
 # TIERS_VIEWER = ceux que constellation.html sait rendre (const TIERS = [...] ligne ~948).
 # Un tier hors de ce set fait chuter le node du filter mine.filter(d=>tierCourante(d)===t) → INVISIBLE.
 TIERS_VIEWER = {'Excellent', 'Cool', 'Intéressant', 'Neutre', 'Bof', 'Inutile'}
-# ordre canonique, du coeur vers la peripherie
+# ordre canonique, du coeur vers la périphérie
 TIERS_ORDRE = ['Excellent', 'Cool', 'Intéressant', 'Neutre', 'Bof', 'Inutile']
 
-# Ce que juge le VERIFICATEUR, pas le monteur : la fidelite aux sources, la
-# clarte, la lisibilite, la qualite du classement, et la trace de son propre
+# Ce que juge le VERIFICATEUR, pas le monteur : la fidélité aux sources, la
+# clarté, la lisibilité, la qualité du classement, et la trace de son propre
 # passage. Le reste — structure des findings, bundle — appartient a celui qui
-# fabrique. Le monteur REPORTE la tier posee a l'etape 2, il ne la pose pas :
-# le juger sur la qualite d'un classement qu'il n'a pas fait serait le refuser
+# fabrique. Le monteur REPORTE la tier posée a l'étape 2, il ne la pose pas :
+# le juger sur la qualité d'un classement qu'il n'a pas fait serait le refuser
 # pour une faute qu'il ne peut pas commettre.
 PORTEE_VERIF = {'C4', 'C9', 'C10', 'C13', 'C14', 'C15', 'C16', 'C17', 'C19', 'C21', 'C23'}
 
@@ -43,8 +43,8 @@ def _code(err):
 
 
 def _filtrer_mode(errs, workspace):
-    """Une collecte ramene des elements, pas des explications : les contrats qui
-    jugent une explication redigee ne s'y appliquent pas."""
+    """Une collecte ramene des éléments, pas des explications : les contrats qui
+    jugent une explication rédigée ne s'y appliquent pas."""
     try:
         import sys as _sm, os as _om
         _sm.path.insert(0, _om.path.dirname(_om.path.dirname(_om.path.abspath(__file__))))
@@ -55,7 +55,7 @@ def _filtrer_mode(errs, workspace):
 
 
 def validate(workspace, portee='tout'):
-    """portee : 'montage' (ce que produit le nœud 3), 'verification' (le nœud 3.5),
+    """portée : 'montage' (ce que produit le nœud 3), 'vérification' (le nœud 3.5),
     ou 'tout'. Les contrats restent ici : un seul domicile, deux lectures."""
     errs = _filtrer_mode(_tous(workspace), workspace)
     if portee == 'montage':
@@ -80,8 +80,8 @@ def _tous(workspace):
         errs.append(f"C1: `findings.json` JSON invalide: {e}")
         return errs
 
-    # Un tableau nu est une variante d'emballage equivalente : on la ramene a la
-    # forme dict des l'entree, le reste du validateur n'a pas a la connaitre.
+    # Un tableau nu est une variante d'emballage équivalente : on la ramene a la
+    # forme dict des l'entrée, le reste du validateur n'a pas a la connaitre.
     if isinstance(F, list):
         F = {'findings': F}
     findings = F.get('findings') if isinstance(F, dict) else None
@@ -130,7 +130,7 @@ def _tous(workspace):
         # C23 — le juge de style. Dernier des trois juges de 3.5 : on ne juge le grain
         # d'un texte qu'une fois qu'il est vrai (C9) et compris (C17). Il ne coche pas une
         # liste : il compare a `veille-style/reference-redaction.md` et dit si c'est le
-        # meme niveau d'ecriture. La longueur n'entre pas dans son verdict.
+        # même niveau d'écriture. La longueur n'entre pas dans son verdict.
         vs = ws / 'verifications-style' / f'{fid}.json'
         if not vs.exists():
             errs.append(f"C23: finding `{fid}` — pas de jugement de style "
@@ -160,9 +160,9 @@ def _tous(workspace):
             zero_scored += 1
 
         # C6 — l'essentiel existe et respire.
-        # La longueur n'est PAS un critere : un essentiel s'allonge a proportion de ce
-        # que le sujet demande pour etre compris. Ce qui se juge est la qualite d'ecriture,
-        # et elle se juge par comparaison a la reference (C23), pas au caractere pres.
+        # La longueur n'est PAS un critère : un essentiel s'allonge a proportion de ce
+        # que le sujet demande pour être compris. Ce qui se juge est la qualité d'écriture,
+        # et elle se juge par comparaison a la référence (C23), pas au caractère près.
         # Ne restent ici que deux planchers de forme : le texte existe, et il est
         # decoupe en paragraphes — un bloc compact ne se lit pas, quelle que soit sa taille.
         e = (f.get('essentiel') or '').strip()
@@ -178,9 +178,9 @@ def _tous(workspace):
         pct = round(100 * zero_scored / len(findings), 1)
         errs.append(f"C3: {zero_scored}/{len(findings)} findings ({pct}%) ont notes_chasse={{0,0,0,0,0}} — les scores du vérificateur n'ont pas voyagé au monteur")
 
-    # C25 — le report de tier est fidele. Le monteur ne classe pas : il reporte ce que
-    # le chasseur a pose a l'etape 2. Une tier qui bouge entre les deux fichiers est un
-    # classement clandestin — celui qui ecrit le texte ne decide pas de sa place.
+    # C25 — le report de tier est fidèle. Le monteur ne classe pas : il reporte ce que
+    # le chasseur a pose a l'étape 2. Une tier qui bouge entre les deux fichiers est un
+    # classement clandestin — celui qui écrit le texte ne decide pas de sa place.
     _brut = None
     for _c in (ws / 'state' / 'passants-raw.jsonl', ws / 'passants-raw.jsonl'):
         if _c.exists():
@@ -261,7 +261,7 @@ def _tous(workspace):
         errs.append(f"C7: `constellation-bundle/constellation-data.json` absent (constellation d'éval non déployée)")
     else:
         # C13 — filet : tout finding retenu doit porter son artefact d'interet.
-        # La QUALITE du « et alors ? » est jugee a l'etape 2.5, par le noeud qui le produit.
+        # La QUALITE du « et alors ? » est jugée a l'étape 2.5, par le noeud qui le produit.
         for f in findings:
             fid = f.get('id', '?')
             if not (ws / 'verifications-interet' / f'{fid}.json').exists():
@@ -296,10 +296,10 @@ def _tous(workspace):
         except (json.JSONDecodeError, OSError) as e:
             errs.append(f"C11: `constellation-bundle/constellation-data.json` illisible pour audit layout: {e}")
 
-    # C14 — le francais s'ecrit avec ses accents. On ne juge plus sur une liste de
-    # mots ecrite a la main : `accents_fr` connait le lexique complet et sait quels
-    # mots non accentues sont legitimes (« marche », « cote »). Une passe automatique
-    # corrige ces fautes avant ce controle ; ce qui subsiste ici est donc anormal.
+    # C14 — le français s'écrit avec ses accents. On ne juge plus sur une liste de
+    # mots écrite a la main : `accents_fr` connait le lexique complet et sait quels
+    # mots non accentués sont légitimes (« marche », « cote »). Une passe automatique
+    # corrige ces fautes avant ce contrôle ; ce qui subsiste ici est donc anormal.
     try:
         import sys as _sys, os as _os
         _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(
@@ -321,7 +321,7 @@ def _tous(workspace):
                                 f"Le francais porte tous ses accents, capitales comprises.")
                 break
 
-    # C16 — clarte mesurable. Trois defauts qu'un lecteur non specialiste subit :
+    # C16 — clarté mesurable. Trois défauts qu'un lecteur non spécialiste subit :
     # un sigle jamais developpe, une phrase interminable, une phrase faite de noms
     # abstraits sans personne dedans (« mecanismes de soutien cibles limites »).
     SIGLES_LIBRES = {'IA', 'AI', 'UE', 'EU', 'USA', 'US', 'PIB', 'GPU', 'CPU', 'API', 'PDG',
@@ -338,13 +338,13 @@ def _tous(workspace):
             continue
         nu = re.sub(r'[*_`]', '', txt)
 
-        # a. sigles jamais developpes (nom complet a cote, sous une forme ou l'autre)
+        # a. sigles jamais développés (nom complet a cote, sous une forme ou l'autre)
         orphelins = []
         for sig in dict.fromkeys(re.findall(r'\b[A-Z]{2,6}\b', nu)):
             if sig in SIGLES_LIBRES:
                 continue
             e = re.escape(sig)
-            # glose acceptee sous toutes ses formes usuelles : parenthese, apposition,
+            # glose acceptée sous toutes ses formes usuelles : parenthèse, apposition,
             # tiret d'incise, « c'est-a-dire », « ou » de reformulation.
             if (re.search(e + r"\s*[(,—–-]", nu) or re.search(r"\(\s*" + e, nu)
                     or re.search(r"(?:ou|soit|c'est-à-dire|dit)\s+\W?" + e, nu, re.I)):
@@ -371,8 +371,8 @@ def _tous(workspace):
                             f"({round(dens*100)}% de noms abstraits) : « {phrase[:70]}... ». "
                             f"Dis qui fait quoi.")
 
-    # C17 — relecture profane : un agent frais, qui n'a pas ecrit le texte et n'a pas lu la
-    # source, redit chaque fait avec ses mots. Un redacteur relit toujours son texte comme clair.
+    # C17 — relecture profane : un agent frais, qui n'a pas écrit le texte et n'a pas lu la
+    # source, redit chaque fait avec ses mots. Un rédacteur relit toujours son texte comme clair.
     dossier_clarte = ws / 'state' / 'clarte'
     if not dossier_clarte.exists():
         dossier_clarte = ws / 'clarte'
@@ -397,7 +397,7 @@ def _tous(workspace):
         if manquants:
             errs.append(f"C17: {len(manquants)} finding(s) sans relecture profane exploitable "
                         f"(ex. {', '.join(str(m) for m in manquants[:3])}).")
-        # notions a retenir : le plafond est le meme que celui de C22-densite, mais
+        # notions a retenir : le plafond est le même que celui de C22-densite, mais
         # ici c'est un lecteur qui compte, pas un lexique — il attrape les notions
         # qu'aucune liste ne contient (Langevin, laplacien, reservoir computing).
         trop_dense = []
@@ -419,9 +419,9 @@ def _tous(workspace):
             errs.append(f"C17: {len(a_reecrire)} finding(s) encore marques « a reecrire » par le "
                         f"relecteur (ex. {', '.join(a_reecrire[:3])}). Reecris-les avant de sortir.")
 
-    # C18 — le pre-classement suit l'echelle courante, pas une echelle abandonnee.
+    # C18 — le pre-classement suit l'échelle courante, pas une échelle abandonnée.
     # Pas de quota : on ne demande pas une part de chaque niveau, seulement que les
-    # niveaux intermediaires aient ete envisages quand le vivier est assez grand.
+    # niveaux intermédiaires aient été envisages quand le vivier est assez grand.
     INTERMEDIAIRES = {'Cool', 'Neutre'}
     if len(findings) >= 25:
         poses = {(f.get('tier') or '').strip() for f in findings}
@@ -437,9 +437,9 @@ def _tous(workspace):
                 f"L'echelle en compte SIX : {' > '.join(TIERS_ORDRE)}. Reprends le pre-classement "
                 f"sur les six niveaux, au merite et relativement aux autres findings du meme axe.")
 
-    # C19 — un chiffre ne voyage jamais seul. Deux defauts distincts :
+    # C19 — un chiffre ne voyage jamais seul. Deux défauts distincts :
     # (a) un banc d'essai nomme sans dire ce qu'il mesure — c'est du jargon ;
-    # (b) un essentiel qui empile les variations chiffrees sans jamais les traduire.
+    # (b) un essentiel qui empile les variations chiffrées sans jamais les traduire.
     BANCS = re.compile(r'\b(SWE-?bench|MMLU|ARC-?AGI|LIBERO|HumanEval|GSM8K|BIG-?bench|HELM|'
                        r'ImageNet|COCO|GPQA|AIME|LiveBench|Chatbot Arena|MT-?Bench)\b', re.I)
     TRADUIT = re.compile(r"c'est-à-dire|autrement dit|en pratique|concrètement|soit\b|"
@@ -471,8 +471,8 @@ def _tous(workspace):
                         f"aucune traduction en effet concret. Dis ce que ces chiffres changent, "
                         f"ou retire-les.")
 
-    # C20 — les findings apparentes portent un lien. Ni fusionnes ni relies, ils
-    # obligent le lecteur a decouvrir lui-meme qu'il lit deux fois la meme histoire.
+    # C20 — les findings apparentes portent un lien. Ni fusionnés ni reliés, ils
+    # obligent le lecteur a découvrir lui-même qu'il lit deux fois la même histoire.
     import math as _math, collections as _coll
     STOP_LIENS = set(('les des une pour dans avec sur que qui plus sans leur sont est ont '
                       'cette entre elle comme deux trois selon mais aussi tout tous fait '
@@ -508,10 +508,10 @@ def _tous(workspace):
                         "reliees : %s. Fusionne-les, ou pose le lien (`rel`) pour que le lecteur "
                         "sache qu'il lit la suite de la meme histoire." % (len(manquants), ex))
 
-    # C21 — lisibilite mesuree (Kandel-Moles, adaptation francaise de Flesch) :
-    # 207 - 1,015 x mots/phrase - 73,6 x syllabes/mot. 100 = tres facile, 60-70 =
+    # C21 — lisibilité mesurée (Kandel-Moles, adaptation française de Flesch) :
+    # 207 - 1,015 x mots/phrase - 73,6 x syllabes/mot. 100 = très facile, 60-70 =
     # presse grand public, 30 = texte savant. Plancher a 50 : un lecteur non
-    # specialiste doit suivre sans relire.
+    # spécialiste doit suivre sans relire.
     def _syllabes(mot):
         return max(1, len(re.findall(r'[aeiouyàâäéèêëîïôöùûüœ]+', mot.lower())))
     for f in findings:
@@ -552,10 +552,10 @@ def _tous(workspace):
                     f"evidence (`__gras__` pour un fait ou un chiffre, `*italique*` pour un nom "
                     f"ou un terme). Sans relief, tout se lit au meme poids et rien ne ressort.")
 
-        # C22 - le style de vulgarisation, mesure par mesure. Le modele vit dans les
-    # modele de style de la pipeline (veille-style) : huit gestes,
-    # dont quatre se mesurent (glose, densite de notions, contraste, bornage).
-    # Meme module a l'etape 6 : un seul style pour les essentiels et la publication.
+        # C22 - le style de vulgarisation, mesure par mesure. Le modèle vit dans les
+    # modèle de style de la pipeline (veille-style) : huit gestes,
+    # dont quatre se mesurent (glose, densité de notions, contraste, bornage).
+    # Meme module a l'étape 6 : un seul style pour les essentiels et la publication.
     try:
         import sys as _s22, os as _o22
         _s22.path.insert(0, _o22.path.dirname(_o22.path.dirname(_o22.path.abspath(__file__))))

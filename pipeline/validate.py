@@ -18,12 +18,12 @@ import sys, os, re, importlib.util, pathlib
 VALIDATORS = {
     # Pipeline « veille » — PLUS AUCUN NŒUD NE LES APPELLE : le graphe veille.json ne
     # declare plus de `gate.validateur`. Le travail y est juge par les nœuds de
-    # verification (agents frais qui lisent les transcripts), et le seul controle
-    # mecanique restant est la PRESENCE des livrables, tenue par run-node.py.
-    # Ces entrees restent ici pour rendre un retour en arriere trivial.
-    # Le numero de l'etape, le fichier qui la jugeait.
-    # Une etape N est suivie de sa verification N.5, jugee par le generique.
-    # L'etape 5 (notation) est une barriere HUMAINE : ni transcript ni agent a auditer,
+    # vérification (agents frais qui lisent les transcripts), et le seul contrôle
+    # mécanique restant est la PRESENCE des livrables, tenue par run-node.py.
+    # Ces entrées restent ici pour rendre un retour en arrière trivial.
+    # Le numéro de l'étape, le fichier qui la jugeait.
+    # Une étape N est suivie de sa vérification N.5, jugée par le generique.
+    # L'étape 5 (notation) est une barrière HUMAINE : ni transcript ni agent a auditer,
     # donc pas de 5.5.
     1: 'etape1_prevol',
     2: 'etape2_chasse',
@@ -33,8 +33,8 @@ VALIDATORS = {
     6: 'etape6_feedback',
     7: 'etape7_publish',
     8: 'etape8_bilan',
-    # La verification n'est pas une etape de plus : elle porte le numero de celle
-    # qu'elle juge. Un seul contrat generique, parametre par ce numero.
+    # La vérification n'est pas une étape de plus : elle porte le numéro de celle
+    # qu'elle juge. Un seul contrat generique, paramètre par ce numéro.
     '1-verification': 'verif_etape',
     '2-verification': 'verif_etape',
     '3-verification': 'verif_etape',
@@ -42,7 +42,7 @@ VALIDATORS = {
     '6-verification': 'verif_etape',
     '7-verification': 'verif_etape',
     # Pipeline « web app » — identifiants textuels : un workflow flux par famille,
-    # le numero seul ne suffit plus a designer une etape.
+    # le numéro seul ne suffit plus a designer une étape.
     # Les trois nœuds du graphe : concevoir (composite des moments), construire, revue.
     'webapp-concevoir': 'webapp_concevoir',
     'webapp-parcours': 'webapp_parcours',
@@ -85,7 +85,7 @@ def main():
         if N == int(N):
             N = int(N)
     except ValueError:
-        # identifiant textuel (ex. « webapp3 ») : une etape d un autre workflow flux
+        # identifiant textuel (ex. « webapp3 ») : une étape d un autre workflow flux
         N = raw
     workspace = os.path.abspath(sys.argv[2])
     if not os.path.isdir(workspace):
@@ -103,16 +103,16 @@ def main():
         return 3
 
     print(f"[validate] étape {N} — {name} — workspace {workspace}", file=sys.stderr)
-    # Le validateur generique de verification a besoin de savoir QUELLE etape il juge.
+    # Le validateur generique de vérification a besoin de savoir QUELLE étape il juge.
     try:
         errors = mod.validate(workspace, etape=N) if name == 'verif_etape' else mod.validate(workspace)
     except TypeError:
         errors = mod.validate(workspace)
     # Les codes de contrat (C1, C2, C6…) sont LOCAUX a leur validateur : le C6 de la
-    # chasse et celui du montage n'ont rien a voir. On prefixe donc chaque message par
-    # l'etape qui definit le contrat — « 2·C6 » se cherche sans ambiguite, « C6 » non.
-    # Un contrat porte le numero de l'ETAPE qui le definit : les contrats de contenu
-    # appeles par une verification viennent du module de son etape, pas du sien.
+    # chasse et celui du montage n'ont rien a voir. On préfixe donc chaque message par
+    # l'étape qui définit le contrat — « 2·C6 » se cherche sans ambiguïté, « C6 » non.
+    # Un contrat porte le numéro de l'ETAPE qui le définit : les contrats de contenu
+    # appelés par une vérification viennent du module de son étape, pas du sien.
     # Un identifiant textuel (webapp-construire) EST le contrat : « webapp·C2 » ne dirait pas
     # lequel des validateurs webapp a refusé.
     prefixe = N if isinstance(N, str) and not N[:1].isdigit() else str(N).split('-')[0]

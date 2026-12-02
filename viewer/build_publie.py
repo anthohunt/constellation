@@ -2,8 +2,8 @@
 """Construit la constellation PUBLIEE, cumulative.
 
 La publication ne montre pas la seule run qui vient de finir : elle montre toute la
-bibliotheque du silo, livraison par livraison. C'est ce cumul qui fait la valeur — une fiche d'aujourd'hui n'a de sens
-que rapportee a ce que la veille disait il y a trois semaines.
+bibliothèque du silo, livraison par livraison. C'est ce cumul qui fait la valeur — une fiche d'aujourd'hui n'a de sens
+que rapportée a ce que la veille disait il y a trois semaines.
 
 Usage : build_publie.py <workspace> <owner-dir> <watch> <dossier-de-sortie>
 """
@@ -29,8 +29,8 @@ def charger_bibliotheque(owner_dir, watch):
 
 
 def sources_de(f):
-    """Une fiche publiee porte les sources de son histoire, pas une seule adresse.
-    Le tableau est toujours rempli : une histoire d'un seul finding y a une entree."""
+    """Une fiche publiée porte les sources de son histoire, pas une seule adresse.
+    Le tableau est toujours rempli : une histoire d'un seul finding y a une entrée."""
     out = []
     for sc in (f.get('sources') or []):
         if not isinstance(sc, dict):
@@ -74,8 +74,8 @@ def construire(workspace, owner_dir, watch, sortie):
                       'objets': f.get('objets') or []},
         })
 
-    # de quoi juger la livraison, pas seulement la lire : ce qui a ete examine
-    # a l'evaluation, et la part des classements de l'agent laisses tels quels
+    # de quoi juger la livraison, pas seulement la lire : ce qui a été examine
+    # a l'évaluation, et la part des classements de l'agent laisses tels quels
     try:
         import sys as _s, pathlib as _p
         _s.path.insert(0, str(_p.Path(__file__).parent))
@@ -96,7 +96,7 @@ def construire(workspace, owner_dir, watch, sortie):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'constellation-data.json').write_text(
         json.dumps(bundle, ensure_ascii=False, indent=1), encoding='utf-8')
-    # le template de PUBLICATION, derive de celui d'evaluation : page de lecture,
+    # le template de PUBLICATION, derive de celui d'évaluation : page de lecture,
     # sans parcours guide ni notation. Regenere a chaque publication pour ne jamais
     # diverger du template principal.
     base = pathlib.Path(os.environ.get('CONSTELLATION_DATA', 'data')) / 'shared'

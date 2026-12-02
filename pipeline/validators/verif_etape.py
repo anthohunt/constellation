@@ -1,54 +1,54 @@
 """
 Validateur GENERIQUE des nœuds « Etape N — Verification ».
 
-La verification a la meme forme a toutes les etapes : recenser le perimetre,
-fouiller chaque livrable contre le transcript qui l'a produit, agreger les
-failles. Le contrat est donc unique — il est parametre par le numero d'etape.
+La vérification a la même forme a toutes les étapes : recenser le périmètre,
+fouiller chaque livrable contre le transcript qui l'a produit, agréger les
+failles. Le contrat est donc unique — il est paramètre par le numéro d'étape.
 
 Ce qu'il juge, et rien d'autre :
 
-V1. `verifications/etape-<N>/perimetre.md` existe et liste des sous-etapes.
+V1. `verifications/etape-<N>/perimetre.md` existe et liste des sous-étapes.
 V2. Au moins un rapport par transcript sous `verifications/etape-<N>/`, hors
     perimetre.md — un seul rapport pour dix agents veut dire qu'on n'a pas
     dispatche.
 V3. Chaque rapport porte la colonne « transcript » remplie : un `conforme`
-    sans trace citee est un rapport invalide, pas un rapport optimiste.
-V4. `verifications/etape-<N>.md` existe, porte un verdict lisible, et agrege
+    sans trace citée est un rapport invalide, pas un rapport optimiste.
+V4. `verifications/etape-<N>.md` existe, porte un verdict lisible, et agrégé
     (il cite les rapports, il ne les remplace pas).
-V5. Verdict conforme mais des failles bloquantes listees = incoherence.
+V5. Verdict conforme mais des failles bloquantes listées = incohérence.
 
-Zero faille EST un resultat valide : on ne verifie jamais qu'il y a des
-failles, seulement que la fouille a eu lieu et qu'elle est tracee.
+Zero faille EST un résultat valide : on ne vérifie jamais qu'il y a des
+failles, seulement que la fouille a eu lieu et qu'elle est tracée.
 
 Retour : liste de strings, une par contrat casse.
 """
 import re, pathlib
 
 # Marqueurs acceptes pour la colonne « ce que le transcript montre ». On accepte
-# les variantes d'emballage : ce qui compte est qu'une trace soit citee, pas le
-# libelle exact de l'en-tete.
+# les variantes d'emballage : ce qui compte est qu'une trace soit citée, pas le
+# libelle exact de l'en-tête.
 _TRACE = re.compile(r'transcript|session|jsonl|outil|WebFetch|WebSearch|Read|Write|Bash|appel',
                     re.IGNORECASE)
 _VERDICT = re.compile(r'\b(conforme|faille|refus|bloquant|verdict)\b', re.IGNORECASE)
 
 
 def _num(etape):
-    """« 2-verification » -> « 2 ». Le nœud de verification porte le numero de
-    l'etape qu'il juge : il n'a pas de rang a lui."""
+    """« 2-verification » -> « 2 ». Le nœud de vérification porte le numéro de
+    l'étape qu'il juge : il n'a pas de rang a lui."""
     return str(etape).split('-')[0].split('.')[0]
 
 
-# Les contrats de CONTENU d'une etape verifiee vivent dans leur propre module —
-# ils jugent ce que la fouille doit constater (fidelite aux sources, clarte,
+# Les contrats de CONTENU d'une étape vérifiée vivent dans leur propre module —
+# ils jugent ce que la fouille doit constater (fidélité aux sources, clarté,
 # style, notes par piste), la ou V1-V5 jugent que la fouille a eu lieu. Le
 # generique les appelle en plus des siens : un seul gate, deux natures de
 # contrat, aucune regle recopiee.
-# Toutes les etapes n'y figurent pas, et c'est voulu : un contrat de contenu de
+# Toutes les étapes n'y figurent pas, et c'est voulu : un contrat de contenu de
 # VERIFICATION n'existe que la ou la fouille doit juger autre chose que ce que le gate
-# du producteur juge deja. Pour les etapes 1, 6 et 7, leurs contrats jugent le
-# producteur — les rejouer ici ne dirait rien de neuf, et ferait rougir la verification
-# pour une faute qui n'est pas la sienne. V1-V5 y suffisent : ils etablissent que la
-# fouille a eu lieu et qu'elle est tracee.
+# du producteur juge déjà. Pour les étapes 1, 6 et 7, leurs contrats jugent le
+# producteur — les rejouer ici ne dirait rien de neuf, et ferait rougir la vérification
+# pour une faute qui n'est pas la sienne. V1-V5 y suffisent : ils établissent que la
+# fouille a eu lieu et qu'elle est tracée.
 _CONTENU = {
     '2': ('etape2_5_verification', None),
     '3': ('etape3_constellation', 'verification'),
@@ -83,7 +83,7 @@ def validate(workspace, etape=None, portee='tout'):
     dossier = ws / 'verifications' / f'etape-{n}'
     rapport = ws / 'verifications' / f'etape-{n}.md'
 
-    # ── V1 : le perimetre
+    # ── V1 : le périmètre
     per = dossier / 'perimetre.md'
     if not dossier.exists():
         errs.append(f"V1: `verifications/etape-{n}/` absent — la verification n'a pas tourne")
@@ -116,7 +116,7 @@ def validate(workspace, etape=None, portee='tout'):
         errs.append(f"V3: {len(muets)} rapport(s) sans trace citee ({', '.join(muets[:4])}) — "
                     f"un « conforme » sans la colonne transcript remplie est un rapport invalide")
 
-    # ── V4/V5 : le rapport d'etape
+    # ── V4/V5 : le rapport d'étape
     if not rapport.exists() or rapport.stat().st_size == 0:
         errs.append(f"V4: `verifications/etape-{n}.md` absent — le chef agrege les rapports en un "
                     f"verdict d'etape")
