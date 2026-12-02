@@ -105,12 +105,12 @@ scores — il peut le contester après coup, comme n'importe quel livrable.
 - **Le rapport de fin d'étape liste ce qui a été écrit**, avec les scores. Le lecteur le lit après
   coup et conteste ce qu'il veut, comme n'importe quel livrable.
 
-## When to invoke
+## Quand l'invoquer
 
 - `/veille-feedback <watch>` ou « j'ai fini la veille X », « on traite mes feedbacks X »
 - Après que le lecteur a classé les findings sur la constellation
 
-## Input source
+## Source
 
 `data/runs/<id>/notation-terminee.json` sur le serveur — porte, par node-id : `tier`, `tier_source` (agent/user), `vu` (bool), `comment` (optionnel), `tags` (optionnel, ex. `dejavu`), commentaire de forme (optionnel).
 
@@ -357,7 +357,7 @@ Le rapport est la **mémoire de la boucle** : au run suivant, `/veille-start` pe
 
 Le nœud de vérification de l'étape 6 prend la main ensuite ; il n'y a rien à annoncer ni à lancer.
 
-## Hard rules
+## Règles strictes
 
 - **AUCUN dialogue** : ni annonce, ni question, ni validation demandée. Le rapport de fin d'étape est la seule sortie.
 - **Une carte notée sans commentaire ne se discute pas** : sa tier compte pour l'induction, rien de plus.

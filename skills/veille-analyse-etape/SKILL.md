@@ -1,6 +1,6 @@
 ---
 name: veille-analyse-etape
-description: Use when the operator wants to analyze / post-mortem ONE step of a veille run — "analyse l'étape N", "post-mortem de l'étape chasse", "/veille-analyse-etape", "on analyse l'étape 2". Reads the WHOLE transcripts of ALL agents of that step + the step's skill(s) + its node in the flux graph + the deliverables, and produces a two-faced report — (1) audit d'exécution (livrables livrés ? comportement de l'IA vs protocole ? temps perdu ?) and (2) critique de la spec (le skill / le nœud du graphe sont-ils clairs et complets, ou induisent-ils les dérives ?). Diagnostic ONLY — hands concrete fixes to `adjust-pipeline`. UNE étape à la fois. Formalise l'étape 8 du graphe de flux `veille`.
+description: À utiliser quand l'opérateur veut analyser UNE étape d'une run de veille, après coup — "analyse l'étape N", "post-mortem de l'étape chasse", "/veille-analyse-etape", "on analyse l'étape 2". Lit les transcripts ENTIERS de TOUS les agents de l'étape, le ou les skills de l'étape, son nœud dans le graphe flux et les livrables, et rend un rapport à deux faces — (1) audit d'exécution (livrables livrés ? comportement de l'IA vs protocole ? temps perdu ?) et (2) critique de la spec (le skill / le nœud du graphe sont-ils clairs et complets, ou induisent-ils les dérives ?). Diagnostic SEULEMENT — les correctifs concrets partent vers `adjust-pipeline`. UNE étape à la fois. Formalise l'étape 8 du graphe de flux `veille`.
 ---
 
 # veille-analyse-etape — post-mortem d'UNE étape d'une run de veille
@@ -83,7 +83,7 @@ Les transcripts font 0,5–1 Mo chacun, plusieurs par étape → **jamais tout c
 
 Le **graphe de flux** (`pipeline/workflows/veille.json`) est la référence : c'est lui qui
 a composé le brief de chaque agent, donc c'est contre lui qu'on juge l'exécution. Les skills sous
-`~/.claude/skills/veille-*/`.
+`$FLUX_SKILLS_DIR/veille-*/`.
 
 | N | Étape | Protocole d'étape | Transcripts | Livrables clés |
 |---|---|---|---|---|
@@ -221,7 +221,7 @@ Test : chaque dimension et chaque action doit être lisible par quelqu'un qui n'
 
 **Persistance** : le rapport `analyse-etape-N.md` du workspace est aussi **copié dans le silo owner** à `owners/<owner>/db/post-mortems/<watch>-etape<N>-<run-id>.md` — c'est ce que le prochain post-mortem lira pour sa Face C.
 
-## Gotchas
+## Pièges
 
 - **Timing** : les timestamps internes des `.jsonl` peuvent être décalés (~2 h) → pour l'absolu, se fier aux **mtimes filesystem** (`find -mmin`, `ls -la`) ; pour le détail intra-transcript, les **deltas relatifs** entre events restent justes.
 - **Ne pas confondre livrable réel et intermédiaire** : le vrai livrable de l'étape 3 = le bundle `findings.json` + constellation déployée, pas les essentiels individuels.

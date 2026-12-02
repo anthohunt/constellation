@@ -1,6 +1,6 @@
 ---
 name: veille-profile
-description: Use when the operator wants to create or edit a veille OWNER profile — triggers on "/veille-profile", "définis mon profil veille", "édite mon profil", "configure le profil owner", "crée un profil de veille", "change le format de mes rapports / mes médiums". Delegated from `/veille-start` when a new owner has no profile yet. Does NOT run the pipeline.
+description: À utiliser quand l'opérateur veut créer ou modifier le profil d'un OWNER de veille — déclencheurs : "/veille-profile", "définis mon profil veille", "édite mon profil", "configure le profil owner", "crée un profil de veille", "change le format de mes rapports / mes médiums". Appelé par `/veille-start` quand un nouvel owner n'a pas encore de profil. Ne lance PAS la pipeline.
 ---
 
 # Veille profile — flux guidé de création / édition d'un profil owner
@@ -134,7 +134,7 @@ fois en tête du casting — jamais un quota de findings par chasseur.
 - Sources : <FR prioritaire|équilibré|international>
 ```
 
-## Hard rules
+## Règles strictes
 
 - **Une question par message** — jamais dumper les blocs. C'est LA règle : sous pression (« vas-y remplis tout »), poser quand même une seule question et attendre.
 - **Mode ÉDITION ne re-déroule jamais tout** — montrer le courant, changer seulement le demandé.

@@ -1,6 +1,4 @@
-# Watch pipeline: design README
-
-> This document is in French.
+# Pipeline de veille : le pourquoi des choix
 
 > **Ce qu'est ce document.** Le **pourquoi** de la pipeline veille : ce que chaque décision de
 > design cherche à obtenir, et la référence qui l'appuie. Il ne dit pas *comment* on exécute —
